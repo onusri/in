@@ -30,8 +30,16 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   navigation. Register uses the shared OTP flow (`D-066`).
 
 ### Footer
-- Brand blurb, confirmed contact block (phones, WhatsApp, address, hours, map, Facebook), and
-  Shop / Help / About / Legal columns. No public email/Instagram (`D-088`).
+- **Layout (`D-099`):** five columns at `lg+` — brand + newsletter · Shop · Help · About · Contact.
+  Contact moved out of the brand column so the right side is used; padding/gaps tightened.
+- **Newsletter block:** compact email form inside the brand column (`Newsletter` label, “New pieces,
+  quietly shared. No noise.”, email field + Subscribe, privacy consent note). Posts to the real
+  subscriber backend (`D-097`/`D-098`); no WhatsApp substitute and no fake success.
+- **Columns:** brand blurb; icon-led Contact column (address, hours, phones, WhatsApp, Facebook,
+  map); Shop / Help / About link columns. Link rows are 44px on coarse pointers and 36px on fine
+  pointers; hover uses `accent-soft` (accessible red on olive).
+- **Bottom bar:** copyright + Privacy / Terms legal links. Dark-surface focus rings use
+  `brass-soft` for contrast. No public email/Instagram (`D-088`).
 
 ---
 
@@ -61,13 +69,13 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
 - **Purpose:** Browse + filter + sort.
-- **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid, pagination/load-more, empty state.
+- **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid (product names in Inter medium), pagination/load-more, empty state.
 - **States:** loading skeletons, empty results, filtered.
 - **Mobile:** filters in drawer; 2-col grid.
 
 ### Product Detail (PDP) — `/product/[slug]`
 - **Purpose:** Convert.
-- **Components:** gallery+zoom, title, price (+sale), rating summary, variant selector (size/length/metal), size-guide link/modal, stock status, quantity, add-to-cart, wishlist, delivery estimate, COD badge, trust strip (returns/authenticity), accordion (details/care/shipping), reviews, related products.
+- **Components:** gallery+zoom, title (Inter medium), price (+sale), rating summary, variant selector (size/length/metal), size-guide link/modal, stock status, quantity, add-to-cart, wishlist, delivery estimate, COD badge, trust strip (returns/authenticity), accordion (details/care/shipping), reviews, related products.
 - **States:** default, variant selected, sold-out, low-stock, loading, error.
 - **Mobile:** sticky add-to-cart bar.
 - **SEO:** Product structured data, canonical, OG image.
@@ -122,6 +130,10 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Orders
 - **List:** filter by status/date/payment, search by order/phone.
 - **Detail:** customer, items, payment (Razorpay/COD), addresses, timeline, actions (confirm, mark packed, ship + tracking, cancel, refund), print invoice/packing slip.
+
+### Newsletter
+- Subscriber list (email, status, source, joined), subscribed/total counts, active-subscriber CSV
+  export. Sending campaigns and double opt-in await ZeptoMail (`D-098`, `UI-35`).
 
 ### Inventory
 - Per-variant stock adjust, low-stock view.

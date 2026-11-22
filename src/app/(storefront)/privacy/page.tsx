@@ -22,6 +22,9 @@ export default function PrivacyPage() {
           <li>Name, phone number, email address, and delivery address.</li>
           <li>Order details, including the pieces, sizes, and amounts.</li>
           <li>OTP verification status for sign-in and Cash on Delivery.</li>
+          <li>
+            Email address, if you subscribe to our newsletter, with the time you gave consent.
+          </li>
           <li>Payment status from our payment provider; we do not store card data.</li>
           <li>Messages you send us by phone, WhatsApp, or Facebook.</li>
         </ul>
@@ -30,7 +33,8 @@ export default function PrivacyPage() {
       <PolicySection title="How we use it">
         <p>
           We use your information to fulfil orders, verify COD requests, arrange delivery, answer
-          questions, prevent fraud, and keep required business records. We do not sell your data.
+          questions, prevent fraud, and keep required business records. If you subscribe, we use
+          your email to send occasional Onusri updates. We do not sell your data.
         </p>
       </PolicySection>
 
@@ -61,7 +65,8 @@ export default function PrivacyPage() {
       <PolicySection title="Retention and your choices">
         <p>
           Order records are kept as long as required for tax, accounting, and customer support. You
-          can ask us to correct your details or stop marketing messages by calling or messaging us.
+          can ask us to correct your details or stop marketing messages at any time. Every
+          newsletter email includes an unsubscribe link, or you can call or message us.
         </p>
       </PolicySection>
 

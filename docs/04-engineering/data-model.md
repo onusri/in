@@ -160,6 +160,10 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 
 - `WishlistItem`: id, customerId, productId, createdAt; unique(customerId, productId).
   Guest wishlist is client-side and merged on login.
+- `NewsletterSubscriber`: id, email (unique, lowercased), status (`SUBSCRIBED|UNSUBSCRIBED`),
+  source, unsubscribeToken (unique, cuid), consentAt, unsubscribedAt, ipHash (HMAC of the client
+  IP, never raw), createdAt, updatedAt. Single opt-in with a consent note; campaigns and double
+  opt-in wait on ZeptoMail (`D-098`).
 - Auth: OTP-first (`D-010`); Auth.js session tables as required by the chosen adapter.
 
 ---
@@ -192,6 +196,7 @@ Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `T
 - `AdminRole`: OWNER, STAFF
 - `ShipmentStatus`: PENDING, IN_TRANSIT, DELIVERED, RTO
 - `CouponType`: FLAT, PERCENT
+- `NewsletterStatus`: SUBSCRIBED, UNSUBSCRIBED
 - `DesignRequestStatus`: NEW, CONTACTED, QUOTED, WON, LOST
 
 ---

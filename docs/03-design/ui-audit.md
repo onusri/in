@@ -27,7 +27,7 @@
 | Tokens | warm shadows, fluid type tokens, semantic aliases | colours/fonts/radius only; default Tailwind shadows and sizes | Gaps (`UI-01`…) |
 | Primitives | button/link/field/select/empty/skeleton states | Button, Input, Label, Card, Badge, Textarea; gaps | Partial |
 | Header/nav | keyboard-accessible menu, 44px targets | `<details>` dropdown, no ESC/outside-close; 40px icons | Gaps |
-| Footer | IA includes help/legal/social/newsletter | help/legal only; social/newsletter require real links/feature | Dependency |
+| Footer | IA includes help/legal/social/newsletter | email newsletter form, contact/social icons, legal + copyright bar | Good; campaign sending pending (`UI-35`) |
 | Home | approved composition | matches composition; wrong “New arrivals” link | 1 bug |
 | PLP | filter drawer mobile, skeletons, empty | inline pills only, no drawer/loading/availability | Gaps |
 | PDP | sticky mobile CTA, zoom, size-guide link | no sticky bar, no zoom, guide buried in accordion | Gaps |
@@ -62,7 +62,7 @@
 | UI-18 | P2 | Account | “Account” stat showed role (`CUSTOMER`) as a value | `account/page.tsx` | DONE — removed |
 | UI-19 | P2 | Tooling | lucide default 2px stroke vs 1.5px spec; prices not `tabular-nums` | global icon usage, price displays | DONE — global 1.5px rule; tabular prices |
 | UI-20 | P2 | System | No `not-found.tsx`, `error.tsx`, or `loading.tsx` states | `src/app/**` | DONE |
-| UI-21 | Dep | Footer | Social/newsletter entries in approved IA need real URLs + newsletter backend | `site-footer.tsx`; `D-038` | PARTIAL - WhatsApp + Facebook search live; exact Facebook URL/newsletter backend pending |
+| UI-21 | Dep | Footer | Social/newsletter entries in approved IA need real URLs + newsletter backend | `site-footer.tsx`; `D-038` | PARTIAL - WhatsApp + Facebook search live; email newsletter backend, admin list/CSV export and unsubscribe page done; exact Facebook URL pending |
 | UI-22 | Dep | Header | Announcement copy hardcodes shipping/COD values; should read settings | `site-header.tsx`; `D-018`/`D-031` | DONE - reads `system.announcement`; fallback is brand copy |
 | UI-23 | Dep | Product card | Sold-out state needed stock in `ProductCardData` | `catalog/queries.ts` | DONE - `inStock` derived from inventory |
 | UI-24 | Dep | Cart/PLP | Coupon field, pagination, availability filter, gallery lightbox are feature-level | `ui-inventory.md` | DEPENDENCY |
@@ -75,6 +75,9 @@
 | UI-31 | P2 | Buttons | Secondary (white) hover used a brass tint (`brass-soft/20`) that read green; primary darkens within its own family | `button.tsx`, `globals.css` | DONE - `surface-hover` token; secondary darkens white → warm ivory; error-page link uses the primitive |
 | UI-32 | P2 | Home | Added a single-line hero highlight ribbon (free shipping, COD, returns, brand line) | `app/(storefront)/page.tsx` | DONE - live settings values; olive band with brass-soft icons; seamless slow marquee, pauses on hover/focus; reduced motion static + scrollable; no invented copy |
 | UI-33 | P2 | Header | Nav text (14px, mixed weights) felt undersized; 20px icon glyphs felt light; `justify-between` left the nav off-centre with uneven optical gaps; icon hover used the brass tint | `site-header.tsx`, `shop-menu.tsx`, `header-search.tsx`, `mobile-menu.tsx` | DONE - 16px medium nav, 24px glyphs in 44px targets, true-centre 3-column grid at `lg+`, `surface-hover` icon cells |
+| UI-34 | P2 | Footer | Footer was plain: no newsletter, legal links stacked in a column, contact/social links text-only, and the red focus ring was low-contrast on olive | `site-footer.tsx` | DONE - compact email newsletter form, 5-column layout with a Contact column, legal + copyright bottom bar, brass-soft focus rings; link rows 44px coarse / 36px fine; hover uses accent-soft |
+| UI-35 | Dep | Newsletter | Campaign sending and double opt-in need ZeptoMail plus a sender/campaign flow; the current backend stores consent and exports active subscribers | `features/newsletter/*`, `/admin/newsletter` | DEPENDENCY - admin can export CSV meanwhile; no automatic sends until email is connected |
+| UI-36 | P2 | Typography | Product names used the display serif (Cinzel) on cards/PDP/cart, which read too fancy and slowed scanning | `product-card.tsx`, `product/[slug]/page.tsx`, `cart-line.tsx` | DONE - product names use Inter medium; Cinzel reserved for page/section headings and collections |
 
 ## 4. Execution waves
 

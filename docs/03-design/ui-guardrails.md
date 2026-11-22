@@ -42,6 +42,8 @@ the decision log, the decision log wins — flag the conflict and update this fi
 ### Typography
 - Use `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-price` — not raw `text-3xl/4xl/6xl`.
 - Display headings use Cinzel Decorative at **400** (`D-075`); 700 only where explicitly designed.
+- Product names (PDP H1, product cards, cart lines) use **Inter medium**, not Cinzel (`D-100`).
+  Cinzel is for page/section headings, collection names and brand statements.
 - Prices use `text-price tabular-nums` and `formatInr()`.
 
 ### States (complete, every time)
@@ -67,6 +69,8 @@ the decision log, the decision log wins — flag the conflict and update this fi
 - **Hero highlight ribbon (`D-093`):** slow seamless marquee (50s linear loop) on the decorative
   highlights strip. Pauses on hover/focus; reduced motion shows a static, horizontally scrollable
   line. Explicit client-directed exception to the ≤250ms motion rule — applies to this strip only.
+- **Footer link rows:** 44px on coarse pointers; 36px on fine pointers (desktop mouse) so the link
+  stack stays compact. The 44px touch target remains for touch input.
 
 ### Responsive & media
 - Verify 360 / 768 / 1280; no horizontal overflow; PLP grid 2 → 3 → 4.
@@ -91,6 +95,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |
 | Rotating hero phrase | `components/common/rotating-phrase.tsx` (one phrase visible, reserved width, static reduced-motion fallback; `D-089`) | layout-shifting text swaps, multiple phrases visible, or animation without a reduced-motion path |
 | Hero highlight ribbon | `app/(storefront)/page.tsx` `HeroRibbon` (single-line olive band at the hero's bottom edge, settings-driven, icon per highlight, slow marquee; `D-092`–`D-094`) | wrapping/multi-line strips, white/brass-tinted fills, invented shipping/COD values, a second hardcoded source, or animation without hover/focus pause and a reduced-motion fallback |
+| Footer | `components/layout/site-footer.tsx` (compact email newsletter form, icon contact/social links, legal + copyright bar; `D-096`–`D-098`) | fake success, WhatsApp in place of the email form, collecting email without a consent/privacy note, or legal links outside the footer bar |
 | Product card states | `features/catalog/components/product-card.tsx` (sold out / sale / made-to-order) | missing stock state |
 | Breadcrumbs | `components/common/breadcrumbs.tsx` | duplicated inline nav |
 | Empty states | `components/ui/empty-state.tsx` | bespoke empty `<div>` per page |
@@ -124,6 +129,11 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Inert admin nav/stats | Active nav + linked stat cards | UI-14 |
 | Secondary (white) button hover tinted brass (read green) | Secondary hover/active darkens the surface family via `surface-hover`, not brass | UI-31 |
 | Header nav undersized (14px mixed weights) and icon glyphs light (20px); brass-tinted icon hover; nav off-centre | 16px medium nav, 24px glyphs in 44px cells, `surface-hover` cells, 3-column grid centring the nav at `lg+` | UI-33 |
+| Footer implied an email newsletter without a backend | Footer form posts to the real subscriber backend with honeypot + IP-hash rate limit + consent note; no fake success | UI-34 |
+| Red focus ring on olive footer links (low contrast) | Footer links/CTA use a `brass-soft` focus outline | UI-34 |
+| Refined red used as hover text on olive (below AA) | Use `accent-soft` for red hover text/icons on olive | UI-34 |
+| Newsletter email collected without consent or an exit path | Consent note + Privacy link; unsubscribe page uses a per-subscriber token | UI-34/`UI-35` |
+| Product names set in the display serif (hard to scan in a grid) | Product names use Inter medium; Cinzel only for headings/collections | UI-36 |
 
 Any change that reintroduces a ledger issue is a **regression** and must be fixed in the same
 session that introduces it.

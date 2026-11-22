@@ -27,6 +27,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 | `brand-hover` | `#1D2913` | |
 | `accent` | `#B90D16` refined red | Primary CTA, links, focus |
 | `accent-hover` | `#A00810` | |
+| `accent-soft` | `#F2747C` | Accent text/icons on olive (hover) |
 | `highlight` | `#ED090C` brand red | Sale/badges, sparingly |
 | `brass` | `#B08D57` | Fine dividers, small icons, premium labels |
 | `brass-soft` | `#D9C39A` | Soft borders/labels |
@@ -41,6 +42,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - Ratio 60/30/10 (bone/olive/red); brass lives inside the accent budget.
 - Red is action/emphasis only — never large fills or body text. Brass is fine detail only.
 - Use refined red for buttons/links; reserve bright client red for sale/highlights.
+- On olive surfaces use `accent-soft` for red hover text/icons; refined red itself is below AA on olive.
 - Semantic tokens for `success`/`warning`/`danger`; AA contrast enforced.
 - Dark mode is **out of scope for v1** (tokens structured so it can be added later).
 
@@ -52,6 +54,8 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - **Fluid headings** via `clamp()`; display 40→64px, h1 32→48px, h2 26→36px, h3 20→24px.
 - **Display weight 400:** Cinzel Decorative ships 400/700/900; 600 would faux-bold, so display
   headings stay at 400 (`D-075`). UI emphasis uses Inter 600.
+- **Product names:** PDP H1, product cards and cart lines use **Inter medium**, not Cinzel.
+  Cinzel is for page/section headings, collection names and brand statements (`D-100`).
 - **Tabular numerals** for prices; Indian grouping (`₹1,25,000`).
 - Sentence-case headings; tighter tracking on large display.
 - Loading: **self-hosted `.woff2` via `next/font/local`** (no external font CDN); variable fonts, `font-display: swap`, subset + preload primary weights.
@@ -92,7 +96,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 
 - **Buttons:** primary = filled red; secondary = outline; ghost = text. Visible focus ring.
 - **Inputs:** label above, hint/error below, 44px touch targets, clear focus state.
-- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`, `SOLD OUT`).
+- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`, `SOLD OUT`); product names in **Inter medium**.
 - **Modals/drawers:** focus-trapped, ESC/close, scroll lock.
 - **Mobile:** sticky add-to-cart on PDP; filters in a drawer.
 

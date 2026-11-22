@@ -64,7 +64,7 @@ export function CartLine({ line }: { line: CartLineData }) {
           <div>
             <Link
               href={`/product/${line.productSlug}`}
-              className="font-display text-lg text-ink hover:text-accent"
+              className="text-lg font-medium text-ink hover:text-accent"
             >
               {line.title}
             </Link>

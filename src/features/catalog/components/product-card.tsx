@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
       <div className="space-y-1 pt-3">
         <p className="text-xs tracking-wide text-muted uppercase">{product.categoryName}</p>
-        <h3 className="font-display text-h3 leading-snug text-ink">{product.title}</h3>
+        <h3 className="text-h3 font-medium leading-snug text-ink">{product.title}</h3>
         <div className="flex items-baseline gap-2">
           <span className="text-price text-ink tabular-nums">{formatInr(product.pricePaise)}</span>
           {product.compareAtPricePaise ? (

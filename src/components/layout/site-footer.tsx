@@ -1,6 +1,8 @@
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { NewsletterForm } from "@/features/newsletter/components/newsletter-form";
 import { brand } from "@/lib/brand";
 
 const shopLinks = [
@@ -30,10 +32,13 @@ const legalLinks = [
   { label: "Terms", href: "/terms" },
 ];
 
+const footerLinkClassName =
+  "inline-flex min-h-11 items-center text-on-brand/80 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft";
+
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border bg-brand text-on-brand">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <footer className="mt-16 border-t border-brass-soft/30 bg-brand text-on-brand">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.4fr] lg:px-8">
         <div className="space-y-4">
           <Image
             src="/brand/onusri-wordmark-white.svg"
@@ -43,61 +48,103 @@ export function SiteFooter() {
             className="h-7 w-auto"
           />
           <p className="max-w-sm text-sm text-on-brand/75">
-            Traditional Assamese jewellery and Mekhela Sador, handcrafted in Duliajan, Assam.
-            Ready to ship and made to order for brides across Assam and the Northeast.
+            Traditional Assamese jewellery and Mekhela Sador, designed in Duliajan, Assam. Ready
+            to ship and made to order for weddings and celebrations across Assam and the Northeast.
           </p>
 
-          <address className="space-y-2 text-sm not-italic text-on-brand/75">
-            <p>{brand.address}</p>
-            <p>{brand.hours}</p>
-            <p className="flex flex-wrap gap-x-3 gap-y-1">
-              {brand.phones.map((phone) => (
-                <a key={phone.href} href={phone.href} className="hover:text-on-brand">
-                  {phone.label}
-                </a>
-              ))}
-            </p>
-            <p className="flex flex-wrap gap-x-3 gap-y-1">
-              <a
-                href={brand.whatsapp.href}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-on-brand"
-              >
-                WhatsApp
-              </a>
-              <a
-                href={brand.facebookUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-on-brand"
-              >
-                Facebook
-              </a>
-              <a
-                href={brand.mapUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-on-brand"
-              >
-                Find us
-              </a>
-            </p>
-          </address>
+          <div className="max-w-sm space-y-2 border-t border-on-brand/10 pt-5">
+            <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">Newsletter</p>
+            <p className="text-sm text-on-brand/75">New pieces, quietly shared. No noise.</p>
+            <NewsletterForm />
+          </div>
         </div>
 
         <FooterColumn title="Shop" links={shopLinks} />
         <FooterColumn title="Help" links={helpLinks} />
-        <div className="space-y-6">
-          <FooterColumn title="About" links={aboutLinks} />
-          <FooterColumn title="Legal" links={legalLinks} />
-        </div>
+        <FooterColumn title="About" links={aboutLinks} />
+        <FooterContact />
       </div>
 
-      <div className="border-t border-on-brand/15 px-4 py-4 text-center text-xs text-on-brand/60">
-        © {new Date().getFullYear()} Onusri. Handcrafted in Duliajan, Assam.
+      <div className="border-t border-on-brand/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between sm:flex-row sm:px-6 lg:px-8">
+          <p className="px-4 py-3 text-center text-xs text-on-brand/60 sm:px-0 sm:text-left">
+            © {new Date().getFullYear()} Onusri. Designed in Duliajan, Assam.
+          </p>
+          <nav aria-label="Legal" className="flex items-center gap-4 text-xs">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-11 items-center text-on-brand/70 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
+  );
+}
+
+function FooterContact() {
+  return (
+    <div>
+      <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">Contact</p>
+
+      <address className="mt-3 space-y-3 text-sm not-italic text-on-brand/75">
+        <p className="flex gap-2.5">
+          <MapPin className="mt-0.5 size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          <span>{brand.address}</span>
+        </p>
+        <p className="flex gap-2.5">
+          <Clock className="mt-0.5 size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          <span>{brand.hours}</span>
+        </p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Phone className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          {brand.phones.map((phone) => (
+            <a
+              key={phone.href}
+              href={phone.href}
+              className="inline-flex min-h-11 items-center transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+            >
+              {phone.label}
+            </a>
+          ))}
+        </p>
+      </address>
+
+      <nav aria-label="Social" className="mt-3 flex flex-wrap gap-x-4 text-sm text-on-brand/75">
+        <a
+          href={brand.whatsapp.href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+        >
+          <MessageCircle className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          WhatsApp
+        </a>
+        <a
+          href={brand.facebookUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+        >
+          <ExternalLink className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          Facebook
+        </a>
+        <a
+          href={brand.mapUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+        >
+          <MapPin className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
+          Find us
+        </a>
+      </nav>
+    </div>
   );
 }
 
@@ -110,14 +157,10 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <p className="text-xs tracking-widest text-brass-soft uppercase">{title}</p>
-      <div className="mt-3 grid gap-1 text-sm">
+      <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">{title}</p>
+      <div className="mt-3 grid gap-0 text-sm">
         {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="inline-flex min-h-11 items-center text-on-brand/80 hover:text-on-brand"
-          >
+          <Link key={link.href} href={link.href} className={footerLinkClassName}>
             {link.label}
           </Link>
         ))}

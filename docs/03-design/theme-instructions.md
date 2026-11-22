@@ -30,6 +30,7 @@ Benefit: rebranding = swap primitive values, not editing components.
 | `--color-brand-hover` | Hover/active brand | olive-800 `#1D2913` |
 | `--color-accent` | Primary CTA, links, focus | red-700 `#B90D16` |
 | `--color-accent-hover` | CTA hover/active | red-800 `#A00810` |
+| `--color-accent-soft` | Accent text/icons on olive surfaces | red-300 `#F2747C` |
 | `--color-highlight` | Sale badges / emphasis | red-500 `#ED090C` |
 | `--color-brass` | Fine accents, dividers, small icons | brass-500 `#B08D57` |
 | `--color-brass-soft` | Soft brass borders/labels | brass-300 `#D9C39A` |
@@ -82,7 +83,9 @@ utilities use the brand shadows automatically.
 Fluid utilities implemented in `@theme`: `text-display`, `text-h1`, `text-h2`, `text-h3`,
 `text-price` (≈1.25 ratio via `clamp()`). Display headings use **Cinzel Decorative 400** — the
 brand face ships 400/700/900, so 600 would faux-bold (`D-075`); UI text uses Inter 600 where
-emphasis is needed.
+emphasis is needed. **Product names** (PDP H1, product cards, cart lines) use **Inter medium**, not
+Cinzel; Cinzel is reserved for page/section headings, collection names and brand statements
+(`D-100`).
 
 | Token | Use | Size (fluid) | Weight | Line-height |
 |---|---|---|---|---|

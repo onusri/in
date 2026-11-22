@@ -74,6 +74,11 @@ enum DesignRequestStatus {
   LOST
 }
 
+enum NewsletterStatus {
+  SUBSCRIBED
+  UNSUBSCRIBED
+}
+
 // ───────────────────────────── Catalog ─────────────────────────────
 
 model Category {
@@ -283,6 +288,22 @@ model Customer {
   redemptions   CouponRedemption[]
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
+}
+
+model NewsletterSubscriber {
+  id               String           @id @default(cuid())
+  email            String           @unique
+  status           NewsletterStatus @default(SUBSCRIBED)
+  source           String           @default("footer")
+  unsubscribeToken String           @unique @default(cuid())
+  consentAt        DateTime         @default(now())
+  unsubscribedAt   DateTime?
+  ipHash           String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
 }
 
 model AdminUser {

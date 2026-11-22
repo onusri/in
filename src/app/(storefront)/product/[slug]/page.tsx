@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             >
               {product.category.name}
             </Link>
-            <h1 className="font-display text-h1 leading-tight text-ink">{product.title}</h1>
+            <h1 className="text-h1 font-medium leading-tight text-ink">{product.title}</h1>
             {product.shortDescription ? (
               <p className="text-muted">{product.shortDescription}</p>
             ) : null}
@@ -115,7 +115,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <div className="grid gap-3 border-y border-border py-5 text-sm text-muted sm:grid-cols-2">
             <TrustItem icon={<Truck className="size-4" />} text="Delivery across Assam & the Northeast" />
-            <TrustItem icon={<BadgeCheck className="size-4" />} text="Handcrafted in Duliajan" />
+            <TrustItem icon={<BadgeCheck className="size-4" />} text="Designed in Duliajan" />
             <TrustItem icon={<ShieldCheck className="size-4" />} text="COD available" />
             <TrustItem icon={<RotateCcw className="size-4" />} text="7-day returns & size exchange" />
           </div>

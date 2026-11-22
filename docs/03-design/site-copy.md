@@ -56,13 +56,14 @@ update this deck in the same session.
 - Account / wishlist / cart labels use standard accessible names.
 
 ### Footer
+- Newsletter block (in the footer): label `Newsletter`, line `New pieces, quietly shared. No noise.`, email field + `Subscribe`, consent note `By subscribing you agree to receive occasional updates. See our Privacy Policy.`, success `You're on the list. Look out for our next note.`
 - Blurb: `Traditional Assamese jewellery and Mekhela Sador, designed in Duliajan, Assam. Ready to ship and made to order for weddings and celebrations across Assam and the Northeast.`
 - Shop: Necklaces, Earrings & Earcuffs, Bridal Sets, Mekhela Sador, Collections.
 - Help: Contact, Shipping & Returns, FAQ, Size Guide.
 - About: Our Story, Custom Design, Lookbook, Journal.
-- Legal: Privacy, Terms.
+- Legal: Privacy, Terms (bottom bar with the copyright line).
 - Contact block: both phones, WhatsApp, address, hours, Facebook.
-- Bottom: `© {year} Onusri. Designed in Duliajan, Assam.`
+- Bottom: `© {year} Onusri. Designed in Duliajan, Assam.` with Privacy / Terms on the right.
 
 ## 4. Home
 
@@ -151,12 +152,12 @@ update this deck in the same session.
 
 ## 11. Privacy (draft for client/legal review)
 
-- Collect: name, phone, email, delivery address, order details, OTP verification, payment status.
-- Use: fulfil orders, verify COD, provide support, prevent fraud, improve the store.
+- Collect: name, phone, email, delivery address, order details, OTP verification, payment status, newsletter email + consent time when subscribed.
+- Use: fulfil orders, verify COD, provide support, prevent fraud, improve the store; send occasional newsletter updates to subscribers.
 - Share: payment provider (Razorpay), delivery partner, SMS/email providers, hosting/database - only what is needed.
 - Payments: Razorpay hosted checkout; card data never touches Onusri servers.
 - Cookies: cart, session, and security cookies; analytics only when enabled.
-- Retention: order records as required by law; marketing consent can be withdrawn.
+- Retention: order records as required by law; marketing consent can be withdrawn via the unsubscribe link in every newsletter email, or by calling/messaging us.
 - Rights: call or WhatsApp to access, correct, or delete data.
 - Contact: phones/WhatsApp/address. No public email.
 
