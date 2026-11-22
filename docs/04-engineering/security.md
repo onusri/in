@@ -63,6 +63,9 @@ change**, not a phase.
 - Server Actions are public endpoints — treat them as untrusted input.
 - Admin order transitions are server-checked by role, validated by the status machine, audited in
   `OrderEvent`, and cancellation restocks only `CONFIRMED`/`PACKED` orders.
+- Admin product saves are role-checked; stock updates lock the inventory row and can't drop below
+  reserved units; removed variants are archived, not deleted; published products require an image +
+  active variant. Product image URLs are limited to `/images` or ImageKit hosts.
 
 ## Payment security
 
@@ -99,6 +102,8 @@ change**, not a phase.
 - File uploads (design request): validate MIME + size, scan/limit, store on ImageKit, never execute.
 - Output encoding; React escapes by default — avoid `dangerouslySetInnerHTML` except sanitised content.
 - PII minimisation: collect only what's needed; mask phone/email in logs.
+- Cart/checkout re-checks that every line is an active variant of a `PUBLISHED`, non-deleted
+  product; archived/deactivated items are rejected.
 
 ## Secrets & config
 

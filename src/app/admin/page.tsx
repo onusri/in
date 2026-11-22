@@ -84,9 +84,12 @@ export default async function AdminDashboardPage() {
             <ul className="divide-y divide-border text-sm">
               {data.lowStock.map((inventory) => (
                 <li key={inventory.variantId} className="flex justify-between gap-3 py-2">
-                  <span className="text-ink">
-                    {inventory.variant.product.title} · {inventory.variant.sku}
-                  </span>
+                  <Link
+                    href={`/admin/products/${inventory.variant.product.id}`}
+                    className="text-ink underline"
+                  >
+                    {inventory.variant.product.title} - {inventory.variant.sku}
+                  </Link>
                   <span className="text-muted">
                     {inventory.quantity} left (threshold {inventory.lowStockThreshold})
                   </span>

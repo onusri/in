@@ -120,9 +120,27 @@ export async function updateCartItem(input: {
 
   const item = await db.cartItem.findFirst({
     where: { id: parsed.data.itemId, cartId: cart.id },
-    include: { variant: { include: { inventory: true } } },
+    include: {
+      variant: {
+        include: {
+          inventory: true,
+          product: { select: { status: true, deletedAt: true } },
+        },
+      },
+    },
   });
   if (!item) return { ok: false, error: "NOT_FOUND" };
+
+  if (
+    !item.variant.isActive ||
+    item.variant.product.status !== "PUBLISHED" ||
+    item.variant.product.deletedAt
+  ) {
+    await db.cartItem.delete({ where: { id: item.id } });
+    revalidatePath("/", "layout");
+    revalidatePath("/cart");
+    return { ok: true, itemCount: await cartItemCount(cart.id) };
+  }
 
   const available = item.variant.inventory
     ? Math.max(item.variant.inventory.quantity - item.variant.inventory.reserved, 0)

@@ -97,6 +97,14 @@ export async function quoteCart({
 
   let subtotalPaise = 0;
   for (const item of cart.items) {
+    if (
+      !item.variant.isActive ||
+      item.variant.product.status !== "PUBLISHED" ||
+      item.variant.product.deletedAt
+    ) {
+      return { ok: false, error: "OUT_OF_STOCK" };
+    }
+
     const available = item.variant.inventory
       ? item.variant.inventory.quantity - item.variant.inventory.reserved
       : 0;

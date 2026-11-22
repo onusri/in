@@ -64,7 +64,7 @@ Use these consistently at the top of any document:
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
-- Admin: **order management built** — dashboard, orders, statuses, packing slip (`D-067`)
+- Admin: **orders + products/inventory built** — dashboard, orders, statuses, packing slip, product/variant/stock editor (`D-067`/`D-072`); categories/collections next
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — keyword search, header/mobile entry, noindex results (`D-069`)
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

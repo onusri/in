@@ -6,6 +6,7 @@ import { requireAdmin } from "@/features/admin/auth";
 
 const navigation = [
   { label: "Dashboard", href: "/admin" },
+  { label: "Products", href: "/admin/products" },
   { label: "Orders", href: "/admin/orders" },
 ];
 
