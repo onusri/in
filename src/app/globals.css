@@ -102,9 +102,22 @@
     outline-offset: 2px;
   }
 
+  a[href]:not([aria-disabled="true"]),
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="button"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  input[type="submit"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   /* Iconography spec — design-language §7 */
   svg.lucide {
     stroke-width: 1.5;
+  }
+
+  .product-quick-view::backdrop {
+    background-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

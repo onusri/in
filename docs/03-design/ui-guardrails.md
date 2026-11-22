@@ -48,6 +48,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 
 ### States (complete, every time)
 - Interactive: default · hover · focus-visible · active · disabled · loading · error.
+- Enabled buttons, links and `role="button"` controls show a pointer cursor; disabled controls do not.
 - Async screens: a route `loading.tsx` or skeleton; lists: an empty state; failures: an error state.
 - Forms: inline field errors **and** a summary with anchors on submit failure.
 - Overlays/drawers/menus: ESC, close control, focus management/trap, scroll lock, `aria-*`.
@@ -96,7 +97,8 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Rotating hero phrase | `components/common/rotating-phrase.tsx` (one phrase visible, reserved width, static reduced-motion fallback; `D-089`) | layout-shifting text swaps, multiple phrases visible, or animation without a reduced-motion path |
 | Hero highlight ribbon | `app/(storefront)/page.tsx` `HeroRibbon` (single-line olive band at the hero's bottom edge, settings-driven, icon per highlight, slow marquee; `D-092`–`D-094`) | wrapping/multi-line strips, white/brass-tinted fills, invented shipping/COD values, a second hardcoded source, or animation without hover/focus pause and a reduced-motion fallback |
 | Footer | `components/layout/site-footer.tsx` (compact email newsletter form, icon contact/social links, legal + copyright bar; `D-096`–`D-098`) | fake success, WhatsApp in place of the email form, collecting email without a consent/privacy note, or legal links outside the footer bar |
-| Product card states | `features/catalog/components/product-card.tsx` (sold out / sale / made-to-order) | missing stock state |
+| Product card states | `features/catalog/components/product-card.tsx` (image link + title link as siblings; wishlist heart; quiet action rail; sold out / sale / made-to-order; `D-101`) | interactive buttons nested inside the card anchor, hover-only actions on touch, or a second quick-view implementation |
+| Product quick view | `features/catalog/components/product-quick-view.tsx` (one shared native `<dialog>` portalled to body; variant choice, add to cart, wishlist, full-details link; `D-101`) | a quick view without focus trap/scroll lock, a per-card dialog copy, or guessing a variant |
 | Breadcrumbs | `components/common/breadcrumbs.tsx` | duplicated inline nav |
 | Empty states | `components/ui/empty-state.tsx` | bespoke empty `<div>` per page |
 | Loading | route `loading.tsx` + `components/ui/skeleton.tsx` | blank screen / layout shift |
@@ -134,6 +136,10 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Refined red used as hover text on olive (below AA) | Use `accent-soft` for red hover text/icons on olive | UI-34 |
 | Newsletter email collected without consent or an exit path | Consent note + Privacy link; unsubscribe page uses a per-subscriber token | UI-34/`UI-35` |
 | Product names set in the display serif (hard to scan in a grid) | Product names use Inter medium; Cinzel only for headings/collections | UI-36 |
+| Interactive buttons nested inside the product-card link | Card image/title links and action buttons are siblings; quick actions sit outside anchors | UI-37 |
+| Quick view without focus/scroll handling | One shared native `<dialog>` portalled to body, `showModal`, body lock, focus return | UI-37 |
+| Multi-variant card add guessed a variant | Single variant adds directly; multiple variants open quick view for an explicit choice | UI-37 |
+| Default arrow cursor on enabled buttons/links | Global base rule sets `cursor: pointer` on enabled interactive controls | UI-38 |
 
 Any change that reintroduces a ledger issue is a **regression** and must be fixed in the same
 session that introduces it.

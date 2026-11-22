@@ -69,8 +69,9 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
 - **Purpose:** Browse + filter + sort.
-- **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid (product names in Inter medium), pagination/load-more, empty state.
-- **States:** loading skeletons, empty results, filtered.
+- **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid, pagination/load-more, empty state.
+- **Product card (`D-101`):** image with sale/made-to-order/sold-out badges and a floating wishlist heart; Inter-medium name; price; a quiet action rail with **Add to cart** (single variant) or **Choose options** (multi-variant), plus a **Quick view** icon opening one shared modal with variant choice, add to cart, wishlist, and full-details link. Actions are always visible (touch-safe), not hover-only.
+- **States:** loading skeletons, empty results, filtered; card actions cover pending, added, sold out, and error.
 - **Mobile:** filters in drawer; 2-col grid.
 
 ### Product Detail (PDP) — `/product/[slug]`
@@ -95,7 +96,7 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Account
 - **`/account`** dashboard: recent orders, quick links.
 - **`/account/orders`** list + **`/account/orders/[id]`** detail with status timeline + tracking + invoice.
-- **`/account/wishlist`** grid with move-to-cart/remove.
+- **`/account/wishlist`** grid of product cards (heart/add/quick view); removing the heart updates the saved state.
 - **`/account/addresses`** CRUD.
 - **`/account/profile`** contact details.
 

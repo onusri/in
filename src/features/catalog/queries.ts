@@ -8,6 +8,7 @@ export type ProductCardData = {
   id: string;
   title: string;
   slug: string;
+  shortDescription: string | null;
   pricePaise: number;
   compareAtPricePaise: number | null;
   imageUrl: string;
@@ -15,6 +16,7 @@ export type ProductCardData = {
   categoryName: string;
   isMadeToOrder: boolean;
   inStock: boolean;
+  variants: ProductVariantData[];
 };
 
 export type ProductVariantData = {
@@ -51,19 +53,50 @@ export type ProductDetailData = {
   related: ProductCardData[];
 };
 
-const productCardInclude = {
+export const productCardInclude = {
   images: { orderBy: { position: "asc" as const }, take: 1 },
   variants: {
     where: { isActive: true },
     orderBy: { pricePaise: "asc" as const },
-    include: { inventory: { select: { quantity: true, reserved: true } } },
+    include: {
+      inventory: { select: { quantity: true, reserved: true } },
+      optionValues: { include: { optionValue: { select: { value: true } } } },
+    },
   },
   category: true,
 } satisfies Prisma.ProductInclude;
 
 type ProductCardRecord = Prisma.ProductGetPayload<{ include: typeof productCardInclude }>;
 
-function toCard(product: ProductCardRecord): ProductCardData {
+type VariantRecord = {
+  id: string;
+  sku: string;
+  pricePaise: number;
+  compareAtPricePaise: number | null;
+  inventory: { quantity: number; reserved: number } | null;
+  optionValues: { optionValue: { value: string } }[];
+};
+
+function toVariantData(variant: VariantRecord): ProductVariantData {
+  const label =
+    variant.optionValues
+      .map((entry) => entry.optionValue.value)
+      .sort()
+      .join(" / ") || variant.sku;
+  const available = variant.inventory
+    ? variant.inventory.quantity - variant.inventory.reserved
+    : 0;
+
+  return {
+    id: variant.id,
+    label,
+    pricePaise: variant.pricePaise,
+    compareAtPricePaise: variant.compareAtPricePaise,
+    inStock: available > 0,
+  };
+}
+
+export function toProductCardData(product: ProductCardRecord): ProductCardData {
   const image = product.images[0];
   const variant = product.variants[0];
   const inStock = product.variants.some((candidate) => {
@@ -75,6 +108,7 @@ function toCard(product: ProductCardRecord): ProductCardData {
     id: product.id,
     title: product.title,
     slug: product.slug,
+    shortDescription: product.shortDescription,
     pricePaise: variant?.pricePaise ?? 0,
     compareAtPricePaise: variant?.compareAtPricePaise ?? null,
     imageUrl: image?.url ?? "/images/placeholder.svg",
@@ -82,6 +116,7 @@ function toCard(product: ProductCardRecord): ProductCardData {
     categoryName: product.category.name,
     isMadeToOrder: product.isMadeToOrder,
     inStock,
+    variants: product.variants.map(toVariantData),
   };
 }
 
@@ -115,7 +150,7 @@ export async function getCollectionBySlug(slug: string) {
 
   return {
     collection,
-    products: collection.products.map((entry) => toCard(entry.product)),
+    products: collection.products.map((entry) => toProductCardData(entry.product)),
   };
 }
 
@@ -154,7 +189,7 @@ export async function getProductsByCategory(
         : { createdAt: "desc" },
   });
 
-  let cards = products.map(toCard);
+  let cards = products.map(toProductCardData);
 
   if (options.sort === "price-asc") cards = cards.sort((a, b) => a.pricePaise - b.pricePaise);
   if (options.sort === "price-desc") cards = cards.sort((a, b) => b.pricePaise - a.pricePaise);
@@ -170,7 +205,7 @@ export async function getFeaturedProducts(limit = 4) {
     take: limit,
   });
 
-  return products.map(toCard);
+  return products.map(toProductCardData);
 }
 
 export async function getNewArrivals(limit = 4) {
@@ -181,7 +216,7 @@ export async function getNewArrivals(limit = 4) {
     take: limit,
   });
 
-  return products.map(toCard);
+  return products.map(toProductCardData);
 }
 
 export async function searchProducts(query: string, limit = 48): Promise<ProductCardData[]> {
@@ -206,7 +241,7 @@ export async function searchProducts(query: string, limit = 48): Promise<Product
     take: limit,
   });
 
-  return products.map(toCard);
+  return products.map(toProductCardData);
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductDetailData | null> {
@@ -247,24 +282,7 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
     take: 4,
   });
 
-  const variants: ProductVariantData[] = product.variants.map((variant) => {
-    const label =
-      variant.optionValues
-        .map((entry) => entry.optionValue.value)
-        .sort()
-        .join(" / ") || variant.sku;
-    const available = variant.inventory
-      ? variant.inventory.quantity - variant.inventory.reserved
-      : 0;
-
-    return {
-      id: variant.id,
-      label,
-      pricePaise: variant.pricePaise,
-      compareAtPricePaise: variant.compareAtPricePaise,
-      inStock: available > 0,
-    };
-  });
+  const variants: ProductVariantData[] = product.variants.map(toVariantData);
 
   return {
     id: product.id,
@@ -289,6 +307,6 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
     },
     images: product.images.map((image) => ({ url: image.url, alt: image.alt ?? product.title })),
     variants,
-    related: related.map(toCard),
+    related: related.map(toProductCardData),
   };
 }

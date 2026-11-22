@@ -1,10 +1,9 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { WishlistButton } from "@/features/accounts/components/wishlist-button";
 import { requireCustomer } from "@/features/accounts/auth";
 import { getWishlistProducts } from "@/features/accounts/queries";
-import { ProductCard } from "@/features/catalog/components/product-card";
+import { ProductGrid } from "@/features/catalog/components/product-grid";
 
 export const metadata = { title: "Wishlist" };
 
@@ -34,14 +33,7 @@ export default async function AccountWishlistPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-          {products.map((product) => (
-            <div key={product.id} className="space-y-3">
-              <ProductCard product={product} />
-              <WishlistButton productId={product.id} initialWishlisted />
-            </div>
-          ))}
-        </div>
+        <ProductGrid products={products} />
       )}
     </div>
   );

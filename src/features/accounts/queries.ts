@@ -1,4 +1,8 @@
-import type { ProductCardData } from "@/features/catalog/queries";
+import {
+  productCardInclude,
+  toProductCardData,
+  type ProductCardData,
+} from "@/features/catalog/queries";
 import { getDb } from "@/lib/db";
 
 import type { AddressData } from "./address-types";
@@ -59,48 +63,28 @@ export async function isWishlisted(customerId: string, productId: string): Promi
   return Boolean(item);
 }
 
+export async function getWishlistProductIds(
+  customerId: string,
+  productIds: string[],
+): Promise<Set<string>> {
+  if (productIds.length === 0) return new Set();
+
+  const rows = await getDb().wishlistItem.findMany({
+    where: { customerId, productId: { in: productIds } },
+    select: { productId: true },
+  });
+
+  return new Set(rows.map((row) => row.productId));
+}
+
 export async function getWishlistProducts(customerId: string): Promise<ProductCardData[]> {
   const items = await getDb().wishlistItem.findMany({
     where: { customerId },
     orderBy: { createdAt: "desc" },
-    include: {
-      product: {
-        include: {
-          images: { orderBy: { position: "asc" }, take: 1 },
-          variants: {
-            where: { isActive: true },
-            orderBy: { pricePaise: "asc" },
-            include: { inventory: { select: { quantity: true, reserved: true } } },
-          },
-          category: true,
-        },
-      },
-    },
+    include: { product: { include: productCardInclude } },
   });
 
   return items
     .filter((item) => item.product.status === "PUBLISHED" && !item.product.deletedAt)
-    .map((item) => {
-      const product = item.product;
-      const image = product.images[0];
-      const variant = product.variants[0];
-      const inStock = product.variants.some((candidate) => {
-        const available =
-          (candidate.inventory?.quantity ?? 0) - (candidate.inventory?.reserved ?? 0);
-        return available > 0;
-      });
-
-      return {
-        id: product.id,
-        title: product.title,
-        slug: product.slug,
-        pricePaise: variant?.pricePaise ?? 0,
-        compareAtPricePaise: variant?.compareAtPricePaise ?? null,
-        imageUrl: image?.url ?? "/images/placeholder.svg",
-        imageAlt: image?.alt ?? product.title,
-        categoryName: product.category.name,
-        isMadeToOrder: product.isMadeToOrder,
-        inStock,
-      };
-    });
+    .map((item) => toProductCardData(item.product));
 }

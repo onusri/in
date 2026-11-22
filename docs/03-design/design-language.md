@@ -96,7 +96,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 
 - **Buttons:** primary = filled red; secondary = outline; ghost = text. Visible focus ring.
 - **Inputs:** label above, hint/error below, 44px touch targets, clear focus state.
-- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`, `SOLD OUT`); product names in **Inter medium**.
+- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`, `SOLD OUT`); product names in **Inter medium**. A quiet action rail below the price carries **add to cart / choose options**, **quick view**, and a wishlist heart on the image (`D-101`).
 - **Modals/drawers:** focus-trapped, ESC/close, scroll lock.
 - **Mobile:** sticky add-to-cart on PDP; filters in a drawer.
 

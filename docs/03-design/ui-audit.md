@@ -56,7 +56,7 @@
 | UI-12 | P1 | PLP | Mobile filters not a drawer; no loading skeleton; availability filter absent | `shop/[category]/page.tsx` | PARTIAL — sheet + skeleton done; availability filter needs feature |
 | UI-13 | P1 | PDP | No sticky mobile add-to-cart; size guide not linked from selector; no screen-colour note | `product/[slug]/page.tsx`, `variant-selector.tsx` | PARTIAL — sticky CTA, guide link, note, hover zoom done; lightbox pending |
 | UI-14 | P1 | Admin | Nav had no active state; dashboard stats inert; table headers not scoped | `admin/layout.tsx`, `admin/page.tsx` | DONE |
-| UI-15 | P2 | Product card | No SOLD OUT overlay; no wishlist toggle; price not 18–20px | `product-card.tsx` | PARTIAL — sold-out + price done; wishlist toggle pending |
+| UI-15 | P2 | Product card | No SOLD OUT overlay; no wishlist toggle; price not 18–20px | `product-card.tsx` | DONE — sold-out + price + wishlist toggle + quick actions/quick view (`D-101`) |
 | UI-16 | P2 | Breadcrumbs | Duplicated markup in PLP/PDP; no shared component | `shop/[category]/page.tsx`, `product/[slug]/page.tsx` | DONE |
 | UI-17 | P2 | Home | “New arrivals” view-all pointed to `/shop/necklaces` | `app/(storefront)/page.tsx` | DONE — `/collections/kesaxun` |
 | UI-18 | P2 | Account | “Account” stat showed role (`CUSTOMER`) as a value | `account/page.tsx` | DONE — removed |
@@ -78,6 +78,8 @@
 | UI-34 | P2 | Footer | Footer was plain: no newsletter, legal links stacked in a column, contact/social links text-only, and the red focus ring was low-contrast on olive | `site-footer.tsx` | DONE - compact email newsletter form, 5-column layout with a Contact column, legal + copyright bottom bar, brass-soft focus rings; link rows 44px coarse / 36px fine; hover uses accent-soft |
 | UI-35 | Dep | Newsletter | Campaign sending and double opt-in need ZeptoMail plus a sender/campaign flow; the current backend stores consent and exports active subscribers | `features/newsletter/*`, `/admin/newsletter` | DEPENDENCY - admin can export CSV meanwhile; no automatic sends until email is connected |
 | UI-36 | P2 | Typography | Product names used the display serif (Cinzel) on cards/PDP/cart, which read too fancy and slowed scanning | `product-card.tsx`, `product/[slug]/page.tsx`, `cart-line.tsx` | DONE - product names use Inter medium; Cinzel reserved for page/section headings and collections |
+| UI-37 | P2 | Product card | Cards only linked to the PDP; no wishlist, quick add, or quick view in the grid | `product-card.tsx`, `product-grid-client.tsx`, `product-quick-view.tsx`, `product-grid.tsx` | DONE - quiet action rail + floating wishlist heart + shared native-dialog quick view; single-variant adds directly, multi-variant chooses in the modal |
+| UI-38 | P2 | Interaction | Enabled buttons (quick view, wishlist, search, Shop nav) kept the default arrow cursor; Tailwind v4 preflight no longer sets pointer on buttons | `globals.css` | DONE - global base rule: pointer on enabled `button`, `[role="button"]`, `a[href]`, submit/reset/button inputs; disabled excluded |
 
 ## 4. Execution waves
 
@@ -95,8 +97,8 @@ feature-building session; the UI session only prepares layout space where nothin
 
 - `npm run typecheck` — pass.
 - `npm run lint` — pass.
-- `npm test` — 38/38 pass.
-- `npm run build` — pass (32 routes).
+- `npm test` — 47/47 pass.
+- `npm run build` — pass (33 routes).
 - Runtime smoke: `/`, `/shop/necklaces`, `/product/kesaxun-bridal-set`,
   `/collections/kesaxun`, `/cart`, `/search?q=kesaxun`, `/login` → 200; unknown URL → 404.
 - Menu bugfix re-verified via CDP at 320/360/390/768/1024/1280: mobile menu is full-viewport,

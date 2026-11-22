@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart } from "lucide-react";
+import { Heart, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
@@ -10,17 +10,24 @@ import { toggleWishlist } from "../wishlist-actions";
 
 export function WishlistButton({
   productId,
-  initialWishlisted,
+  initialWishlisted = false,
+  wishlisted: controlledWishlisted,
+  onWishlistChange,
   fullWidth = true,
+  iconOnly = false,
 }: {
   productId: string;
-  initialWishlisted: boolean;
+  initialWishlisted?: boolean;
+  wishlisted?: boolean;
+  onWishlistChange?: (wishlisted: boolean) => void;
   fullWidth?: boolean;
+  iconOnly?: boolean;
 }) {
   const router = useRouter();
-  const [wishlisted, setWishlisted] = useState(initialWishlisted);
+  const [localWishlisted, setLocalWishlisted] = useState(initialWishlisted);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const wishlisted = controlledWishlisted ?? localWishlisted;
 
   function toggle() {
     setError(null);
@@ -38,12 +45,49 @@ export function WishlistButton({
           return;
         }
 
-        setWishlisted(result.wishlisted);
+        if (onWishlistChange) {
+          onWishlistChange(result.wishlisted);
+        } else {
+          setLocalWishlisted(result.wishlisted);
+        }
         router.refresh();
       } catch {
         setError("Could not update your wishlist.");
       }
     });
+  }
+
+  if (iconOnly) {
+    const label = wishlisted ? "Remove from wishlist" : "Save to wishlist";
+
+    return (
+      <>
+        <button
+          type="button"
+          aria-label={label}
+          aria-pressed={wishlisted}
+          aria-busy={isPending || undefined}
+          title={label}
+          disabled={isPending}
+          onClick={toggle}
+          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink shadow-sm backdrop-blur transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-60"
+        >
+          {isPending ? (
+            <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Heart
+              className={wishlisted ? "size-5 fill-accent text-accent" : "size-5"}
+              aria-hidden="true"
+            />
+          )}
+        </button>
+        {error ? (
+          <p className="sr-only" role="alert">
+            {error}
+          </p>
+        ) : null}
+      </>
+    );
   }
 
   return (

@@ -114,7 +114,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 | Checkbox / Radio / Switch | keyboard, indeterminate (checkbox) |
 | Quantity stepper | min/max, disabled at bounds |
 | Badge / Tag | variants: new, sold-out, sale |
-| Card (product) | image, title, price, wishlist toggle, sold-out overlay, hover zoom |
+| Card (product) | image, title, price, wishlist toggle, sold-out overlay, hover zoom; always-visible quick-action rail (add to cart / choose options, quick view) and one shared quick-view modal (`D-101`) |
 | Gallery / lightbox | swipe (mobile), thumbnails, zoom, video (optional) |
 | Variant selector | swatch + text, disabled/out-of-stock per option |
 | Accordion | PDP details (details/care/shipping) |

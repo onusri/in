@@ -54,6 +54,7 @@ update this deck in the same session.
   - **Collections:** Festive jewellery; New arrivals; Mekhela Sador; Bridal.
 - Search placeholder: `Search Kesaxun, Golpota, Mekhela Sador...`
 - Account / wishlist / cart labels use standard accessible names.
+- Product card actions: `Add to cart` (single variant), `Choose options` (multi-variant), `Quick view`, `Save to wishlist` / `Saved to wishlist`, `Added`. Quick view: `Choose an option`, `Add to cart`, `View full details`.
 
 ### Footer
 - Newsletter block (in the footer): label `Newsletter`, line `New pieces, quietly shared. No noise.`, email field + `Subscribe`, consent note `By subscribing you agree to receive occasional updates. See our Privacy Policy.`, success `You're on the list. Look out for our next note.`

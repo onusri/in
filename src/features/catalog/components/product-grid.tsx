@@ -1,11 +1,13 @@
 import { Gem } from "lucide-react";
 
 import { EmptyState } from "@/components/ui/empty-state";
+import { getWishlistProductIds } from "@/features/accounts/queries";
+import { auth } from "@/lib/auth";
 
 import type { ProductCardData } from "../queries";
-import { ProductCard } from "./product-card";
+import { ProductGridClient } from "./product-grid-client";
 
-export function ProductGrid({ products }: { products: ProductCardData[] }) {
+export async function ProductGrid({ products }: { products: ProductCardData[] }) {
   if (products.length === 0) {
     return (
       <EmptyState
@@ -16,11 +18,13 @@ export function ProductGrid({ products }: { products: ProductCardData[] }) {
     );
   }
 
-  return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
-    </div>
-  );
+  const session = await auth();
+  const wishlisted = session?.user?.id
+    ? await getWishlistProductIds(
+        session.user.id,
+        products.map((product) => product.id),
+      )
+    : new Set<string>();
+
+  return <ProductGridClient products={products} wishlistedIds={Array.from(wishlisted)} />;
 }
