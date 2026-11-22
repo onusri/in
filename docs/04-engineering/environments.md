@@ -15,6 +15,13 @@
 
 Every PR gets a preview deploy (Vercel) with an isolated DB branch — reviewers can test safely.
 
+## Local server (Windows)
+
+- Start: `pwsh -File scripts/dev-start.ps1` → http://localhost:3000. Idempotent: if a server is
+  already running, it reports the URL instead of starting another.
+- Stop: `pwsh -File scripts/dev-stop.ps1 -Port 3000`.
+- Next.js allows only **one dev server per project directory**; stop it before switching ports.
+
 ## Environment variables (names only — no secrets here)
 
 ```txt

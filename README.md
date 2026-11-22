@@ -19,6 +19,15 @@ A direct-to-consumer storefront for Onusri (India) covering:
 - Content: blog / lookbook and a **bespoke custom-design request** funnel
 - SEO-first, mobile-first, performance-budgeted
 
+## Local development
+
+```powershell
+pwsh -File scripts/dev-start.ps1          # http://localhost:3000
+pwsh -File scripts/dev-stop.ps1           # stop it
+```
+
+Use `-Port 3100` if 3000 is busy.
+
 ## Documentation map
 
 | Folder | Purpose |
