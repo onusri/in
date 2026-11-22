@@ -14,6 +14,7 @@ export type ProductCardData = {
   imageAlt: string;
   categoryName: string;
   isMadeToOrder: boolean;
+  inStock: boolean;
 };
 
 export type ProductVariantData = {
@@ -52,7 +53,11 @@ export type ProductDetailData = {
 
 const productCardInclude = {
   images: { orderBy: { position: "asc" as const }, take: 1 },
-  variants: { where: { isActive: true }, orderBy: { pricePaise: "asc" as const }, take: 1 },
+  variants: {
+    where: { isActive: true },
+    orderBy: { pricePaise: "asc" as const },
+    include: { inventory: { select: { quantity: true, reserved: true } } },
+  },
   category: true,
 } satisfies Prisma.ProductInclude;
 
@@ -61,6 +66,10 @@ type ProductCardRecord = Prisma.ProductGetPayload<{ include: typeof productCardI
 function toCard(product: ProductCardRecord): ProductCardData {
   const image = product.images[0];
   const variant = product.variants[0];
+  const inStock = product.variants.some((candidate) => {
+    const available = (candidate.inventory?.quantity ?? 0) - (candidate.inventory?.reserved ?? 0);
+    return available > 0;
+  });
 
   return {
     id: product.id,
@@ -72,6 +81,7 @@ function toCard(product: ProductCardRecord): ProductCardData {
     imageAlt: image?.alt ?? product.title,
     categoryName: product.category.name,
     isMadeToOrder: product.isMadeToOrder,
+    inStock,
   };
 }
 

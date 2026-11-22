@@ -1,7 +1,7 @@
 # Requirements
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-22
 
 Requirement IDs are permanent. Status: `PROPOSED` · `CONFIRMED` · `DEFERRED` · `DROPPED`.
 Each CONFIRMED requirement should reference the decision that confirmed it (e.g. `D-004`).
@@ -11,6 +11,9 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 ## Functional requirements
 
 ### Catalogue & product discovery (`FR-CAT`)
+
+Confirmed range: Assamese jewellery (**Axomiya gohona**) + **Mekhela Sador/bridal outfits**;
+no sarees, lehengas, kurta sets, or dupattas (`D-085`).
 
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
@@ -99,6 +102,9 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 
 - Single currency (INR) for v1 — **confirmed** (`D-020`, Q-002); international deferred to v2.
 - English-only storefront for v1 — **confirmed** (`D-021`, Q-005); i18n deferred.
-- Client supplies all product photography and copy.
+- Product range is Assamese jewellery + Mekhela Sador — **confirmed** (`D-085`).
+- Launch shipping is **Assam + Northeast only** — **confirmed** (`D-086`).
+- Client supplies all product photography and copy; placeholders stay until photos arrive (`D-088`).
+- No public business email; enquiries use the contact form, phone, or Facebook (`D-088`).
 - Razorpay account and KYC completed by client.
 - One warehouse / single origin for shipping.

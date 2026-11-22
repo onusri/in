@@ -17,28 +17,31 @@ export function ProductGallery({
 
   if (!image) {
     return (
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20">
-        <Image
-          src="/images/placeholder.svg"
-          alt={`${title} image coming soon`}
-          fill
-          sizes="(min-width: 1024px) 45vw, 100vw"
-          className="object-cover"
-        />
+      <div className="space-y-2">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20">
+          <Image
+            src="/images/placeholder.svg"
+            alt={`${title} image coming soon`}
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <p className="text-xs text-muted">Screen colours may vary slightly.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20">
+      <div className="group relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20">
         <Image
           src={image.url}
           alt={image.alt}
           fill
           priority
           sizes="(min-width: 1024px) 45vw, 100vw"
-          className="object-cover"
+          className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
         />
       </div>
 
@@ -56,17 +59,13 @@ export function ProductGallery({
                 active === index ? "border-brand" : "border-border",
               )}
             >
-              <Image
-                src={thumb.url}
-                alt={thumb.alt}
-                fill
-                sizes="120px"
-                className="object-cover"
-              />
+              <Image src={thumb.url} alt={thumb.alt} fill sizes="120px" className="object-cover" />
             </button>
           ))}
         </div>
       ) : null}
+
+      <p className="text-xs text-muted">Screen colours may vary slightly.</p>
     </div>
   );
 }

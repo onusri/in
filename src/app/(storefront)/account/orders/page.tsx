@@ -30,7 +30,7 @@ export default async function AccountOrdersPage() {
             href="/collections"
             className={buttonVariants({ variant: "primary", size: "sm" }) + " mt-4"}
           >
-            Start shopping
+            Explore the collections
           </Link>
         </div>
       ) : (

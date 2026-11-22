@@ -1,15 +1,34 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 
-export const metadata = {
-  title: "Lookbook",
-  description: "The Onusri edit - bridal, festive, and everyday.",
+export const metadata: Metadata = {
+  title: "The Wedding Lookbook",
+  description:
+    "A first look at the Onusri bride: layered Assamese gold, henna, Kesaxun bridal sets, Golpota, silver earcuffs, and polki bangles.",
   alternates: { canonical: "/lookbook" },
 };
 
 const images = [
-  { src: "/images/lookbook/bridal-hero.jpg", alt: "Red bridal embroidery and Kundan jewellery", caption: "The bridal edit" },
-  { src: "/images/lookbook/lehenga-blue.jpg", alt: "Blue embroidered lehenga", caption: "Indigo, in motion" },
-  { src: "/images/lookbook/earrings-market.jpg", alt: "A display of jhumka earrings", caption: "Jhumkas, up close" },
+  {
+    src: "/images/lookbook/bridal-hero.jpg",
+    alt: "Red bridal textile with gold and Kundan detail",
+    caption: "The Kesaxun bride",
+  },
+  {
+    src: "/images/products/bridal-red-detail.jpg",
+    alt: "Layered bridal necklaces with gold and red detail",
+    caption: "Layered gold",
+  },
+  {
+    src: "/images/products/earrings-kundan-jhumka.jpg",
+    alt: "Kundan jhumka earrings with pearl drops",
+    caption: "Jhumkas, up close",
+  },
+  {
+    src: "/images/products/bangles-polki-set.jpg",
+    alt: "Stack of polki bangles in a warm gold-tone finish",
+    caption: "Polki bangles",
+  },
 ];
 
 export default function LookbookPage() {
@@ -17,14 +36,25 @@ export default function LookbookPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-2">
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Lookbook</p>
-        <h1 className="font-display text-3xl text-ink sm:text-4xl">The Onusri edit</h1>
+        <h1 className="font-display text-h1 text-ink">The wedding lookbook</h1>
         <p className="text-muted">
-          A first look at the mood, materials, and pieces. Full editorial arrives with the brand
-          photography.
+          A first look at the Kesaxun bride: layered gold, henna, and the quiet weight of Assamese
+          craft. Full editorial follows with the client&apos;s photography.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg bg-brass-soft/20">
+        <Image
+          src="/images/lookbook/hero-assamese-bridal.jpg"
+          alt="Bride wearing layered Assamese gold jewellery, bangles, and henna"
+          fill
+          priority
+          sizes="(min-width: 1280px) 1152px, 100vw"
+          className="object-cover"
+        />
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {images.map((image) => (
           <figure key={image.src} className="space-y-3">
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20">
@@ -32,7 +62,7 @@ export default function LookbookPage() {
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(min-width: 640px) 33vw, 100vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -40,6 +70,10 @@ export default function LookbookPage() {
           </figure>
         ))}
       </div>
+
+      <p className="mt-6 text-xs text-muted">
+        Screen colours may vary slightly from the actual product.
+      </p>
     </div>
   );
 }

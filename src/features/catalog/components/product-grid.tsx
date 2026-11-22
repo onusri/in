@@ -1,15 +1,18 @@
+import { Gem } from "lucide-react";
+
+import { EmptyState } from "@/components/ui/empty-state";
+
 import type { ProductCardData } from "../queries";
 import { ProductCard } from "./product-card";
 
 export function ProductGrid({ products }: { products: ProductCardData[] }) {
   if (products.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-border bg-surface px-6 py-16 text-center">
-        <p className="font-display text-xl text-ink">Nothing here yet</p>
-        <p className="mt-2 text-sm text-muted">
-          This collection is being prepared. Please check back soon.
-        </p>
-      </div>
+      <EmptyState
+        icon={<Gem className="size-5" aria-hidden="true" />}
+        title="Nothing here yet"
+        description="This collection is being prepared. Please check back soon."
+      />
     );
   }
 

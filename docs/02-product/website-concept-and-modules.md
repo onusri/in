@@ -1,7 +1,7 @@
 # Website Concept, Modules & Design Considerations
 
-**Status:** CONFIRMED — IA/navigation (`D-038`) and homepage composition (`D-039`) approved; other sections derive from confirmed decisions
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — IA/navigation (`D-038`) and homepage composition (`D-039`) approved; brand profile `D-084`, taxonomy `D-085`, shipping `D-086`, launch details `D-087`/`D-088`
+**Last updated:** 2026-11-22
 
 Master overview of **what we are building and how it fits together**. This page is a map; detail
 lives in the linked docs, which remain the source of truth.
@@ -10,11 +10,12 @@ lives in the linked docs, which remain the source of truth.
 
 ## 1. Website concept
 
-- **What:** a direct-to-consumer (D2C) **website + web application** for Onusri — jewellery and
-  traditional outfits in India — built as one full-stack Next.js application.
-- **Who:** Indian women (bridal, festive, gifting) and boutique/stylist buyers; see `personas.md`.
-- **Promise:** heirloom-quality design made personal — ready-to-ship and bespoke — with a storefront
-  that feels trustworthy and considered.
+- **What:** a direct-to-consumer (D2C) **website + web application** for Onusri — Assamese
+  jewellery (**Axomiya gohona**) and **Mekhela Sador** in Assam and the Northeast — built as one
+  full-stack Next.js application.
+- **Who:** bridal customers in Assam and the Northeast; see `personas.md`.
+- **Promise:** heirloom-quality Assamese craft made personal — ready-to-ship and bespoke — with a
+  storefront that feels trustworthy and considered.
 - **Format:** responsive, **mobile-first** website. No native mobile app in v1. See `glossary.md`.
 - **Core loop:** discover (collections/lookbook) → trust (detail, sizes, delivery) → buy
   (Razorpay/COD) → track → repeat; plus a **custom-design** bespoke funnel.
@@ -27,9 +28,9 @@ lives in the linked docs, which remain the source of truth.
 
 ```
 Shop ▾
-  ├─ Jewellery  (Necklaces, Earrings, Bangles & Bracelets, Rings, Sets)
-  ├─ Outfits    (Sarees, Lehengas, Kurta Sets, Dupattas)
-  └─ Collections (Bridal, Festive, New Arrivals)
+  ├─ Jewellery  (Necklaces incl. Golpota, Earrings & earcuffs, Bridal sets, Bangles & bracelets, Rings)
+  ├─ Outfits    (Mekhela Sador, Bridal outfits)
+  └─ Collections (Bridal, Festive, New Arrivals, Kesaxun, Dhulbiri, Golpota, Silver/Earcuffs, Copper bridal sets)
 Custom Design
 Lookbook
 Blog
@@ -40,7 +41,7 @@ Contact
 
 **Footer:**
 
-- **Shop:** Jewellery, Outfits, Collections, New Arrivals
+- **Shop:** Jewellery, Mekhela Sador, Collections, New Arrivals
 - **Help:** Shipping & Returns, FAQ, Size Guide, Contact
 - **About:** Our Story, Craft, Custom Design
 - **Legal:** Privacy, Terms, Shipping & Returns
@@ -65,9 +66,9 @@ Contact
 /admin/*                  Back-office (protected)
 ```
 
-**Homepage composition (CONFIRMED — `D-039`):**
+**Homepage composition (CONFIRMED — `D-039`; launch promo slot `D-087`):**
 
-Announcement bar → hero (lookbook) → featured collections → new arrivals → best sellers →
+Announcement bar (launch offer) → hero (lookbook) → featured collections → new arrivals → best sellers →
 brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
 
 ## 3. Module map
@@ -108,13 +109,13 @@ Full list with requirement IDs: `feature-scope.md` and `01-discovery/requirement
 | Consideration | Position | Detail |
 |---|---|---|
 | **Principles** | Trust first, mobile-first, clarity over decoration, product as hero, every state designed | `design-principles.md` |
-| **Brand** | Colours + logo received (`D-049`/`D-050`); fonts/photography/SVG variants pending (`D-019`) | `brand-guidelines.md` |
+| **Brand** | Colours + logo received (`D-049`/`D-050`); profile/voice confirmed (`D-084`); fonts/photography/SVG variants pending (`D-019`) | `brand-guidelines.md` |
 | **Design system** | Token-based (colour/type/spacing/radius/elevation), documented component states | `theme-instructions.md` |
 | **Accessibility** | WCAG 2.1 AA, keyboard operability, focus visibility, reduced motion | `theme-instructions.md` |
 | **Performance** | LCP < 2.5s, CLS < 0.1, INP < 200ms; image/JS budgets | `05-operations/performance.md` |
 | **Trust & clarity** | Show GST, delivery estimate, COD availability, returns, authenticity near the buy CTA | `content-style-guide.md` |
 | **Imagery** | High-res, colour-accurate, zoom; consistent backgrounds; alt text required | `brand-guidelines.md` |
-| **Content voice** | Warm, assured, precise on facts; Indian English; ₹ Indian grouping | `content-style-guide.md` |
+| **Content voice** | Elegant & refined, warm and precise on facts; Indian English; ₹ Indian grouping | `content-style-guide.md` |
 | **Editability** | Config-first: admin edits values/content, not logic; no page builder | `configuration.md` |
 | **SEO** | SSR/ISR, metadata, canonical, structured data, sitemap | `05-operations/seo.md` |
 | **Screens/states** | Every list has empty/loading/error; destructive actions confirm | `ui-inventory.md` |
@@ -126,6 +127,8 @@ international shipping/currency.
 
 ## 7. Confirmations
 
-- **IA / navigation** — approved (`D-038`).
-- **Homepage composition** — approved (`D-039`).
-- Brand visual specifics — arrive with the client brand kit (`D-019`).
+- **IA / navigation** — approved (`D-038`); submenu updated for the Assamese range (`D-085`).
+- **Homepage composition** — approved (`D-039`); launch offer slot added (`D-087`).
+- **Brand profile/voice** — confirmed (`D-084`).
+- **Shipping** — Assam + Northeast at launch (`D-086`).
+- **Contact & media** — confirmed (`D-088`).

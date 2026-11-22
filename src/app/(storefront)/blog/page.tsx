@@ -9,8 +9,8 @@ export default function BlogPage() {
   return (
     <ComingSoon
       title="The Onusri journal"
-      description="Styling notes, care guides, and stories from the workshop."
-      note="Articles and the blog CMS arrive in Phase 5."
+      description="Notes on Axomiya gohona, bridal styling, and care from Duliajan, Assam."
+      note="The first stories arrive with the client's photography."
     />
   );
 }

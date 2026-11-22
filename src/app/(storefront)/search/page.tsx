@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SearchX } from "lucide-react";
 import Link from "next/link";
 
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { normalizeSearchTerm } from "@/features/catalog/lib/search";
 import { searchProducts } from "@/features/catalog/queries";
@@ -22,10 +23,10 @@ export async function generateMetadata({
 }
 
 const suggestions = [
+  { label: "Kesaxun", href: "/collections/kesaxun" },
   { label: "Necklaces", href: "/shop/necklaces" },
-  { label: "Earrings", href: "/shop/earrings" },
-  { label: "Bangles", href: "/shop/bangles-bracelets" },
-  { label: "Lehengas", href: "/shop/lehengas" },
+  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
+  { label: "Bridal Sets", href: "/shop/bridal-sets" },
 ];
 
 export default async function SearchPage({
@@ -41,25 +42,11 @@ export default async function SearchPage({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-4">
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Search</p>
-        <h1 className="font-display text-3xl text-ink sm:text-4xl">
-          {query ? `Results for “${query}”` : "Search Onusri"}
+        <h1 className="font-display text-h1 text-ink">
+          {query ? `Results for "${query}"` : "Search the house"}
         </h1>
 
-        <form action="/search" method="get" className="flex gap-2">
-          <Input
-            name="q"
-            defaultValue={query}
-            placeholder="Search jewellery, outfits, occasions"
-            aria-label="Search products"
-          />
-          <Button type="submit" variant="primary">
-            Search
-          </Button>
-        </form>
-
-        {query ? (
-          <p className="text-sm text-muted">{products.length} piece(s) found</p>
-        ) : null}
+        {query ? <p className="text-sm text-muted">{products.length} piece(s) found</p> : null}
       </div>
 
       <div className="mt-8">
@@ -67,30 +54,27 @@ export default async function SearchPage({
           products.length > 0 ? (
             <ProductGrid products={products} />
           ) : (
-            <div className="rounded-lg border border-border bg-surface p-8 text-center">
-              <p className="font-display text-xl text-ink">
-                No pieces found for “{query}”
-              </p>
-              <p className="mt-2 text-sm text-muted">
-                Try a different word, or explore a category below.
-              </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
-                {suggestions.map((suggestion) => (
-                  <Link
-                    key={suggestion.href}
-                    href={suggestion.href}
-                    className={buttonVariants({ variant: "secondary", size: "sm" })}
-                  >
-                    {suggestion.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <EmptyState
+              icon={<SearchX className="size-5" aria-hidden="true" />}
+              title={`No pieces found for “${query}”`}
+              description="Try a different word in the search bar above, or explore a collection below."
+            >
+              {suggestions.map((suggestion) => (
+                <Link
+                  key={suggestion.href}
+                  href={suggestion.href}
+                  className={buttonVariants({ variant: "secondary", size: "sm" })}
+                >
+                  {suggestion.label}
+                </Link>
+              ))}
+            </EmptyState>
           )
         ) : (
-          <div className="rounded-lg border border-dashed border-border bg-surface p-8 text-center text-sm text-muted">
-            Enter at least 2 characters to search.
-          </div>
+          <EmptyState
+            title="Search the collection"
+            description="Use the search bar in the header to find Kesaxun, Golpota, Mekhela Sador, and more."
+          />
         )}
       </div>
 

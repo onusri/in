@@ -1,16 +1,106 @@
-import { ComingSoon } from "@/components/common/coming-soon";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Gem, Hammer, MessageCircle } from "lucide-react";
 
-export const metadata = {
-  title: "Custom Design",
-  robots: { index: false, follow: true },
+import { buttonVariants } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: "Bespoke Assamese Jewellery",
+  description:
+    "Commission a custom Assamese bridal set or Mekhela Sador with Onusri in Duliajan. Share your idea, occasion, and budget; we confirm design and timeline in writing.",
+  alternates: { canonical: "/custom-design" },
 };
+
+const steps = [
+  {
+    icon: <MessageCircle className="size-5" aria-hidden="true" />,
+    title: "Share the idea",
+    body: "Send a reference, the occasion and date, your budget range, and any family pieces.",
+  },
+  {
+    icon: <Gem className="size-5" aria-hidden="true" />,
+    title: "We design together",
+    body: "We confirm materials, proportions, and a written timeline before work begins.",
+  },
+  {
+    icon: <Hammer className="size-5" aria-hidden="true" />,
+    title: "Made in Duliajan",
+    body: "Your piece is made by our karigars and packed for delivery across Assam and the Northeast.",
+  },
+];
 
 export default function CustomDesignPage() {
   return (
-    <ComingSoon
-      title="Custom design, made personal"
-      description="Share an occasion, a reference, and a budget — we'll help you create a piece that is entirely yours."
-      note="The bespoke request form and admin inbox arrive in Phase 5. Until then, please use the contact page."
-    />
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="grid items-center gap-10 lg:grid-cols-2">
+        <div className="space-y-5">
+          <p className="text-xs tracking-[0.22em] text-muted uppercase">Bespoke</p>
+          <h1 className="font-display text-h1 text-ink">A piece of your own.</h1>
+          <p className="text-muted">
+            For brides who want something personal: a Kesaxun set reimagined, a family piece reset,
+            or a Mekhela Sador made for the day. We design with you, then make in Duliajan.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href={brand.whatsapp.href}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants({ variant: "primary" })}
+            >
+              Start on WhatsApp
+            </a>
+            <a
+              href={brand.phones[0].href}
+              className={buttonVariants({ variant: "secondary" })}
+            >
+              Call {brand.phones[0].label}
+            </a>
+          </div>
+          <p className="text-xs text-muted">
+            Custom pieces are non-returnable. Timeline and price are confirmed in writing.
+          </p>
+        </div>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+          <Image
+            src="/images/lookbook/hero-assamese-bridal.jpg"
+            alt="Bride wearing layered Assamese bridal jewellery and henna"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+
+      <div className="mt-14 grid gap-6 border-t border-border pt-10 sm:grid-cols-3">
+        {steps.map((step, index) => (
+          <div key={step.title} className="space-y-3">
+            <p className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+              <span className="text-accent">{step.icon}</span>
+              Step {index + 1}
+            </p>
+            <p className="font-display text-h3 text-ink">{step.title}</p>
+            <p className="text-sm text-muted">{step.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-10 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <p className="text-xs tracking-widest text-muted uppercase">What to send</p>
+          <p className="mt-2 text-ink">
+            Occasion and date · reference images · metal or finish · budget range · size.
+          </p>
+        </div>
+        <a
+          href={brand.whatsapp.href}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonVariants({ variant: "primary", size: "sm" }) + " mt-4 sm:mt-0"}
+        >
+          Message Onusri
+        </a>
+      </div>
+    </div>
   );
 }

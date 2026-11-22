@@ -3,20 +3,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { OrderStatusBadge } from "@/components/common/order-status-badge";
 import { requireAdmin } from "@/features/admin/auth";
 import { getAdminOrders } from "@/features/admin/queries";
 import { formatInr } from "@/lib/money";
 
-const statusOptions = [
-  "",
-  "PENDING",
-  "CONFIRMED",
-  "PACKED",
-  "SHIPPED",
-  "DELIVERED",
-  "CANCELLED",
-];
+const statusOptions = ["", "PENDING", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED"];
 
 const paymentOptions = ["", "COD", "RAZORPAY"];
 
@@ -37,7 +30,7 @@ export default async function AdminOrdersPage({
     <div className="space-y-6">
       <div>
         <p className="text-xs tracking-widest text-muted uppercase">Operations</p>
-        <h1 className="font-display text-3xl text-ink">Orders</h1>
+        <h1 className="font-display text-h1 text-ink">Orders</h1>
         <p className="text-sm text-muted">{orders.length} result(s)</p>
       </div>
 
@@ -56,33 +49,23 @@ export default async function AdminOrdersPage({
         </div>
         <div className="space-y-1">
           <Label htmlFor="status">Status</Label>
-          <select
-            id="status"
-            name="status"
-            defaultValue={status ?? ""}
-            className="h-11 rounded-md border border-border bg-surface px-3 text-sm text-ink"
-          >
+          <Select id="status" name="status" defaultValue={status ?? ""}>
             {statusOptions.map((option) => (
               <option key={option || "all"} value={option}>
                 {option || "All statuses"}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div className="space-y-1">
           <Label htmlFor="payment">Payment</Label>
-          <select
-            id="payment"
-            name="payment"
-            defaultValue={payment ?? ""}
-            className="h-11 rounded-md border border-border bg-surface px-3 text-sm text-ink"
-          >
+          <Select id="payment" name="payment" defaultValue={payment ?? ""}>
             {paymentOptions.map((option) => (
               <option key={option || "all"} value={option}>
                 {option || "All payments"}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <Button type="submit" variant="secondary">
           Apply
@@ -96,13 +79,27 @@ export default async function AdminOrdersPage({
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-border text-xs tracking-wide text-muted uppercase">
-              <th className="p-3">Order</th>
-              <th className="p-3">Date</th>
-              <th className="p-3">Customer</th>
-              <th className="p-3">Items</th>
-              <th className="p-3">Total</th>
-              <th className="p-3">Payment</th>
-              <th className="p-3">Status</th>
+              <th scope="col" className="p-3">
+                Order
+              </th>
+              <th scope="col" className="p-3">
+                Date
+              </th>
+              <th scope="col" className="p-3">
+                Customer
+              </th>
+              <th scope="col" className="p-3">
+                Items
+              </th>
+              <th scope="col" className="p-3">
+                Total
+              </th>
+              <th scope="col" className="p-3">
+                Payment
+              </th>
+              <th scope="col" className="p-3">
+                Status
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -131,7 +128,7 @@ export default async function AdminOrdersPage({
                     ) : null}
                   </td>
                   <td className="p-3">{order._count.items}</td>
-                  <td className="p-3">{formatInr(order.totalPaise)}</td>
+                  <td className="p-3 tabular-nums">{formatInr(order.totalPaise)}</td>
                   <td className="p-3">{order.paymentMethod}</td>
                   <td className="p-3">
                     <OrderStatusBadge status={order.status} />

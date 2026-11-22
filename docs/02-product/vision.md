@@ -1,14 +1,14 @@
 # Product Vision — Onusri
 
-**Status:** DRAFT
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — brand profile and market update (`D-084`/`D-086`).
+**Last updated:** 2026-11-22
 
 ## Vision statement
 
-> For women who want to look exceptional at weddings, festivals, and celebrations, Onusri is a
-> premium Indian jewellery and traditional-outfit house that makes heirloom-quality design
-> **personal** — offering both ready-to-ship pieces and bespoke creations, delivered through a
-> storefront that feels as considered as the products themselves.
+> For bridal customers in Assam and the Northeast, Onusri is a premium **Axomiya gohona** house
+> that makes heirloom-quality Assamese jewellery — and Mekhela Sador — **personal**, offering both
+> ready-to-ship pieces and bespoke creations through a storefront that feels as considered as the
+> products themselves.
 
 ## The problem
 
@@ -27,8 +27,9 @@
 
 ## Target market
 
-- Primary: Indian women 24–45, wedding/festive/bridal shoppers, metro + tier-2.
-- Secondary: gifting buyers (family, groom's side), and repeat/seasonal shopper.
+- Primary: **bridal customers in Assam and the Northeast**.
+- Expansion to the rest of India (and the Assamese diaspora) is post-launch (`D-086`).
+- Secondary for later expansion: gifting buyers (family, groom’s side) and repeat/seasonal shoppers.
 - Tertiary: bespoke clients (bridal custom sets).
 
 ## Business goals (12 months)

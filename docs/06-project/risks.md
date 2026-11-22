@@ -1,14 +1,14 @@
 # Risk Register
 
 **Status:** LIVING
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-22
 
 L = likelihood, I = impact (High/Med/Low). Score = L×I (H/M/L). Owner is who acts on it.
 Review weekly; update status.
 
 | ID | Risk | L | I | Mitigation | Owner | Status |
 |---|---|---|---|---|---|---|
-| R-001 | Blocking questions (taxonomy/GST/shipping/brand) unanswered, stalling build | H | H | Chase week 0; proceed on documented assumptions; flag as invoice-gated | Dev + Client | Open |
+| R-001 | Launch inputs (GST/HSN table, pincodes, photography, SKU data) still pending | M | H | Client checklist (`C-08`–`C-14`); placeholders meanwhile; flag launch blockers early | Dev + Client | Reduced — brand/taxonomy/shipping answered (`D-084`–`D-088`) |
 | R-002 | Product photography/brand assets delayed → design + launch slip | H | H | Agree deadline; design with placeholders; make launch conditional on assets | Client | Open |
 | R-003 | Razorpay KYC/activation delay | M | H | Client starts KYC at M0; build on test keys; don't block dev | Client | Open |
 | R-004 | COD fraud / high returns | M | M | Pincode allowlist, value cap, OTP confirmation, prepay high-value | Client + Dev | Open |

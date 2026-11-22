@@ -1,13 +1,27 @@
 # Brand Guidelines
 
-**Status:** DRAFT — colours + logo + font received (`D-049`/`D-050`/`D-056`); designer vector, SVG lockup/icon-only, photography pending (`D-019`, Q-006)
-**Last updated:** 2026-11-21
+**Status:** CONFIRMED — brand profile/voice (`D-084`), colours + logo + font received (`D-049`/`D-050`/`D-056`), contact/media rules (`D-088`); designer vector, SVG lockup/icon-only, photography pending (`D-019`)
+**Last updated:** 2026-11-22
 
 These guidelines define how Onusri presents itself. Values marked **[TBD]** are placeholders
 until the client supplies the remaining brand kit. Once finalised, this document is the authority
 for all visual and verbal brand decisions.
 
 ---
+
+## 0. Brand profile (CONFIRMED — `D-084`)
+
+- **Name on the site:** **ONUSRI** — use the short wordmark only; do not expand it in the logo.
+- **Descriptor:** traditional Assamese jewellery — **Axomiya gohona** — handcrafted in Duliajan,
+  Assam, with **Mekhela Sador** as the outfit line.
+- **Tagline:** “Traditional Assamese jewellery, handcrafted in Duliajan.”
+- **Three words:** Handcrafted · Assamese · Bridal.
+- **Voice:** Elegant & refined.
+- **Primary audience:** bridal customers in Assam and the Northeast.
+- **Positioning:** premium bridal, led by Kesaxun.
+- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets, Mekhela Sador.
+- **Not part of the range:** sarees, lehengas, kurta sets, dupattas (`D-085`).
+- **Rules:** follow the current brand kit; **no recolouring** of the wordmark or palette.
 
 ## 1. Brand essence
 
@@ -85,10 +99,15 @@ for all visual and verbal brand decisions.
 ## 5. Imagery & photography
 
 - High-resolution, natural light, warm neutral backgrounds; show **texture and detail** (metal, stones, weave).
-- Model shots for outfits; macro shots for jewellery; consistent colour grading.
+- **Mekhela Sador:** on-model and fabric/detail shots; **jewellery:** macro detail; bridal sets:
+  flat-lay compositions (`D-088`).
 - Every product needs: hero, 3–5 angles, detail macro, on-model/scale shot, and a **colour-accurate** representation.
 - Aspect ratios: product 4:5 (primary), hero 16:9 / 3:2; preserve consistent crop behaviour.
 - Alt text required for every image (accessibility + SEO).
+- Photography is **not ready yet** — placeholders stay until client photos/references arrive.
+- A client-supplied **editorial hero** (Gemini-generated, 2026-11-22) is in use for the homepage;
+  it is not product photography and should be replaced with the client's own campaign image when
+  supplied.
 
 ## 6. Motion & sound
 
@@ -97,13 +116,13 @@ for all visual and verbal brand decisions.
 
 ## 7. Voice & tone
 
-- Warm, assured, slightly poetic but never flowery to the point of vagueness.
+- **Elegant & refined** (`D-084`): assured, warm, precise — never salesy or flowery to the point of vagueness.
 - Precise on facts (materials, sizes, delivery, care). See `content-style-guide.md`.
-- Speak to the customer as "you"; refer to the brand as "Onusri".
+- Speak to the customer as "you"; refer to the brand as "Onusri" (wordmark **ONUSRI**).
 
 ## 8. Application checklist (per surface)
 
-- Logo correct variant + clear space
+- Logo correct variant + clear space; **no recolouring**
 - Only tokenised colours and type styles used
 - Imagery meets the photography spec
 - Voice consistent with `content-style-guide.md`
@@ -113,5 +132,6 @@ for all visual and verbal brand decisions.
 
 ## Sign-off
 
-Brand guidelines are CONFIRMED only after the client approves the full brand kit and this document is
-referenced by a decision entry in `docs/07-decisions/decision-log.md`.
+Brand **profile and voice** are CONFIRMED (`D-084`). The **full visual kit** (final SVG lockup,
+icon-only mark, photography) is still pending (`D-019`/`D-088`); update this document when those
+assets arrive.

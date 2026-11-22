@@ -19,11 +19,7 @@ type AddressSnapshot = {
   pincode?: string;
 };
 
-export default async function AdminOrderPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function AdminOrderPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
   const order = await getAdminOrderById(id);
@@ -36,7 +32,7 @@ export default async function AdminOrderPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs tracking-widest text-muted uppercase">Order</p>
-          <h1 className="font-display text-3xl text-ink">{order.orderNumber}</h1>
+          <h1 className="font-display text-h1 text-ink">{order.orderNumber}</h1>
           <p className="text-sm text-muted">
             {new Intl.DateTimeFormat("en-IN", {
               dateStyle: "medium",

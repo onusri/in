@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,14 +12,47 @@ import { formatInr } from "@/lib/money";
 
 import type { ProductVariantData } from "../queries";
 
-export function VariantSelector({ variants }: { variants: ProductVariantData[] }) {
+export function VariantSelector({
+  variants,
+  sizeGuideLabel,
+}: {
+  variants: ProductVariantData[];
+  sizeGuideLabel?: string;
+}) {
   const router = useRouter();
   const firstAvailable = variants.find((variant) => variant.inStock) ?? variants[0];
   const [selectedId, setSelectedId] = useState(firstAvailable?.id ?? "");
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const buyBoxRef = useRef<HTMLDivElement>(null);
+  const inlineButtonRef = useRef<HTMLDivElement>(null);
+  const [buyBoxInView, setBuyBoxInView] = useState(false);
+  const [inlineInView, setInlineInView] = useState(true);
 
   const selected = variants.find((variant) => variant.id === selectedId) ?? firstAvailable;
+
+  useEffect(() => {
+    const buyBox = buyBoxRef.current;
+    const inline = inlineButtonRef.current;
+    if (!buyBox || !inline) return;
+
+    const buyBoxObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry) setBuyBoxInView(entry.isIntersecting);
+    });
+    const inlineObserver = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry) setInlineInView(entry.isIntersecting);
+    });
+
+    buyBoxObserver.observe(buyBox);
+    inlineObserver.observe(inline);
+
+    return () => {
+      buyBoxObserver.disconnect();
+      inlineObserver.disconnect();
+    };
+  }, []);
 
   if (!selected) {
     return <p className="text-sm text-danger">This piece is currently unavailable.</p>;
@@ -50,19 +83,21 @@ export function VariantSelector({ variants }: { variants: ProductVariantData[] }
     });
   }
 
+  const showStickyBar = buyBoxInView && !inlineInView;
+
   return (
-    <div className="space-y-4">
+    <div ref={buyBoxRef} className="space-y-4">
       <div className="flex flex-wrap items-baseline gap-3">
-        <span className="text-2xl font-semibold text-ink">{formatInr(selected.pricePaise)}</span>
+        <span className="text-price text-ink tabular-nums">{formatInr(selected.pricePaise)}</span>
         {selected.compareAtPricePaise ? (
-          <span className="text-sm text-muted line-through">
+          <span className="text-sm text-muted tabular-nums line-through">
             {formatInr(selected.compareAtPricePaise)}
           </span>
         ) : null}
         <span className="text-xs text-muted">incl. GST</span>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {variants.map((variant) => (
           <button
             key={variant.id}
@@ -74,9 +109,9 @@ export function VariantSelector({ variants }: { variants: ProductVariantData[] }
             disabled={!variant.inStock || isPending}
             aria-pressed={selected.id === variant.id}
             className={cn(
-              "rounded-md border px-3 py-2 text-sm transition-colors",
+              "min-h-11 rounded-md border px-3 py-2 text-sm transition-colors",
               selected.id === variant.id
-                ? "border-brand bg-brand text-bg"
+                ? "border-brand bg-brand text-on-brand"
                 : "border-border bg-surface text-ink hover:border-brand",
               !variant.inStock && "cursor-not-allowed text-muted line-through opacity-60",
             )}
@@ -84,17 +119,25 @@ export function VariantSelector({ variants }: { variants: ProductVariantData[] }
             {variant.label}
           </button>
         ))}
+        {sizeGuideLabel ? (
+          <a href="#size-guide" className="ml-1 text-xs font-medium text-accent underline">
+            {sizeGuideLabel}
+          </a>
+        ) : null}
       </div>
 
-      <Button
-        fullWidth
-        disabled={!selected.inStock}
-        isLoading={isPending}
-        onClick={handleAddToCart}
-        variant="primary"
-      >
-        {selected.inStock ? "Add to cart" : "Sold out"}
-      </Button>
+      <div ref={inlineButtonRef}>
+        <Button
+          fullWidth
+          disabled={!selected.inStock}
+          isLoading={isPending}
+          onClick={handleAddToCart}
+          variant="primary"
+          className="h-12"
+        >
+          {selected.inStock ? "Add to cart" : "Sold out"}
+        </Button>
+      </div>
 
       {message ? (
         <p className="text-sm text-muted" role="status">
@@ -108,6 +151,28 @@ export function VariantSelector({ variants }: { variants: ProductVariantData[] }
       ) : null}
 
       {!selected.inStock ? <Badge variant="danger">This size is sold out</Badge> : null}
+
+      {showStickyBar ? (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 p-3 backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-price text-ink tabular-nums">{formatInr(selected.pricePaise)}</p>
+              <p className="truncate text-xs text-muted">
+                {selected.label}
+                {selected.inStock ? "" : " · Sold out"}
+              </p>
+            </div>
+            <Button
+              className="min-w-36"
+              disabled={!selected.inStock}
+              isLoading={isPending}
+              onClick={handleAddToCart}
+            >
+              {selected.inStock ? "Add to cart" : "Sold out"}
+            </Button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

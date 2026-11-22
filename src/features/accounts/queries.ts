@@ -70,7 +70,7 @@ export async function getWishlistProducts(customerId: string): Promise<ProductCa
           variants: {
             where: { isActive: true },
             orderBy: { pricePaise: "asc" },
-            take: 1,
+            include: { inventory: { select: { quantity: true, reserved: true } } },
           },
           category: true,
         },
@@ -84,6 +84,11 @@ export async function getWishlistProducts(customerId: string): Promise<ProductCa
       const product = item.product;
       const image = product.images[0];
       const variant = product.variants[0];
+      const inStock = product.variants.some((candidate) => {
+        const available =
+          (candidate.inventory?.quantity ?? 0) - (candidate.inventory?.reserved ?? 0);
+        return available > 0;
+      });
 
       return {
         id: product.id,
@@ -95,6 +100,7 @@ export async function getWishlistProducts(customerId: string): Promise<ProductCa
         imageAlt: image?.alt ?? product.title,
         categoryName: product.category.name,
         isMadeToOrder: product.isMadeToOrder,
+        inStock,
       };
     });
 }

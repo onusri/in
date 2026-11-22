@@ -1,14 +1,14 @@
 # Personas
 
-**Status:** DRAFT
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED priority — P1 is the primary audience (`D-084`); P2 is secondary; P3 is post-launch.
+**Last updated:** 2026-11-22
 
-Three primary personas drive prioritisation. When a feature debate stalls, ask: *which persona
-does this serve, and does it beat the alternative use of that effort?*
+The client confirmed **bridal customers in Assam and the Northeast** as the primary audience.
+P2/P3 remain useful for later expansion, not for launch prioritisation.
 
 ---
 
-## P1 — The Bride-to-Be (Ananya, 28, metro)
+## P1 — The Bride-to-Be (primary — Ananya, 28, Assam/Northeast)
 
 - **Context:** Planning a wedding 3–9 months out. Researching on Instagram and Google, shopping on phone late at night.
 - **Needs:** Coordinated sets, custom sizing, delivery certainty before the date, ability to request a bespoke set, trust that materials are genuine.
@@ -16,7 +16,7 @@ does this serve, and does it beat the alternative use of that effort?*
 - **Wins with:** Size guides, made-to-order lead times shown, custom-design request flow, order tracking, high-resolution imagery.
 - **Success moment:** Confidently orders (or requests) a bridal set for her date.
 
-## P2 — The Festive Gifter (Rohit, 35, tier-2)
+## P2 — The Festive Gifter (secondary — Rohit, 35, tier-2)
 
 - **Context:** Buying jewellery/outfit for wife, mother, or sister around Diwali/wedding season. Short on time, may pay COD.
 - **Needs:** Fast browsing, gift-friendly categories, clear prices, COD, reliable delivery, easy returns.
@@ -24,7 +24,7 @@ does this serve, and does it beat the alternative use of that effort?*
 - **Wins with:** Filters by occasion/price, COD with pincode check, guest checkout, order tracking link.
 - **Success moment:** Completes a COD order in under 5 minutes on mobile.
 
-## P3 — The Boutique / Repeat Stylist (Meera, 41, operates a boutique)
+## P3 — The Boutique / Repeat Stylist (post-launch — Meera, 41, operates a boutique)
 
 - **Context:** Buys multiple pieces for clients/styling; seasonal bulk interest.
 - **Needs:** Efficient catalogue browsing, wishlist for shortlisting, reliable stock visibility, a way to enquire about bulk/bespoke.

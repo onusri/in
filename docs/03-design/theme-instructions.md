@@ -1,7 +1,8 @@
 # Theme Instructions (Design System Spec)
 
-**Status:** PROPOSED — colour values pending brand kit (`Q-006`); structure is final.
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — tokens implemented in `src/app/globals.css` (`D-075`); palette fixed by `D-049`/`D-051`, brand profile `D-084`, final kit swap still possible (`D-019`).
+**Last updated:** 2026-11-22
+**Compliance:** every UI change must also follow [`ui-guardrails.md`](ui-guardrails.md) (`D-076`).
 
 > Visual language (mood, palette usage, type pairing, imagery, motion): [`design-language.md`](design-language.md).
 
@@ -16,7 +17,7 @@ to Tailwind via `theme.extend`). Exact Tailwind config lands in Phase 1.
 ## 1. Token architecture (three layers)
 
 1. **Primitive tokens** — raw scale values (`--color-olive-900`, `--color-red-700`, `--space-4`). Never used directly in components.
-2. **Semantic tokens** — intent aliases (`--color-brand`, `--color-text`, `--color-surface`, `--color-danger`). **Components use these only.**
+2. **Semantic tokens** — intent aliases (`--color-brand`, `--color-ink`, `--color-surface`, `--color-danger`). **Components use these only.**
 3. **Component tokens** — optional per-component aliases (`--button-primary-bg`).
 
 Benefit: rebranding = swap primitive values, not editing components.
@@ -37,10 +38,11 @@ Benefit: rebranding = swap primitive values, not editing components.
 | `--color-bg` | Page background | bone-50 `#FAF7F0` |
 | `--color-surface` | Cards/sheets | white `#FFFFFF` |
 | `--color-border` | Dividers, inputs | `#E3DFD2` |
-| `--color-text` | Primary text | `#14180F` |
-| `--color-text-muted` | Secondary text | `#454B3E` |
+| `--color-ink` | Primary text | `#14180F` |
+| `--color-muted` | Secondary text | `#454B3E` |
 | `--color-success` / `--color-warning` / `--color-danger` | States | `#2F6B3A` / `#B26A00` / `#9F1D1D` |
-| `--color-focus-ring` | Focus outline | accent `#B90D16` |
+| `--color-danger-hover` | Danger hover/active | `#871519` |
+| `--color-focus` | Focus outline | accent `#B90D16` |
 
 Primitive scales live in `brand-guidelines.md`. Use refined red for actions; reserve `#ED090C` for
 highlights. Primitive-scale-only usage is not allowed in components.
@@ -59,7 +61,9 @@ Buttons/cards default `md`; inputs `md`; pills/badges `pill`.
 
 ### Elevation (shadows)
 
-`--shadow-sm` (cards), `--shadow-md` (popovers), `--shadow-lg` (modals/drawers). Subtle, warm-tinted; no heavy drop shadows.
+`--shadow-sm` (cards), `--shadow-md` (popovers), `--shadow-lg` (modals/drawers). Subtle, warm-tinted
+(olive-tinted alpha, no heavy drop shadows). Implemented in `globals.css`, so `shadow-sm/md/lg`
+utilities use the brand shadows automatically.
 
 ### Breakpoints
 
@@ -74,18 +78,21 @@ Buttons/cards default `md`; inputs `md`; pills/badges `pill`.
 
 ## 2. Type scale
 
-Use a modular scale (≈1.25 ratio), fluid via `clamp()` for headings.
+Fluid utilities implemented in `@theme`: `text-display`, `text-h1`, `text-h2`, `text-h3`,
+`text-price` (≈1.25 ratio via `clamp()`). Display headings use **Cinzel Decorative 400** — the
+brand face ships 400/700/900, so 600 would faux-bold (`D-075`); UI text uses Inter 600 where
+emphasis is needed.
 
 | Token | Use | Size (fluid) | Weight | Line-height |
 |---|---|---|---|---|
-| `text-display` | Hero | 40→64px | 600 | 1.1 |
-| `text-h1` | Page title | 32→48px | 600 | 1.15 |
-| `text-h2` | Section | 26→36px | 600 | 1.2 |
-| `text-h3` | Card title | 20→24px | 600 | 1.3 |
+| `text-display` | Hero | 40→64px | 400 | 1.1 |
+| `text-h1` | Page title | 32→48px | 400 | 1.15 |
+| `text-h2` | Section | 26→36px | 400 | 1.2 |
+| `text-h3` | Card title | 20→24px | 400 | 1.3 |
 | `text-body` | Body | 16px | 400 | 1.6 |
 | `text-sm` | Meta | 14px | 400 | 1.5 |
 | `text-xs` | Labels | 12px | 500 | 1.4 |
-| `text-price` | Prices | 18–20px | 600 | 1.2 |
+| `text-price` | Prices | 18→20px | 600 | 1.2 |
 
 Font families via `--font-display` and `--font-body` tokens. **Self-hosted** `.woff2` files via `next/font/local` (no external font CDN); variable fonts; `font-display: swap`; preload the primary weights only.
 
@@ -93,7 +100,7 @@ Font families via `--font-display` and `--font-body` tokens. **Self-hosted** `.w
 
 ## 3. Component inventory & required states
 
-Every interactive component must define: **default · hover · focus-visible · active · disabled · loading · error** (where applicable). All focus states use `--color-focus-ring` and are keyboard-visible.
+Every interactive component must define: **default · hover · focus-visible · active · disabled · loading · error** (where applicable). All focus states use `--color-focus` and are keyboard-visible.
 
 | Component | Key states / notes |
 |---|---|
@@ -108,7 +115,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 | Variant selector | swatch + text, disabled/out-of-stock per option |
 | Accordion | PDP details (details/care/shipping) |
 | Tabs | PDP sections, account |
-| Modal / Drawer | cart drawer, filters, focus trap, ESC/close, scroll lock |
+| Modal / Drawer | cart drawer, filters, focus trap, ESC/close, scroll lock; render in a portal to `document.body` (never inside a `backdrop-filter`/`transform` ancestor) |
 | Toast / Alert | success/error/info, dismissible, aria-live |
 | Pagination / Load more | PLP |
 | Breadcrumbs | PLP/PDP |
@@ -127,7 +134,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 
 - **Pricing:** always format `₹` with Indian grouping; show original vs sale price with strikethrough; state "incl. GST" explicitly.
 - **Jewellery imagery:** support pinch-zoom/hover zoom; consistent background; warn that "screen colours may vary slightly."
-- **Outfits:** show size guide link next to size selector; show model height/size worn if available.
+- **Mekhela Sador:** show the size-guide link next to the size selector; show model height/size worn if available.
 - **Stock:** `Sold out` badge + disabled add-to-cart; low-stock hint ("Only 2 left") optional.
 - **Trust:** surface delivery estimate, COD availability, returns link near the buy CTA.
 - **Custom design:** emphasise the human follow-up and expected response time.
@@ -140,7 +147,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 - Semantic HTML; correct heading order; landmarks.
 - `aria-live` for cart/toast updates; keyboard-trapped modals; skip-to-content link.
 - Respect `prefers-reduced-motion`.
-- Touch targets ≥ 44×44px.
+- Touch targets ≥ 44×44px (documented exception: 32px header utility bar, `D-078`).
 
 ---
 

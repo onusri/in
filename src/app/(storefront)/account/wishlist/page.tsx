@@ -24,7 +24,7 @@ export default async function AccountWishlistPage() {
         <div className="rounded-lg border border-border bg-surface p-8 text-center">
           <p className="font-display text-xl text-ink">Nothing saved yet</p>
           <p className="mt-2 text-sm text-muted">
-            Tap “Save to wishlist” on a product to keep it here.
+            Tap the heart to save pieces you love.
           </p>
           <Link
             href="/collections"

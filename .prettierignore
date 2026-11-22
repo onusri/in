@@ -8,3 +8,7 @@ docs
 client
 src/fonts
 package-lock.json
+
+# Vendored third-party skills
+.opencode/skills/frontend-design
+.opencode/skills/vercel-*

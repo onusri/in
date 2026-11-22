@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { brandSeo } from "@/lib/brand";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site";
 
@@ -9,11 +10,23 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Onusri",
+    default: brandSeo.title,
     template: "%s | Onusri",
   },
-  description: "Jewellery and traditional outfits, crafted in India.",
+  description: brandSeo.description,
   manifest: "/site.webmanifest",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Onusri",
+    title: brandSeo.title,
+    description: brandSeo.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brandSeo.title,
+    description: brandSeo.description,
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

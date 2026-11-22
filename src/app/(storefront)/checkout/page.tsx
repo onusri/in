@@ -23,17 +23,16 @@ export default async function CheckoutPage() {
     phone: session?.user?.phone ?? "",
   };
 
-  const addresses = session?.user?.id
-    ? await getCustomerAddresses(session.user.id)
-    : [];
+  const addresses = session?.user?.id ? await getCustomerAddresses(session.user.id) : [];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="space-y-2">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Secure checkout</p>
-        <h1 className="font-display text-3xl text-ink sm:text-4xl">Checkout</h1>
+        <p className="text-xs tracking-[0.22em] text-muted uppercase">Checkout</p>
+        <h1 className="font-display text-h1 text-ink">Checkout</h1>
         <p className="text-sm text-muted">
-          Cash on Delivery is available now. Razorpay (UPI/cards) is enabled after KYC.
+          Delivery across Assam and the Northeast. Cash on Delivery is available now; online
+          payment is enabled after Razorpay KYC. All prices include GST.
         </p>
       </div>
 

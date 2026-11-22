@@ -1,10 +1,34 @@
 # UI Inventory (Screen-by-Screen)
 
-**Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Status:** PROPOSED — implemented screens audited 2026-11-22 (`ui-audit.md`);
+remaining screens build as features land.
+**Last updated:** 2026-11-22
 
 Each screen lists its purpose, key components, states, and acceptance notes. Component behaviour
 is specified in `theme-instructions.md`. Journey references point to `02-product/user-journeys.md`.
+Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-guardrails.md`](ui-guardrails.md).
+
+---
+
+## Global chrome
+
+### Header (utility bar + main nav + search) — `D-077`/`D-078`/`D-079`
+- **Utility bar:** 32px tall; Home/About/Blog (left) · shipping/COD note (center, `md+`) ·
+  Login/Register/Contact (right). Signed-in: My account + Contact. Full-height square hover cells
+  (`brand-hover`) sitting adjacent with no added gap; no radius, no vertical padding/margin
+  (`D-078`, 44px exception).
+- **Main nav:** Shop dropdown, Collections, Custom Design, Lookbook.
+- **Search:** click the header search icon → the **main row becomes one contained search field**
+  (`D-080`/`D-083`): leading icon submits, in-field `X` clears, outside back-arrow closes; no text
+  button. Autofocus, ESC/outside/back-arrow close, `GET /search`, prefilled from `q` on results.
+  No separate search row, no search icon link, no page/menu search form.
+- **Icons:** search trigger, account, wishlist (`sm+`), cart; mobile menu trigger (`<lg`).
+- **Mobile:** About/Blog/Register and the center note collapse; the mobile menu carries the full
+  navigation. Register uses the shared OTP flow (`D-066`).
+
+### Footer
+- Brand blurb, confirmed contact block (phones, WhatsApp, address, hours, map, Facebook), and
+  Shop / Help / About / Legal columns. No public email/Instagram (`D-088`).
 
 ---
 
@@ -18,7 +42,9 @@ is specified in `theme-instructions.md`. Journey references point to `02-product
 
 ### Search — `/search?q=`
 - **Purpose:** Find products by keyword across titles, descriptions, materials, occasions, and categories.
-- **Components:** search field, result count, product grid, empty state with category suggestions.
+- **Entry:** click the **header search icon** to morph the header row into a single contained field
+  (`D-080`/`D-083`); the page has no separate search form. Reopening on results prefills `q`.
+- **Components:** result count, product grid, empty state with category suggestions.
 - **SEO:** `noindex, follow`.
 
 ### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
@@ -35,7 +61,7 @@ is specified in `theme-instructions.md`. Journey references point to `02-product
 - **SEO:** Product structured data, canonical, OG image.
 
 ### Cart (page + drawer)
-- **Components:** line items (image, variant, qty stepper, remove), subtotal, GST note, shipping estimate, coupon field, checkout CTA, empty state, continue shopping.
+- **Components:** line items (image, variant, qty stepper, remove), subtotal, GST note, shipping estimate, coupon field, checkout CTA, empty state (`Your bag is empty`), continue shopping.
 - **States:** empty, populated, coupon applied/invalid, item out-of-stock.
 
 ### Checkout — `/checkout`
@@ -64,7 +90,7 @@ is specified in `theme-instructions.md`. Journey references point to `02-product
 - **`/lookbook`** editorial gallery, `/lookbook/[slug]` (optional).
 
 ### Static/legal
-- `/about`, `/contact` (form + details), `/faq`, `/privacy`, `/terms`, `/shipping-returns`.
+- `/about`, `/contact` (confirmed details, WhatsApp/map/Facebook, no email), `/faq` (delivery, COD, returns, sizing, care), `/privacy`, `/terms`, `/shipping-returns` (draft policy copy, client/legal approval pending).
 
 ### System pages
 - `404` (helpful nav/search), `500`, offline, maintenance.

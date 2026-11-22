@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { getOrderForConfirmation } from "@/features/checkout/queries";
+import { brand } from "@/lib/brand";
 import { formatInr } from "@/lib/money";
 
 export const metadata: Metadata = {
@@ -44,20 +45,19 @@ export default async function OrderConfirmationPage({
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="space-y-3">
         <Badge variant="success">Order confirmed</Badge>
-        <h1 className="font-display text-3xl text-ink sm:text-4xl">
+        <h1 className="font-display text-h1 text-ink">
           Thank you{address.name ? `, ${address.name}` : ""}.
         </h1>
         <p className="text-muted">
           Order <span className="font-medium text-ink">{order.orderNumber}</span> · {placedAt}
         </p>
         <p className="text-sm text-muted">
-          We&apos;ve recorded your Cash on Delivery order. A confirmation email will be connected
-          with ZeptoMail; until then, please keep this page.
+          Your order is confirmed. We will pack it in Duliajan and share tracking when it ships. Save this page or WhatsApp us with your order number.
         </p>
       </div>
 
       <div className="mt-8 rounded-lg border border-border bg-surface p-6">
-        <h2 className="font-display text-xl text-ink">Your pieces</h2>
+        <h2 className="font-display text-h3 text-ink">Your order</h2>
         <div className="mt-4 space-y-4">
           {order.items.map((item) => (
             <div key={item.id} className="flex gap-4">
@@ -129,12 +129,20 @@ export default async function OrderConfirmationPage({
           <p className="mt-2 text-xs text-muted">
             Payment: {order.payment?.method ?? "COD"} · Status: {order.status}
           </p>
+          <a
+            href={brand.whatsapp.href}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-block text-xs text-accent underline"
+          >
+            WhatsApp us about this order
+          </a>
         </div>
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
-          Continue shopping
+          Explore the collections
         </Link>
         <Link href="/account" className={buttonVariants({ variant: "secondary" })}>
           Account

@@ -1,7 +1,8 @@
 # Content & Microcopy Style Guide
 
-**Status:** DRAFT
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — voice/audience confirmed (`D-084`); copy rules living.
+**Last updated:** 2026-11-22
+**Page copy source:** [`site-copy.md`](site-copy.md) - page-by-page copy deck (draft for client review).
 
 Governs all customer- and admin-facing copy. Keep it practical: these rules should let anyone
 write consistent copy without asking.
@@ -10,9 +11,10 @@ write consistent copy without asking.
 
 ## 1. Voice
 
-- Warm, assured, refined. Confident without being salesy.
-- Address the customer as **"you"**. Refer to the brand as **Onusri** (never "we" alone in formal copy, but "we" is fine in warm contexts).
-- Concrete over abstract: "hand-set Kundan stones" not "exquisite craftsmanship".
+- **Elegant & refined** (`D-084`): warm, assured, precise. Confident without being salesy.
+- Primary audience: **bridal customers in Assam and the Northeast**.
+- Address the customer as **"you"**. Refer to the brand as **Onusri** (wordmark **ONUSRI**).
+- Concrete over abstract: "hand-set stones on a silver base" not "exquisite craftsmanship".
 
 ## 2. Grammar & mechanics
 
@@ -31,12 +33,15 @@ write consistent copy without asking.
 
 ## 4. Product naming
 
-- Pattern: `[Adjective/Material] [Item] [Distinguishing detail]` e.g. "Kundan Choker with Pearl Drop".
+- Pattern: `[Craft/Material] [Item] [Distinguishing detail]` e.g. "Kesaxun Bridal Set with Pearl Drop".
+- Use the Assamese terms with consistent spelling: **Kesaxun**, **Dhulbiri**, **Golpota**,
+  **Axomiya gohona**, **Mekhela Sador**.
+- Never use saree, lehenga, kurta set, or dupatta — they are not part of the range (`D-085`).
 - No ALL CAPS, no keyword stuffing. Keep under ~60 chars for SEO titles.
 
 ## 5. Sizes & measurements
 
-- Outfits: use standard labels (XS–XXL) plus bust/waist/hip in **inches** (and cm in the guide).
+- **Mekhela Sador:** use standard labels (XS–XXL) plus bust/waist/hip in **inches** (and cm in the guide).
 - Jewellery: length in cm/inches; specify adjustable where true.
 - Always link the size guide; never guess.
 
@@ -48,13 +53,14 @@ write consistent copy without asking.
 | Sticky mobile CTA | `Add to cart` (with price) |
 | Out of stock | `Sold out` |
 | Low stock | `Only {n} left` (only if real) |
-| Empty cart | `Your cart is empty` + `Continue shopping` |
+| Empty cart | `Your bag is empty` + `Explore the collections` |
 | Empty wishlist | `Nothing saved yet. Tap the heart to save pieces you love.` |
-| Empty orders | `No orders yet` + `Start shopping` |
+| Empty orders | `No orders yet` + `Explore the collections` |
 | COD unavailable | `Cash on Delivery isn't available for this pincode.` |
 | Payment failed | `Payment didn't go through. Your order isn't placed — please try again.` |
 | Design request success | `Thank you — we'll review your request and get back within 2 business days.` |
 | Delete confirm | `Remove this item?` / `Cancel` / `Remove` |
+| Launch offer | `10% off selected bridal pieces. Valid through 27 November 2026.` |
 
 ## 7. Forms & errors
 
@@ -65,9 +71,12 @@ write consistent copy without asking.
 ## 8. Trust & compliance copy (required pages)
 
 - Shipping & Returns: timelines, COD rules, return window, non-returnable items (e.g. custom/bespoke).
+  State the launch region: **Assam and the Northeast**.
 - Privacy: data collected, OTP, payment handling (via Razorpay), cookies/analytics consent.
 - T&C: pricing, GST, order acceptance, cancellations, liability.
-- Contact: phone, email, address, hours.
+- Contact: phones **6002169326 / 7896779889**, WhatsApp **6002169326**, address
+  **Gogoi Market, Duliajan, Assam**, hours **Mon–Sat 10:00–19:00**, contact form, Facebook.
+  There is **no public email** (`D-088`).
 - Disclaimers: "Screen colours may vary slightly from the actual product."
 
 ## 9. Accessibility copy
@@ -87,7 +96,8 @@ write consistent copy without asking.
 
 | Do | Don't |
 |---|---|
-| "Handcrafted in Jaipur" | "Best quality ever!!" |
+| "Handcrafted in Duliajan" | "Best quality ever!!" |
 | "Ships in 3–5 business days" | "Fast shipping" |
 | "Only 2 left" (true) | "Hurry, almost gone!" (fake) |
 | "incl. GST" visible | "Taxes calculated at checkout" (as a surprise) |
+| "Mekhela Sador" | "saree" / "lehenga" |

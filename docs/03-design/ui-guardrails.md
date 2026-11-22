@@ -1,0 +1,158 @@
+# UI Guardrails (All Sessions)
+
+**Status:** CONFIRMED — standing rule across feature and UI/UX sessions (`D-076`).
+**Last updated:** 2026-11-22
+**Applies to:** every session that adds, changes, or reviews UI.
+
+`theme-instructions.md` defines **what** the UI is. This document defines **how to build or change
+it without regressing** the fixes made in the 2026-11-22 UI audit. If this document conflicts with
+the decision log, the decision log wins — flag the conflict and update this file the same session.
+
+---
+
+## 1. Read before UI work (in order)
+
+1. `theme-instructions.md` — tokens, type scale, component states.
+2. `design-language.md` — visual grammar and usage rules.
+3. `ui-guardrails.md` — this file (build rules + regression ledger).
+4. `ui-inventory.md` — screen intent and required components.
+5. `ui-audit.md` — current status of known gaps and dependencies.
+
+## 2. Session boundaries (`D-074`)
+
+- **Feature session:** may add routes, data, and logic; UI it writes still obeys this document.
+- **UI/UX session:** polish only — no new features, schema, or commerce behaviour.
+- **Dependencies:** if a UI requirement needs feature/data work, record it in `ui-audit.md` as
+  `DEPENDENCY` with what/why/owner/acceptance. Do not invent the feature in the UI session.
+- **Documentation:** every UI change updates the affected docs in the same session; a direction
+  change gets a decision entry.
+
+## 3. Non-negotiables
+
+### Tokens & primitives
+- Semantic tokens only — **no raw hex, no arbitrary px** (`bg-bg`, `text-ink`, `text-muted`,
+  `border-border`, `shadow-md`, `rounded-md`, spacing scale).
+- Surfaces: `text-on-brand` on olive, `text-on-accent` on red. Never `text-bg` + `text-white`
+  as a substitute for the semantic aliases.
+- Use the primitives in `src/components/ui/`: `Button`, `Input`, `Select`, `Label`, `Card`,
+  `Badge`, `EmptyState`, `Skeleton`; shared helpers in `src/components/common/`: `Breadcrumbs`,
+  `SkipLink`. Extend a primitive first if a new variant is needed — then use it.
+- Do not fork canonical layout patterns (header menu, filters, breadcrumbs) into one-off copies.
+
+### Typography
+- Use `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-price` — not raw `text-3xl/4xl/6xl`.
+- Display headings use Cinzel Decorative at **400** (`D-075`); 700 only where explicitly designed.
+- Prices use `text-price tabular-nums` and `formatInr()`.
+
+### States (complete, every time)
+- Interactive: default · hover · focus-visible · active · disabled · loading · error.
+- Async screens: a route `loading.tsx` or skeleton; lists: an empty state; failures: an error state.
+- Forms: inline field errors **and** a summary with anchors on submit failure.
+- Overlays/drawers/menus: ESC, close control, focus management/trap, scroll lock, `aria-*`.
+- Render full-screen overlays (mobile menu, sheets) in a **portal to `document.body`**. Never nest
+  a `position: fixed` overlay inside an element with `backdrop-filter`, `filter`, or `transform` —
+  that element becomes the containing block and traps the overlay (see ledger).
+- No invisible focus; use the global focus ring token.
+
+### Accessibility & motion
+- WCAG 2.1 AA contrast; keyboard operable; 44×44px minimum touch targets.
+- Skip link in every top-level layout (`#main-content`).
+- Animate ≤ 250ms ease-out with `motion-safe:`; respect `prefers-reduced-motion`.
+- Icon-only actions need an accessible name; decorative icons `aria-hidden`.
+
+### Documented exceptions
+- **Header utility bar (`D-078`):** 32px tall; links use full-height square hover cells
+  (`brand-hover`) with **no radius and no top/bottom padding or margin**. This is an explicit
+  client-directed exception to the 44px target rule — do not “fix” it without a new decision.
+
+### Responsive & media
+- Verify 360 / 768 / 1280; no horizontal overflow; PLP grid 2 → 3 → 4.
+- `next/image` with `sizes`/dimensions and meaningful `alt`; `priority` only for the LCP image.
+- Product imagery 4:5; show the screen-colour note on PDP.
+
+### Content & commerce
+- Copy follows `content-style-guide.md`; prices state “incl. GST” where shown.
+- Business values shown in UI must come from settings when they already exist — otherwise record
+  a dependency; never hardcode a second source of truth.
+- No secrets, tokens, or real PII in UI code, fixtures, or screenshots.
+
+## 4. Canonical pattern register
+
+| Concern | Canonical implementation | Do not |
+|---|---|---|
+| Desktop Shop dropdown | `components/layout/shop-menu.tsx` (button, ESC, outside-close) | bare `<details>`/hover CSS menu |
+| Mobile navigation | `components/layout/mobile-menu.tsx` (dialog, focus trap, scroll lock) | plain fixed `<div>` with links |
+| PLP filter/sort | `features/catalog/components/catalog-filters.tsx` (dialog sheet) | inline-only mobile filters |
+| PDP buy box | `features/catalog/components/variant-selector.tsx` (sticky mobile CTA) | desktop-only add-to-cart |
+| Header utility bar | `components/layout/top-bar.tsx` (32px, square full-height hover, `D-078`) | adding utility links back into the main nav |
+| Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |
+| Product card states | `features/catalog/components/product-card.tsx` (sold out / sale / made-to-order) | missing stock state |
+| Breadcrumbs | `components/common/breadcrumbs.tsx` | duplicated inline nav |
+| Empty states | `components/ui/empty-state.tsx` | bespoke empty `<div>` per page |
+| Loading | route `loading.tsx` + `components/ui/skeleton.tsx` | blank screen / layout shift |
+| Selects | `components/ui/select.tsx` | raw `<select>` with ad-hoc classes |
+| Buttons | `components/ui/button.tsx` | custom button styling per page |
+| Skip link | `components/common/skip-link.tsx` in layouts | omitting it |
+| Prices | `formatInr()` + `text-price tabular-nums` | plain text / manual ₹ formatting |
+
+## 5. Regression ledger (never reintroduce)
+
+| Old issue | Correct pattern | Audit ID |
+|---|---|---|
+| `<details>` Shop dropdown | `ShopMenu` button + ESC/outside close | UI-07 |
+| Mobile menu without focus/scroll handling | Dialog + focus trap + scroll lock | UI-07 |
+| Full-screen menu trapped at header height | Portal the panel to `document.body` (header `backdrop-blur` is the containing block) | UI-07 |
+| 40px header icons / 36px stepper | 44px minimum targets | UI-06 |
+| Default Tailwind shadows | Warm `shadow-sm/md/lg` tokens | UI-01 |
+| Raw `text-3xl/4xl` headings | `text-display/h1/h2/h3` utilities | UI-02 |
+| `text-bg` / `text-white` on brand surfaces | `text-on-brand` / `text-on-accent` | UI-03 |
+| Long, motion-unsafe hover zoom | `motion-safe` ≤300ms + reduced-motion rule | UI-04 |
+| Raw `<select>` | `Select` primitive | UI-08 |
+| Missing empty/loading states | `EmptyState` + `Skeleton` + `loading.tsx` | UI-09 |
+| No skip link | `SkipLink` in storefront + admin layouts | UI-05 |
+| No checkout error summary | Field summary with anchors | UI-11 |
+| “New arrivals” pointed to lehengas | `/collections/new-arrivals` | UI-17 |
+| Duplicated breadcrumb markup | `Breadcrumbs` component | UI-16 |
+| Sold-out products looked available | `inStock` on card data + SOLD OUT badge | UI-23 |
+| No 404/500 handling | `not-found.tsx` + `error.tsx` | UI-20 |
+| Non-tabular / 2px-stroke icons | `tabular-nums` + global 1.5px lucide rule | UI-19 |
+| Inert admin nav/stats | Active nav + linked stat cards | UI-14 |
+
+Any change that reintroduces a ledger issue is a **regression** and must be fixed in the same
+session that introduces it.
+
+## 6. New/changed UI checklist
+
+- [ ] Read the five docs in §1; identify affected `UI-*`, `FR-*`, `NFR-*`.
+- [ ] Reuse primitives and the canonical pattern register.
+- [ ] All states present; 44px targets (except documented exceptions, e.g. utility bar `D-078`).
+- [ ] Responsive at 360 / 768 / 1280; no overflow; reduced motion respected.
+- [ ] Loading / empty / error covered for new async screens.
+- [ ] Prices, copy, and GST note correct; no hardcoded business values.
+- [ ] `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`; smoke the route.
+- [ ] Docs updated: `ui-inventory.md` (screen), `ui-audit.md` (status/dependency),
+      `ui-guardrails.md` (new canonical pattern), meeting note; decision if direction changes.
+- [ ] No secrets/PII; images optimised with alt text.
+
+## 7. Handoff format for feature dependencies
+
+Record in `ui-audit.md`:
+
+| ID | Pri | Area | Need | Owner session | Acceptance |
+|---|---|---|---|---|---|
+| `UI-xx` | P1/P2 | screen | what data/feature is missing | feature | what “done” means |
+
+The feature session marks the audit row `DONE` when the data/feature exists; the UI session then
+applies the visual pattern. Neither session silently skips the other.
+
+## 8. Enforcement
+
+- This document is the standing UI rule (`D-076`); the skill repeats the gate for every session.
+- The **`frontend-design` skill** may be loaded for craft/content discipline (`D-081`); its eight
+  aesthetic anchors are subordinate to the Onusri brand docs and this document. Do not re-anchor the
+  storefront to a new palette/type system without a decision.
+- Optional audit helpers (`D-082`): `web-design-guidelines` (UI), `writing-guidelines` (prose),
+  `vercel-react-*` and Vercel ops skills. Onusri brand/security docs still win on conflict.
+- A new canonical pattern must be added to §4 and, if it changes the system, to
+  `theme-instructions.md` / `design-language.md` in the same session.
+- Audit item statuses in `ui-audit.md` are the source of truth for what remains open.

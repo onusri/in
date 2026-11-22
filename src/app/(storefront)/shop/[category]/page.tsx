@@ -2,46 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
+import { CatalogFilters } from "@/features/catalog/components/catalog-filters";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getProductsByCategory } from "@/features/catalog/queries";
-import { cn } from "@/lib/cn";
 
 type SearchParams = {
   sort?: string | string[];
   price?: string | string[];
 };
 
-const priceOptions = [
-  { label: "All prices", value: undefined },
-  { label: "Under ₹25,000", value: "under-25k" },
-  { label: "₹25,000–₹50,000", value: "25k-50k" },
-  { label: "Above ₹50,000", value: "over-50k" },
-];
-
-const sortOptions = [
-  { label: "Newest", value: undefined },
-  { label: "Price: low to high", value: "price-asc" },
-  { label: "Price: high to low", value: "price-desc" },
-];
-
 function asString(value: string | string[] | undefined): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
 function priceRange(price: string | undefined): { minPaise?: number; maxPaise?: number } {
-  if (price === "under-25k") return { maxPaise: 2_500_000 };
+  if (price === "under-10k") return { maxPaise: 1_000_000 };
+  if (price === "10k-25k") return { minPaise: 1_000_000, maxPaise: 2_500_000 };
   if (price === "25k-50k") return { minPaise: 2_500_000, maxPaise: 5_000_000 };
   if (price === "over-50k") return { minPaise: 5_000_000 };
   return {};
-}
-
-function hrefFor(slug: string, next: { sort?: string; price?: string }): string {
-  const params = new URLSearchParams();
-  if (next.sort) params.set("sort", next.sort);
-  if (next.price) params.set("price", next.price);
-  const query = params.toString();
-  return query ? `/shop/${slug}?${query}` : `/shop/${slug}`;
 }
 
 export async function generateMetadata({
@@ -84,67 +65,21 @@ export default async function CategoryPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <nav className="text-xs text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-accent">
-          Home
-        </Link>
-        <span className="px-2">/</span>
-        <Link href="/collections" className="hover:text-accent">
-          Shop
-        </Link>
-        <span className="px-2">/</span>
-        <span className="text-ink">{category.name}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Shop", href: "/collections" },
+          { label: category.name },
+        ]}
+      />
 
       <div className="mt-5 max-w-2xl space-y-2">
-        <h1 className="font-display text-3xl text-ink sm:text-4xl">{category.name}</h1>
+        <h1 className="font-display text-h1 text-ink">{category.name}</h1>
         {category.description ? <p className="text-muted">{category.description}</p> : null}
         <p className="text-xs tracking-wide text-muted uppercase">{products.length} pieces</p>
       </div>
 
-      <div className="mt-8 space-y-3 border-y border-border py-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs tracking-wide text-muted uppercase">Price</span>
-          {priceOptions.map((option) => {
-            const active = (option.value ?? undefined) === price;
-            return (
-              <Link
-                key={option.label}
-                href={hrefFor(category.slug, { sort, price: option.value })}
-                className={cn(
-                  "rounded-pill border px-3 py-1 text-xs",
-                  active
-                    ? "border-brand bg-brand text-bg"
-                    : "border-border bg-surface text-ink hover:border-brand",
-                )}
-              >
-                {option.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs tracking-wide text-muted uppercase">Sort</span>
-          {sortOptions.map((option) => {
-            const active = (option.value ?? undefined) === sort;
-            return (
-              <Link
-                key={option.label}
-                href={hrefFor(category.slug, { sort: option.value, price })}
-                className={cn(
-                  "rounded-pill border px-3 py-1 text-xs",
-                  active
-                    ? "border-brand bg-brand text-bg"
-                    : "border-border bg-surface text-ink hover:border-brand",
-                )}
-              >
-                {option.label}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+      <CatalogFilters categorySlug={category.slug} sort={sort} price={price} />
 
       <div className="mt-8">
         <ProductGrid products={products} />

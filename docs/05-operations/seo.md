@@ -41,7 +41,8 @@ Validate with Google Rich Results Test before launch.
 
 ## Keyword & content strategy
 
-- **Product/collection pages** target transactional intent ("kundan choker set online", "designer lehenga India").
+- **Product/collection pages** target transactional intent ("Assamese bridal jewellery online",
+  "Mekhela Sador online", "Kesaxun bridal set").
 - **Blog** targets informational intent (styling guides, "how to choose a bridal set", care guides) linking to collections.
 - **Lookbook** targets brand/aspirational queries and social sharing.
 - One page per intent; no cannibalisation.
@@ -49,6 +50,9 @@ Validate with Google Rich Results Test before launch.
 ## Local / brand SEO
 
 - `Organization` with NAP (name, address, phone) consistent with Google Business Profile (if applicable).
+  Use the confirmed details: ONUSRI, Gogoi Market, Duliajan, Assam; phones 6002169326 / 7896779889;
+  hours Mon–Sat 10:00–19:00 (`D-088`).
+- Set `areaServed` to Assam + the Northeast at launch (`D-086`).
 - Brand name "Onusri" in title templates: `{Page} | Onusri`.
 
 ## Off-page / launch

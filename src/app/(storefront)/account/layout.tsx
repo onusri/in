@@ -17,7 +17,7 @@ export default async function AccountLayout({ children }: { children: ReactNode 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs tracking-[0.22em] text-muted uppercase">Your account</p>
-          <h1 className="font-display text-3xl text-ink">
+          <h1 className="font-display text-h1 text-ink">
             {session.user.name ?? session.user.email ?? session.user.phone ?? "Customer"}
           </h1>
         </div>

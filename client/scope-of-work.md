@@ -10,9 +10,9 @@
 
 ## 1. Project summary
 
-Design and build a custom, mobile-first e-commerce website for Onusri to sell jewellery and
-traditional outfits in India, including a customer storefront, Razorpay + COD checkout, customer
-accounts, and an admin back-office.
+Design and build a custom, mobile-first e-commerce website for ONUSRI to sell Assamese jewellery
+and Mekhela Sador in Assam and the Northeast at launch, including a customer storefront, Razorpay +
+COD checkout, customer accounts, and an admin back-office.
 
 ## 2. Deliverables
 
@@ -20,8 +20,10 @@ accounts, and an admin back-office.
 - Home page with lookbook/collection highlights
 - Category and collection listing pages with filters and sorting
 - Product pages: photo gallery with zoom, variants (size/length/metal/stone), size guides, reviews (optional), delivery estimate
-- Cart and checkout (guest or account), address with pincode, shipping options
+- Cart and checkout (guest or account), address with pincode, Assam/Northeast serviceability,
+  shipping options
 - Razorpay (UPI/cards/netbanking) and Cash on Delivery
+- Launch promotion banner for the wedding-season offer
 - Order confirmation page, confirmation email, GST invoice
 - Customer accounts: order history, tracking, wishlist, addresses
 - Custom-design request form with image upload

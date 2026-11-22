@@ -1,6 +1,6 @@
 # Proposal — Onusri E-Commerce Website
 
-**Prepared for:** Onusri — Jewellery & Traditional Outfits
+**Prepared for:** ONUSRI — Assamese Jewellery & Mekhela Sador
 **Date:** 2026-11-20
 **Prepared by:** Developer
 **Valid until:** 30 days from the date above
@@ -9,9 +9,10 @@
 
 ## 1. Understanding your business
 
-Onusri designs and sells jewellery and traditional outfits in India. You want a premium online store
-that lets customers browse and buy confidently on their phones, pay by UPI/cards or Cash on Delivery,
-and request custom designs — while you manage products, stock, and orders yourself.
+Onusri makes and sells traditional Assamese jewellery (**Axomiya gohona**) and **Mekhela Sador**
+from Duliajan, Assam. You want a premium online store for bridal customers in Assam and the
+Northeast, so they can browse and buy confidently on their phones, pay by UPI/cards or Cash on
+Delivery, and request custom designs — while you manage products, stock, and orders yourself.
 
 ## 2. What we'll build
 

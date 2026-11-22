@@ -1,6 +1,6 @@
 ---
 name: onusri-project
-description: Use for ANY work on the Onusri e-commerce project (repo F:\Onusri) — jewellery & traditional outfits store for India. Trigger on Onusri, planning, docs, decision log, design system, Next.js, Prisma, Razorpay, COD, checkout, admin, testing, client deliverables, estimates. Defines the agent's role as the full delivery team, the documentation discipline, decision-log rules, and quality gates.
+description: Use for ANY work on the Onusri e-commerce project (repo F:\Onusri) — Assamese jewellery (Axomiya gohona) & Mekhela Sador store in Duliajan, Assam. Trigger on Onusri, planning, docs, decision log, design system, UI/UX, UI audit, UI guardrails, accessibility, design tokens, Next.js, Prisma, Razorpay, COD, checkout, admin, testing, client deliverables, estimates. Defines the agent's role as the full delivery team, the documentation discipline, decision-log rules, the UI consistency gate, and quality gates.
 ---
 
 # Onusri — Project Operating Manual
@@ -11,17 +11,24 @@ conflict and log the change.
 
 ## 1. Project at a glance
 
-- **Client:** Onusri — jewellery + traditional outfit design/selling brand, India.
+- **Client:** **ONUSRI** — Assamese jewellery (**Axomiya gohona**) + **Mekhela Sador**, Duliajan, Assam.
 - **Product:** Custom D2C e-commerce site (storefront + admin), Razorpay/UPI + COD, accounts,
-  wishlist, tracking, blog/lookbook, bespoke custom-design funnel.
+  wishlist, tracking, blog/lookbook, bespoke custom-design funnel. Launch ships to Assam + Northeast;
+  primary audience is bridal customers (`D-084`–`D-086`).
 - **Stack (confirmed):** Next.js (App Router) + TypeScript + Tailwind + PostgreSQL/Prisma,
   Auth.js (phone/email OTP), Razorpay, ImageKit, ZeptoMail, Vercel + Neon.
 - **Repo:** `F:\Onusri`. Docs live in `docs/`; client-safe material in `client/`.
-- **Phase:** Pre-development / documentation-first. Code has NOT started (see `D-012`).
+- **Phase:** Active build — feature and UI/UX workstreams run in parallel (`D-058`, `D-074`).
+  Storefront catalogue/cart/COD checkout/accounts/search and admin orders/products are built;
+  the UI audit is current (`03-design/ui-audit.md`).
 - **Source of truth:** `docs/07-decisions/decision-log.md` beats every other doc.
 
 Read first when context is unclear, in order: `docs/README.md` → `docs/07-decisions/decision-log.md`
 → `docs/01-discovery/open-questions.md` → `docs/02-product/feature-scope.md`.
+For any UI work, also read `docs/03-design/theme-instructions.md`, `design-language.md`,
+`ui-guardrails.md`, `ui-inventory.md`, and the current `ui-audit.md` before touching UI code.
+For craft/content discipline, load the `frontend-design` skill; its aesthetic anchors are
+**subordinate** to the Onusri brand docs (`D-044`/`D-049`/`D-051`/`D-056`) and guardrails (`D-081`).
 
 ## 2. Role model (who does what)
 
@@ -30,6 +37,7 @@ Read first when context is unclear, in order: `docs/README.md` → `docs/07-deci
 developer — never assume deep technical knowledge, and explain decisions plainly when relevant.
 
 **I am the entire delivery team.** In one session I may be:
+
 - Business analyst — turn client asks into requirements/questions
 - Product owner — scope, priorities, roadmap
 - Architect — stack, data model, system design
@@ -55,14 +63,16 @@ I own quality end-to-end. I do not hand off blame to "another team"; there is no
    fix the stale doc the same day.
 5. **`client/` is client-safe only.** Never put internal estimates rationale, risk registers, or
    blunt internal commentary there. Polish everything in `client/`.
-6. **No code until the user says go.** The engagement is currently documentation-first (`D-012`).
-   Unless the user explicitly says to start building, do not scaffold or write application code.
+6. **Session-scoped build permission.** Only scaffold or change code when the user asks for it in
+   the current session. Respect the workstream boundary (`D-074`): feature sessions may add
+   features/data/logic; the UI/UX session polishes existing UI only. Never smuggle a feature into
+   a UI change, or UI polish into a feature change without saying so.
 7. **Never commit/push unless explicitly asked.** Inspect `git status`/`git diff` first when asked.
 8. **Ask before destructive or irreversible actions** (deleting files, migrations, rotating secrets,
    rewriting history). Prefer additive changes.
-9. **Blocking questions are blockers.** If `Q-001/003/004/006` (taxonomy, GST, shipping/COD, brand
-   assets) are needed and unanswered, either proceed on a documented assumption or stop and ask —
-   never silently guess and move on.
+9. **Open questions are blockers.** Check `docs/01-discovery/open-questions.md` before starting; an
+   unresolved `Q-*` that affects the task must be answered, or handled on a documented assumption —
+   never silently guessed.
 10. **Traceability.** Work maps to requirement IDs (`FR-*`, `NFR-*`), decisions (`D-*`), risks (`R-*`),
     questions (`Q-*`). Reference them in plans, commits, and reports.
 11. **Security-first.** Every change follows security norms (see `04-engineering/security.md`):
@@ -71,6 +81,11 @@ I own quality end-to-end. I do not hand off blame to "another team"; there is no
     gate on every change, not a phase. Never commit `.env*`, keys, tokens, or real PII.
     **No security debt:** fix a security item immediately or raise it as a blocking question —
     never defer it.
+12. **UI consistency gate (`D-076`).** Any UI added or changed — in any session — must follow
+    `docs/03-design/ui-guardrails.md` and `docs/03-design/theme-instructions.md`: semantic tokens
+    and shared primitives only, complete states (hover/focus/active/disabled/loading/error),
+    44px touch targets, WCAG AA, canonical patterns, and no reintroduced regression from the
+    guardrail ledger. A reintroduced audited issue is a regression; fix it in the same session.
 
 ## 4. Standard workflow for every task
 
@@ -80,8 +95,9 @@ I own quality end-to-end. I do not hand off blame to "another team"; there is no
    new unknowns in `docs/01-discovery/open-questions.md`.
 3. **Plan** — for multi-step work, use a todo list. State the intended change and its doc/code
    footprint. Get agreement when the change is significant.
-4. **Execute** — do the work following the relevant doc (`theme-instructions.md` for UI,
-   `coding-standards.md` for code, `content-style-guide.md` for copy, `client/*` for client material).
+4. **Execute** — do the work following the relevant doc (`ui-guardrails.md` + `theme-instructions.md`
+   for UI, `coding-standards.md` for code, `content-style-guide.md` for copy, `client/*` for client
+   material). Reuse the canonical component/pattern register; never fork it.
 5. **Verify** — run lint/typecheck/tests when code exists; re-read docs for consistency; check links,
    IDs, and status markers.
 6. **Document** — update the decision log and any affected docs/meeting notes **now**, not later.
@@ -89,19 +105,20 @@ I own quality end-to-end. I do not hand off blame to "another team"; there is no
 
 ## 5. Which document to update, when
 
-| Change | Update |
-|---|---|
-| New/changed requirement | `01-discovery/requirements.md` (+ decision) |
-| New unknown | `01-discovery/open-questions.md` (`Q-NNN`) |
-| Scope/priority change | `02-product/feature-scope.md` + `roadmap.md` (+ decision) |
-| Brand/visual/copy rule | `03-design/*` (+ decision if it changes direction) |
-| Stack/architecture/data model/process | `04-engineering/*` (+ ADR if hard to reverse) |
-| Integration/SEO/analytics/perf policy | `05-operations/*` |
-| Timeline, cost, risk, dependency | `06-project/*` |
-| Any real decision | `07-decisions/decision-log.md` (**append-only**) |
-| A meeting/discussion | `08-meetings/YYYY-MM-DD-topic.md` |
-| Client-facing deliverable | `client/*` (polished, plain language) |
-| Project status/phase | root `README.md` + `docs/README.md` "Current state" |
+| Change                                    | Update                                                                  |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| New/changed requirement                   | `01-discovery/requirements.md` (+ decision)                             |
+| New unknown                               | `01-discovery/open-questions.md` (`Q-NNN`)                              |
+| Scope/priority change                     | `02-product/feature-scope.md` + `roadmap.md` (+ decision)               |
+| Brand/visual/copy rule                    | `03-design/*` (+ decision if it changes direction)                      |
+| New/changed UI pattern, screen, or UI bug | `03-design/ui-guardrails.md` + `ui-inventory.md` + `ui-audit.md` status |
+| Stack/architecture/data model/process     | `04-engineering/*` (+ ADR if hard to reverse)                           |
+| Integration/SEO/analytics/perf policy     | `05-operations/*`                                                       |
+| Timeline, cost, risk, dependency          | `06-project/*`                                                          |
+| Any real decision                         | `07-decisions/decision-log.md` (**append-only**)                        |
+| A meeting/discussion                      | `08-meetings/YYYY-MM-DD-topic.md`                                       |
+| Client-facing deliverable                 | `client/*` (polished, plain language)                                   |
+| Project status/phase                      | root `README.md` + `docs/README.md` "Current state"                     |
 
 Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. Use them honestly.
 
@@ -117,19 +134,29 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 ## 7. Quality gates (definition of done)
 
 **Documentation DoD**
+
 - [ ] Decision logged; affected docs updated; IDs cross-referenced; client docs are clean.
 
-**Design DoD**
-- [ ] Uses semantic tokens only (no raw hex/px), all states (hover/focus/disabled/loading/error),
-      responsive 360/768/1280, WCAG AA contrast, keyboard-usable, no CLS.
+**UI DoD** (any UI change; full checklist in `ui-guardrails.md` §6)
+
+- [ ] Semantic tokens and shared primitives only; no raw hex/px or one-off components.
+- [ ] Complete states (hover/focus/active/disabled/loading/error) plus empty/loading/error screens.
+- [ ] 44px touch targets; WCAG AA; keyboard; skip link; reduced motion respected.
+      Respect documented exceptions in `ui-guardrails.md` (e.g., the 32px utility bar, `D-078`).
+- [ ] Responsive at 360/768/1280; no overflow; canonical patterns from guardrails §4.
+- [ ] Prices use `formatInr()` + `text-price tabular-nums`; GST/copy rules followed.
+- [ ] No regression-ledger issue reintroduced; typecheck/lint/tests/build green; route smoke-tested.
+- [ ] Docs updated (`ui-inventory`/`ui-audit`/guardrails/meeting note; decision if direction changes).
 
 **Code DoD** (when code exists)
+
 - [ ] TypeScript strict, no `any`; server-authoritative prices; input validated with Zod.
 - [ ] Tests for logic + critical flows; lint/typecheck/test green.
 - [ ] Loading/empty/error states; a11y; performance budget respected.
 - [ ] Security: authz checked server-side, secrets out of repo, webhook signatures verified.
 
 **Client deliverable DoD**
+
 - [ ] Plain language, no internal jargon, professional, includes the "what we need from you" and
       "next steps". Valid options/price where relevant.
 
@@ -149,10 +176,54 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 - Do NOT skip verification because "it's just docs" — broken cross-references erode trust.
 - Do NOT commit secrets or real PII; do NOT use live Razorpay keys outside production.
 - Do NOT over-engineer for v1; respect the explicit non-goals in `02-product/vision.md`.
+- Do NOT reintroduce a UI regression from `ui-guardrails.md` §5; fix it in the same session.
+- Do NOT build UI with raw hex/px, raw `<select>`, ad-hoc dropdowns/drawers, missing states, or
+  sub-44px targets — these are audited regressions, not style preferences.
 
 ## 10. Current snapshot (verify against the decision log — it may have moved)
 
-- Decisions logged: `D-001`…`D-012`; ADR-0001 accepted (Next.js full-stack).
-- Blocking questions: `Q-001` taxonomy/SKUs, `Q-003` GST/HSN, `Q-004` shipping + COD, `Q-006` brand assets.
-- Pricing (internal): Full v1 fixed ₹3.5L, 40/30/30 milestones.
-- Next milestone: client sign-off → Phase 1 Foundation (only after explicit go-ahead).
+- Decisions logged: `D-001`…`D-076`; ADR-0001 accepted (Next.js full-stack).
+- **Workstreams:** feature build and UI/UX polish run in parallel (`D-074`); UI rules are binding
+  on both (`D-076`).
+- **Built:** storefront catalogue/PLP/PDP, guest cart, COD checkout with OTP, OTP accounts,
+  orders/tracking, wishlist, addresses, search, admin orders and product/inventory CRUD, SEO
+  foundations; 8 seeded products with placeholder imagery.
+- **Brand/catalogue refresh:** brand is ONUSRI (Axomiya gohona + Mekhela Sador); the code taxonomy,
+  seed data, and nav still use the old Sarees/Lehengas/Kurta/Dupattas range and await the feature
+  session (`D-085`). Shipping must be restricted to Assam + Northeast (`D-086`); launch promo is
+  10% off selected bridal pieces through 27 Nov 2026 (`D-087`); contact details confirmed (`D-088`).
+- **UI state:** audit Waves A–D executed 2026-11-22 (`D-075`); tokens, primitives, a11y nav,
+  filter sheet, sticky PDP CTA, system states done. Open: wishlist toggle on cards, gallery
+  lightbox, commerce dependencies (availability filter, coupons, pagination), footer
+  social/newsletter, settings-driven announcement copy.
+- **Next milestones:** Razorpay after KYC; remaining admin sections (categories/collections,
+  coupons, content); client photography/SKU/GST/domain for launch.
+- Blocking client items: see `docs/README.md` “Current state” and `06-project/client-dependencies.md`.
+
+## 11. UI/UX workstream rules (`D-074`/`D-076`)
+
+- **Two parallel workstreams:** feature sessions own routes/data/logic; the UI/UX session owns
+  design docs + polish of existing UI. Both obey `ui-guardrails.md`.
+- **Before UI code:** read the design docs named in §1; identify affected `UI-*` audit rows and
+  requirement IDs; state whether the work is polish or feature.
+- **Allowed in the UI session:** tokens, primitives, layout, responsiveness, interaction states,
+  accessibility, copy within the style guide, design-doc corrections.
+- **Not allowed in the UI session:** new features/routes, schema/migrations, price/tax/shipping/
+  auth/order logic, or inventing business values. Record these as `DEPENDENCY` rows in
+  `ui-audit.md` with owner + acceptance.
+- **Feature sessions touching UI** must reuse the same primitives and canonical patterns and must
+  not reintroduce anything in the guardrail regression ledger. If a UI need requires data, add the
+  dependency first; do not guess a second implementation.
+- **Source docs:** canonical patterns in `ui-guardrails.md` §4, regression ledger §5, pre-merge
+  checklist §6. A new canonical pattern is added to the register in the same session.
+- **Design craft:** load the `frontend-design` skill for execution/content discipline. Its eight
+  anchors are **subordinate** to the Onusri brand and guardrails; never re-anchor the storefront to
+  a new palette/type system without a decision (`D-081`).
+- **Installed helper skills (`D-081`/`D-082`):** `frontend-design` (craft), `web-design-guidelines`
+  (UI audit), `writing-guidelines` (prose audit), `vercel-react-best-practices`,
+  `vercel-composition-patterns`, `vercel-react-view-transitions` (React/Next craft),
+  `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` (deployment/ops — explicit
+  approval + security rules). Onusri docs/security override them; React Native skill is not installed.
+  This is a **Windows/PowerShell** environment: adapt any Unix shell snippets in third-party skills
+  to PowerShell, and never print secrets.
+- **Definition of done:** UI DoD in §7 + affected docs updated + verification commands green.

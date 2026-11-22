@@ -4,11 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { requireAdmin } from "@/features/admin/auth";
-import {
-  getAdminCategoryOptions,
-  getAdminProducts,
-} from "@/features/admin/products-queries";
+import { getAdminCategoryOptions, getAdminProducts } from "@/features/admin/products-queries";
 import { formatInr } from "@/lib/money";
 
 const statusOptions = ["", "DRAFT", "PUBLISHED", "ARCHIVED"];
@@ -36,7 +34,7 @@ export default async function AdminProductsPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">Catalogue</p>
-          <h1 className="font-display text-3xl text-ink">Products</h1>
+          <h1 className="font-display text-h1 text-ink">Products</h1>
           <p className="text-sm text-muted">{products.length} result(s)</p>
         </div>
         <Link href="/admin/products/new" className={buttonVariants({ size: "md" })}>
@@ -50,43 +48,28 @@ export default async function AdminProductsPage({
       >
         <div className="min-w-56 flex-1 space-y-1">
           <Label htmlFor="search">Search</Label>
-          <Input
-            id="search"
-            name="search"
-            defaultValue={search}
-            placeholder="Title, slug or SKU"
-          />
+          <Input id="search" name="search" defaultValue={search} placeholder="Title, slug or SKU" />
         </div>
         <div className="space-y-1">
           <Label htmlFor="status">Status</Label>
-          <select
-            id="status"
-            name="status"
-            defaultValue={status ?? ""}
-            className="h-11 rounded-md border border-border bg-surface px-3 text-sm text-ink"
-          >
+          <Select id="status" name="status" defaultValue={status ?? ""}>
             {statusOptions.map((option) => (
               <option key={option || "all"} value={option}>
                 {option || "All statuses"}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div className="space-y-1">
           <Label htmlFor="category">Category</Label>
-          <select
-            id="category"
-            name="category"
-            defaultValue={categoryId ?? ""}
-            className="h-11 rounded-md border border-border bg-surface px-3 text-sm text-ink"
-          >
+          <Select id="category" name="category" defaultValue={categoryId ?? ""}>
             <option value="">All categories</option>
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <Button type="submit" variant="secondary">
           Apply
@@ -100,13 +83,27 @@ export default async function AdminProductsPage({
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-border text-xs tracking-wide text-muted uppercase">
-              <th className="p-3">Product</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Price</th>
-              <th className="p-3">Stock</th>
-              <th className="p-3">Variants</th>
-              <th className="p-3">Updated</th>
-              <th className="p-3" />
+              <th scope="col" className="p-3">
+                Product
+              </th>
+              <th scope="col" className="p-3">
+                Status
+              </th>
+              <th scope="col" className="p-3">
+                Price
+              </th>
+              <th scope="col" className="p-3">
+                Stock
+              </th>
+              <th scope="col" className="p-3">
+                Variants
+              </th>
+              <th scope="col" className="p-3">
+                Updated
+              </th>
+              <th scope="col" className="p-3">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -125,7 +122,7 @@ export default async function AdminProductsPage({
                 <td className="p-3">
                   <ProductStatusBadge status={product.status} />
                 </td>
-                <td className="p-3">
+                <td className="p-3 tabular-nums">
                   {product.activeVariants === 0
                     ? "—"
                     : product.priceMinPaise === product.priceMaxPaise

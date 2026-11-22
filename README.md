@@ -1,11 +1,12 @@
-# Onusri — Jewellery & Traditional Outfits E-Commerce
+# Onusri — Assamese Bridal Jewellery & Mekhela Sador
 
-Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditional outfit design.
+Custom e-commerce platform for **Onusri**, a house of Axomiya gohona and Mekhela Sador in Duliajan, Assam.
 
-> **Status: PHASE 4 — Storefront accounts, search, admin orders, and product management.**
-> Customers can sign in, search, track orders, save addresses/wishlist; the admin can add products, manage stock, and fulfil orders.
-> COD is OTP-verified locally (real MSG91 SMS pending). SEO foundations (sitemap, robots, canonicals) are live. Razorpay (UPI/cards) remains next, after KYC.
-> Storefront imagery is placeholder until client photography arrives.
+> **Status: PHASE 4 - Assamese storefront, accounts, search, admin orders, and product management.**
+> The brand copy, Assamese sample catalogue, and client-supplied hero are live. Customers can sign in,
+> search, track orders, and save addresses/wishlist; the admin can add products, manage stock, and fulfil orders.
+> COD is OTP-verified locally (real MSG91 SMS pending). SEO foundations are live. Razorpay remains next after KYC.
+> Product photography and final SKU data are placeholders until the client supplies them.
 
 ---
 

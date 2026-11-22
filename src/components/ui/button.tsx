@@ -9,13 +9,14 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent text-white hover:bg-accent-hover",
-        secondary: "border border-border bg-surface text-ink hover:bg-brass-soft/20",
-        ghost: "text-ink hover:bg-brass-soft/30",
-        danger: "bg-danger text-white hover:opacity-90",
+        primary: "bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-hover",
+        secondary:
+          "border border-border bg-surface text-ink hover:bg-brass-soft/20 active:bg-brass-soft/30",
+        ghost: "text-ink hover:bg-brass-soft/30 active:bg-brass-soft/40",
+        danger: "bg-danger text-on-accent hover:bg-danger-hover active:bg-danger-hover",
       },
       size: {
-        sm: "h-9 px-3 text-sm",
+        sm: "h-11 px-3 text-sm",
         md: "h-11 px-5 text-sm",
         lg: "h-12 px-6 text-base",
       },
@@ -33,8 +34,7 @@ export const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   isLoading?: boolean;
 }
 

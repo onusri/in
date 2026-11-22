@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import type { AddressData } from "@/features/accounts/address-types";
 import type { CartData } from "@/features/cart/queries";
 import { formatInr } from "@/lib/money";
@@ -234,20 +235,36 @@ export function CheckoutForm({
   const needsOtp = quote?.codOtpRequired === true;
   const otpVerified = otp.status === "verified";
   const submitDisabled =
-    isPending ||
-    !quote ||
-    !quote.serviceable ||
-    !quote.codAvailable ||
-    (needsOtp && !otpVerified);
+    isPending || !quote || !quote.serviceable || !quote.codAvailable || (needsOtp && !otpVerified);
 
   return (
     <form action={formAction} className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
       <input type="hidden" name="checkoutKey" value={checkoutKey} />
       <input type="hidden" name="paymentMethod" value="COD" />
 
+      {state.status === "error" && state.fieldErrors ? (
+        <div
+          role="alert"
+          className="rounded-md bg-danger/10 px-4 py-3 text-sm text-danger lg:col-span-2"
+        >
+          <p className="font-medium">Please check the highlighted fields.</p>
+          <ul className="mt-1 list-inside list-disc space-y-1">
+            {Object.entries(state.fieldErrors).map(([field, errors]) =>
+              errors?.[0] ? (
+                <li key={field}>
+                  <a href={`#${field}`} className="underline">
+                    {errors[0]}
+                  </a>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="space-y-8">
         <section className="space-y-4">
-          <h2 className="font-display text-xl text-ink">Contact</h2>
+          <h2 className="font-display text-h3 text-ink">Contact</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="name">Full name</Label>
@@ -341,12 +358,7 @@ export function CheckoutForm({
                         }
                         className="w-36"
                       />
-                      <Button
-                        type="button"
-                        size="md"
-                        isLoading={isOtpPending}
-                        onClick={verifyOtp}
-                      >
+                      <Button type="button" size="md" isLoading={isOtpPending} onClick={verifyOtp}>
                         Verify
                       </Button>
                     </>
@@ -378,16 +390,16 @@ export function CheckoutForm({
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-display text-xl text-ink">Shipping address</h2>
+          <h2 className="font-display text-h3 text-ink">Shipping address</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {addresses.length > 0 ? (
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="savedAddress">Use a saved address</Label>
-                <select
+                <Select
                   id="savedAddress"
+                  containerClassName="w-full"
                   value={selectedAddressId}
                   onChange={(event) => selectAddress(event.target.value)}
-                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-ink"
                 >
                   <option value="">Enter a new address</option>
                   {addresses.map((address) => (
@@ -395,7 +407,7 @@ export function CheckoutForm({
                       {address.name} — {address.line1}, {address.city}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             ) : null}
 
@@ -490,26 +502,31 @@ export function CheckoutForm({
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display text-xl text-ink">Payment</h2>
+          <h2 className="font-display text-h3 text-ink">Payment</h2>
           <label className="flex cursor-pointer items-start gap-3 rounded-md border border-brand bg-brass-soft/20 p-4">
-            <input type="radio" checked readOnly className="mt-1" />
+            <input
+              type="radio"
+              checked
+              readOnly
+              className="mt-1 size-4 accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            />
             <span>
               <span className="block font-medium text-ink">Cash on Delivery</span>
               <span className="block text-sm text-muted">
-                Pay when it arrives.
+                Pay when it arrives. Available up to ₹10,000 after OTP verification.
                 {quote ? ` COD fee ${formatInr(quote.codFeePaise)}.` : ""}
               </span>
             </span>
           </label>
           <label className="flex cursor-not-allowed items-start gap-3 rounded-md border border-border bg-surface p-4 opacity-70">
-            <input type="radio" disabled className="mt-1" />
+            <input type="radio" disabled className="mt-1 size-4 accent-accent" />
             <span>
               <span className="flex items-center gap-2 font-medium text-ink">
                 Razorpay (UPI / cards)
                 <Badge variant="neutral">After KYC</Badge>
               </span>
               <span className="block text-sm text-muted">
-                Online payment is enabled once Razorpay is connected.
+                Online payment is enabled after Razorpay KYC.
               </span>
             </span>
           </label>
@@ -517,7 +534,7 @@ export function CheckoutForm({
       </div>
 
       <aside className="h-fit space-y-5 rounded-lg border border-border bg-surface p-6 lg:sticky lg:top-28">
-        <h2 className="font-display text-xl text-ink">Order summary</h2>
+        <h2 className="font-display text-h3 text-ink">Order summary</h2>
 
         <div className="space-y-4">
           {cart.lines.map((line) => (
@@ -537,7 +554,7 @@ export function CheckoutForm({
                   {line.variantLabel} · Qty {line.quantity}
                 </p>
               </div>
-              <p className="text-sm text-ink">{formatInr(line.lineTotalPaise)}</p>
+              <p className="text-sm text-ink tabular-nums">{formatInr(line.lineTotalPaise)}</p>
             </div>
           ))}
         </div>
@@ -545,11 +562,11 @@ export function CheckoutForm({
         <dl className="space-y-2 border-t border-border pt-4 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Subtotal</dt>
-            <dd className="text-ink">{formatInr(cart.subtotalPaise)}</dd>
+            <dd className="text-ink tabular-nums">{formatInr(cart.subtotalPaise)}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Shipping</dt>
-            <dd className="text-ink">
+            <dd className="text-ink tabular-nums">
               {quote
                 ? quote.shippingPaise === 0
                   ? "Free"
@@ -559,11 +576,11 @@ export function CheckoutForm({
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted">COD fee</dt>
-            <dd className="text-ink">{quote ? formatInr(quote.codFeePaise) : "—"}</dd>
+            <dd className="text-ink tabular-nums">{quote ? formatInr(quote.codFeePaise) : "—"}</dd>
           </div>
           <div className="flex justify-between gap-4 border-t border-border pt-2 text-base font-semibold">
             <dt className="text-ink">Total</dt>
-            <dd className="text-ink">
+            <dd className="text-ink tabular-nums">
               {quote ? formatInr(quote.totalPaise) : `${formatInr(cart.subtotalPaise)} + shipping`}
             </dd>
           </div>

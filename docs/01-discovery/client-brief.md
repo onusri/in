@@ -1,17 +1,20 @@
 # Client Brief — Onusri
 
-**Status:** DRAFT → PROPOSED
-**Last updated:** 2026-11-20
-**Source:** Agent–client kickoff discussion, 2026-11-20 (see `docs/08-meetings/2026-11-20-kickoff-discovery.md`)
+**Status:** CONFIRMED — brand profile updated 2026-11-22 (`D-084`–`D-086`); kickoff quotes retained.
+**Last updated:** 2026-11-22
+**Source:** Agent–client kickoff discussion, 2026-11-20; brand confirmations 2026-11-22
+(`08-meetings/2026-11-22-brand-client-answers.md`)
 
 ---
 
 ## 1. The brand
 
-- **Name:** Onusri
-- **Category:** Jewellery and traditional outfit design and selling
-- **What they do:** Design, manufacture/source, and sell jewellery and traditional outfits (e.g. sarees, lehengas, kurta sets — exact catalogue to be confirmed, `Q-001`).
-- **Market:** India (domestic D2C assumed, `Q-002`).
+- **Name:** ONUSRI
+- **Category:** Assamese jewellery (**Axomiya gohona**) with **Mekhela Sador** outfits
+- **What they do:** Design, make, and sell traditional Assamese bridal and festive jewellery
+  (Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets) and Mekhela Sador, from their
+  store in Duliajan, Assam (`D-084`/`D-085`).
+- **Market:** Assam and the Northeast at launch (`D-086`).
 - **Business model:** Direct-to-consumer online store; also takes bespoke/custom design requests.
 
 ## 2. The ask (in the client's words)
@@ -33,13 +36,14 @@ The client selected **all** of the following for v1:
 
 - Razorpay (cards, UPI, netbanking) **plus** Cash on Delivery.
 - GST invoicing required (rates per category to be confirmed, `Q-003`).
-- Shipping rates, zones, and COD serviceable pincodes to be supplied by client (`Q-004`).
+- Shipping and COD serviceability: **Assam + Northeast at launch** (`D-086`); pincode list to be supplied (`Q-004`).
 
 ## 5. Commercial context
 
 - Paid client project, flexible timeline (quality over speed).
-- Not yet signed off as of 2026-11-20; a working **demo MVP** may be built to help close the deal.
-- Design direction: **client will supply brand assets** (logo, palette, typography, photography).
+- **Scope approved (`D-029`); project is now in build** with placeholder photography.
+- Design direction: client supplies brand assets (logo, palette, typography, photography);
+  logo/colours/fonts received, photography pending (`D-088`).
 
 ## 6. Explicitly out of scope (unless renegotiated)
 
@@ -55,9 +59,18 @@ The client selected **all** of the following for v1:
 - Clean order flow including COD and online payments
 - Content surface (blog/lookbook) to build brand and SEO
 
-## 8. Key unknowns blocking design/code
+## 8. Remaining launch inputs
 
-See `docs/01-discovery/open-questions.md`. The most important:
+Brand, taxonomy, shipping scope, contact, and promotion are confirmed (`D-084`–`D-088`).
+Still needed before launch:
+
+- GST/HSN rate table (`C-13`)
+- Product photography + references (`C-09`)
+- SKU-level product data for 30–60 products (`C-08`)
+- Mekhela Sador size charts (`C-10`)
+- Assam/Northeast pincode list (`C-14`)
+
+Tracking: `docs/06-project/client-dependencies.md`.
 
 - Catalogue taxonomy and number of SKUs (`Q-001`)
 - Whether international shipping is needed (`Q-002`)

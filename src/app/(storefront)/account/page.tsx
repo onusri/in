@@ -24,10 +24,9 @@ export default async function AccountOverviewPage() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Stat title="Orders" value={orderCount} href="/account/orders" />
         <Stat title="Wishlist" value={wishlistCount} href="/account/wishlist" />
-        <Stat title="Account" value={session.user.role ?? "CUSTOMER"} href="/account/profile" />
       </div>
 
       <div className="rounded-lg border border-border bg-surface p-6">
@@ -45,7 +44,7 @@ export default async function AccountOverviewPage() {
               href="/collections"
               className={buttonVariants({ variant: "primary", size: "sm" })}
             >
-              Start shopping
+              Explore the collections
             </Link>
           </div>
         ) : (
@@ -56,10 +55,7 @@ export default async function AccountOverviewPage() {
                 className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
               >
                 <div>
-                  <Link
-                    href={`/account/orders/${order.id}`}
-                    className="font-medium underline"
-                  >
+                  <Link href={`/account/orders/${order.id}`} className="font-medium underline">
                     {order.orderNumber}
                   </Link>
                   <p className="text-xs text-muted">
@@ -81,20 +77,9 @@ export default async function AccountOverviewPage() {
   );
 }
 
-function Stat({
-  title,
-  value,
-  href,
-}: {
-  title: string;
-  value: string | number;
-  href: string;
-}) {
+function Stat({ title, value, href }: { title: string; value: string | number; href: string }) {
   return (
-    <Link
-      href={href}
-      className="rounded-lg border border-border bg-surface p-5 hover:border-brand"
-    >
+    <Link href={href} className="rounded-lg border border-border bg-surface p-5 hover:border-brand">
       <p className="text-xs tracking-widest text-muted uppercase">{title}</p>
       <p className="mt-2 font-display text-2xl text-ink">{value}</p>
     </Link>

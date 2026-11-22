@@ -1,5 +1,9 @@
 # Placeholder Image Credits
 
+> **Temporary assets:** these CC0/PDM images are for layout and visual testing only. The confirmed
+> Assamese range (`D-085`) will replace the placeholder catalogue/seed imagery; real photos stay
+> pending (`D-088`). The client-supplied hero is editorial use only, not product photography.
+
 **Status:** PLACEHOLDER — visual testing only
 **Last updated:** 2026-11-22
 
@@ -18,6 +22,7 @@ storefront visually before the client's photography arrives. Replace them before
 | `products/lehenga-emerald.jpg` | Flickr (ZC-FP02) — https://live.staticflickr.com/5449/31348730066_3063c17516_b.jpg | PDM |
 | `products/bridal-red-detail.jpg` | pd.w.org — https://pd.w.org/2022/11/68063876939131634.69290872-2048x1365.jpg | CC0 |
 | `lookbook/bridal-hero.jpg` | Crop of `bridal-red-detail` source above | CC0 |
+| `lookbook/hero-assamese-bridal.jpg` | Client-supplied (Gemini-generated), 2026-11-22; resized/JPEG in-repo | Client asset |
 | `lookbook/earrings-market.jpg` | pd.w.org — https://pd.w.org/2025/10/71468eb73fe3b7a59.80745187-1536x2048.jpg | CC0 |
 | `lookbook/lehenga-blue.jpg` | Crop of `lehenga-blue-embroidered` source above | PDM |
 | `placeholder.svg` | Generated in-repo | — |

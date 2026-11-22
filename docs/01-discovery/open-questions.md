@@ -1,7 +1,7 @@
 # Open Questions
 
 **Status:** OPEN (living document)
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-22
 
 Status values: `OPEN` · `ANSWERED` · `BLOCKING` (stops work) · `DEFERRED`.
 Owner is who must answer. When answered, record the answer inline and also log the
@@ -9,7 +9,7 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 
 | ID | Question | Owner | Blocks | Status |
 |---|---|---|---|---|
-| Q-001 | What is the exact product taxonomy (categories, collections) and approximate SKU count at launch? | Client | Catalogue, data model, filters | ANSWERED |
+| Q-001 | What is the exact product taxonomy (categories, collections) and approximate SKU count at launch? | Client | Catalogue, data model, filters | ANSWERED (refined by `D-085`) |
 | Q-002 | Domestic India only, or international shipping too? Which currencies? | Client | Checkout, pricing, tax | ANSWERED |
 | Q-003 | GST rates per product category (jewellery vs apparel; HSN codes)? | Client / CA | Invoicing, checkout totals | ANSWERED (approach); rate table TBD |
 | Q-004 | Shipping rates, zones, delivery SLAs, and COD serviceable pincodes? | Client | Checkout, fulfilment | ANSWERED |
@@ -24,16 +24,19 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-013 | Do products need made-to-order / lead-time handling (bespoke + ready-to-ship)? | Client | Inventory model | ANSWERED |
 | Q-014 | Review moderation: pre-moderate or auto-publish? | Client | Admin, reviews | DEFERRED (post-v1) |
 | Q-015 | Legal pages needed: privacy, T&C, shipping/returns, contact — client-provided or drafted? | Client | Launch compliance | ANSWERED |
+| Q-016 | Is Onusri an Assamese jewellery brand only, or should the site also include outfits (sarees, lehengas, kurta sets, dupattas) as planned in `D-016`? Public profiles describe a jewellery store. | Client | Catalogue taxonomy, homepage, copy, photography brief | ANSWERED |
+| Q-017 | Confirm the public brand details before publishing: brand spelling (Axomiya/Akhomiya), phone numbers, store address/hours, email, Instagram profile, WhatsApp, and the wedding-season promotion (through 27 Nov 2026). | Client | Contact/footer/social links, promo content, structured data | ANSWERED |
 
 ---
 
 ## Notes
 
 - **Resolved — round 1, 2026-11-20** (`08-meetings/2026-11-20-discovery-answers.md`):
-  - `Q-001` → two product types (**Jewellery** + **Outfits**), 30–60 SKUs, 4–6 collections (`D-016`).
-  - `Q-002` → **India only, INR**; international deferred (`D-020`).
+  - `Q-001` → initially two product types (**Jewellery** + **Outfits**), 30–60 SKUs; **refined
+    2026-11-22** to Assamese jewellery + Mekhela Sador (`D-085`).
+  - `Q-002` → **India only, INR**; launch region refined to Assam + Northeast (`D-086`); international deferred (`D-020`).
   - `Q-003` → **tax-inclusive**, **per-category rates from CA** (`D-017`).
-  - `Q-004` → **Standard** shipping/COD preset (`D-018`).
+  - `Q-004` → **Standard** shipping/COD preset; launch region Assam + Northeast (`D-086`, `D-018`).
   - `Q-005` → **English only**; i18n deferred (`D-021`).
   - `Q-006` → brand kit **~2 weeks** (`D-019`).
   - `Q-007` → **client owns accounts**, developer delegated access (`D-015`).
@@ -49,5 +52,11 @@ resulting decision in `docs/07-decisions/decision-log.md`.
   GST/HSN table (C-13), SKU data (C-08), photography (C-09), size charts (C-10), brand kit (C-18),
   Shiprocket + MSG91 accounts (C-17/C-05).
 - Only `Q-014` remains intentionally **DEFERRED** (review moderation, post-v1).
+- **Brand answers — 2026-11-22** (`08-meetings/2026-11-22-brand-client-answers.md`):
+  - `Q-016` → Assamese jewellery + **Mekhela Sador/bridal outfits**; no sarees/lehengas (`D-085`).
+  - `Q-017` → contact/social/hours/promo confirmed; no public email; Facebook only; photography
+    placeholders (`D-088`).
+  - Brand identity/voice (`D-084`), shipping **Assam + Northeast** (`D-086`), and the 10% bridal
+    promotion through 27 Nov 2026 (`D-087`) were also confirmed.
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

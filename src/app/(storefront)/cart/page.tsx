@@ -1,19 +1,16 @@
-import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { CartLine } from "@/features/cart/components/cart-line";
-import {
-  calculateShippingPaise,
-  calculateTotalPaise,
-} from "@/features/cart/lib/totals";
+import { calculateShippingPaise, calculateTotalPaise } from "@/features/cart/lib/totals";
 import { getCart } from "@/features/cart/queries";
 import { formatInr } from "@/lib/money";
 import { getSetting } from "@/lib/settings";
 
 export const metadata = {
-  title: "Cart",
+  title: "Your bag",
   robots: { index: false, follow: false },
 };
 
@@ -28,13 +25,13 @@ export default async function CartPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
-        <h1 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Your cart is empty</h1>
+        <h1 className="mt-3 font-display text-h1 text-ink">Your bag is empty</h1>
         <p className="mt-4 text-muted">
-          Add a piece to begin. Your cart is saved on this device for 30 days.
+          Pieces you add will stay here for 30 days. Start with the bridal edit.
         </p>
         <div className="mt-8 flex justify-center">
           <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
-            Continue shopping
+            Explore the collections
           </Link>
         </div>
       </div>
@@ -47,23 +44,20 @@ export default async function CartPage() {
     flatShippingPaise,
   );
   const totalPaise = calculateTotalPaise(cart.subtotalPaise, shippingPaise);
-  const remainingForFreeShipping = Math.max(
-    freeShippingThresholdPaise - cart.subtotalPaise,
-    0,
-  );
+  const remainingForFreeShipping = Math.max(freeShippingThresholdPaise - cart.subtotalPaise, 0);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
-          <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Your cart</h1>
+          <h1 className="mt-2 font-display text-h1 text-ink">Your bag</h1>
           <p className="mt-1 text-sm text-muted">
             {cart.itemCount} {cart.itemCount === 1 ? "piece" : "pieces"}
           </p>
         </div>
         <Link href="/collections" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-          Continue shopping
+          Explore collections
         </Link>
       </div>
 
@@ -75,22 +69,22 @@ export default async function CartPage() {
         </div>
 
         <aside className="h-fit rounded-lg border border-border bg-surface p-6 lg:sticky lg:top-28">
-          <h2 className="font-display text-xl text-ink">Order summary</h2>
+          <h2 className="font-display text-h3 text-ink">Order summary</h2>
 
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Subtotal</dt>
-              <dd className="text-ink">{formatInr(cart.subtotalPaise)}</dd>
+              <dd className="text-ink tabular-nums">{formatInr(cart.subtotalPaise)}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Shipping</dt>
-              <dd className="text-ink">
+              <dd className="text-ink tabular-nums">
                 {shippingPaise === 0 ? "Free" : formatInr(shippingPaise)}
               </dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-border pt-3 text-base font-semibold">
               <dt className="text-ink">Total</dt>
-              <dd className="text-ink">{formatInr(totalPaise)}</dd>
+              <dd className="text-ink tabular-nums">{formatInr(totalPaise)}</dd>
             </div>
           </dl>
 
@@ -108,19 +102,25 @@ export default async function CartPage() {
 
           <Link
             href="/checkout"
-            className={buttonVariants({ variant: "primary", fullWidth: true, size: "lg" }) + " mt-5"}
+            className={
+              buttonVariants({ variant: "primary", fullWidth: true, size: "lg" }) + " mt-5"
+            }
           >
             Proceed to checkout
           </Link>
 
           <div className="mt-6 grid gap-3 border-t border-border pt-5 text-xs text-muted">
             <div className="flex items-center gap-2">
+              <BadgeCheck className="size-4 text-accent" />
+              Handcrafted in Duliajan
+            </div>
+            <div className="flex items-center gap-2">
               <Truck className="size-4 text-accent" />
-              Pan-India delivery
+              Delivery across Assam & the Northeast
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-accent" />
-              Secure Razorpay checkout
+              Cash on Delivery available
             </div>
             <div className="flex items-center gap-2">
               <RotateCcw className="size-4 text-accent" />

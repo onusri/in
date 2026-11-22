@@ -53,19 +53,27 @@ Use these consistently at the top of any document:
 - Date every document change in the decision log, not inline.
 - Keep estimates and internal risk commentary out of `client/`.
 - If two docs disagree, the **decision log wins**; fix the stale doc the same day.
+- Any UI work follows `03-design/ui-guardrails.md` (tokens, states, 44px targets, canonical patterns).
 
 ## Current state of the project
 
 - Phase: **Phase 4 — Admin in progress** (`D-067`)
+- Brand: **ONUSRI** — Assamese jewellery (Axomiya gohona) + Mekhela Sador; Assam/Northeast launch
+  (`D-084`–`D-086`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); dev OTP scaffold; real MSG91/email OTP pending
-- Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
+- Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; Assamese sample catalogue and taxonomy refreshed (`D-089`);
+  real SKU data/photography pending
+- Brand copy: **Assamese storefront copy + client hero** live (`D-089`); legal/client review pending
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
 - Admin: **orders + products/inventory built** — dashboard, orders, statuses, packing slip, product/variant/stock editor (`D-067`/`D-072`); categories/collections next
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
-- Search: **built** — keyword search, header/mobile entry, noindex results (`D-069`)
+- Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)
+- UI/UX: **workstream active** — design tokens, primitives, a11y nav, mobile filter sheet,
+  sticky PDP CTA, loading/empty/error states; rules: `03-design/ui-guardrails.md`
+  (`D-074`/`D-075`/`D-076`; `03-design/ui-audit.md`)
 - SEO: **foundations built** - sitemap, robots, canonicals, noindex hygiene (`D-073`); GSC/Bing + analytics pending
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

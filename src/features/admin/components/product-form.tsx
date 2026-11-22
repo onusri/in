@@ -25,8 +25,7 @@ import type {
 
 type FormState = AdminProductFormPayload;
 
-const selectClass =
-  "h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-ink";
+const selectClass = "h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-ink";
 
 const errorMessages: Record<string, string> = {
   UNAUTHORIZED: "You don't have permission to edit products.",
@@ -133,9 +132,7 @@ export function ProductForm({
   collections: AdminCollectionOption[];
 }) {
   const router = useRouter();
-  const [form, setForm] = useState<FormState>(() =>
-    toFormState(initial, categories[0]?.id ?? ""),
-  );
+  const [form, setForm] = useState<FormState>(() => toFormState(initial, categories[0]?.id ?? ""));
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -243,7 +240,7 @@ export function ProductForm({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">Catalogue</p>
-          <h1 className="font-display text-3xl text-ink">
+          <h1 className="font-display text-h1 text-ink">
             {isEdit ? "Edit product" : "New product"}
           </h1>
         </div>
@@ -466,7 +463,10 @@ export function ProductForm({
               </div>
 
               {form.variants.map((variant, index) => (
-                <div key={variant.id ?? `new-${index}`} className="space-y-3 rounded-md border border-border p-4">
+                <div
+                  key={variant.id ?? `new-${index}`}
+                  className="space-y-3 rounded-md border border-border p-4"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-sm font-medium text-ink">
                       Variant {index + 1}
@@ -589,9 +589,7 @@ export function ProductForm({
                 <select
                   id="status"
                   value={form.status}
-                  onChange={(event) =>
-                    setField("status", event.target.value as AdminProductStatus)
-                  }
+                  onChange={(event) => setField("status", event.target.value as AdminProductStatus)}
                   className={selectClass}
                 >
                   <option value="DRAFT">Draft</option>

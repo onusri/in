@@ -30,170 +30,346 @@ type SeedProduct = {
 };
 
 const categories = [
-  { name: "Necklaces", slug: "necklaces", sortOrder: 1, description: "Kundan, temple and pearl necklaces." },
-  { name: "Earrings", slug: "earrings", sortOrder: 2, description: "Jhumkas, studs and statement earrings." },
-  { name: "Bangles & Bracelets", slug: "bangles-bracelets", sortOrder: 3, description: "Polki, temple and gold-finish bangles." },
-  { name: "Rings", slug: "rings", sortOrder: 4, description: "Statement and everyday rings." },
-  { name: "Sarees", slug: "sarees", sortOrder: 5, description: "Handwoven and festive sarees." },
-  { name: "Lehengas", slug: "lehengas", sortOrder: 6, description: "Bridal and festive lehengas." },
-  { name: "Kurta Sets", slug: "kurta-sets", sortOrder: 7, description: "Easy traditional sets." },
-  { name: "Dupattas", slug: "dupattas", sortOrder: 8, description: "Embroidered and woven dupattas." }
+  {
+    name: "Necklaces & Golpota",
+    slug: "necklaces",
+    sortOrder: 1,
+    description: "Kesaxun, Dhulbiri, Golpota, and layered gold-tone neckpieces.",
+  },
+  {
+    name: "Earrings & Earcuffs",
+    slug: "earrings",
+    sortOrder: 2,
+    description: "Jhumkas, studs, and silver-toned earcuffs.",
+  },
+  {
+    name: "Bridal Sets",
+    slug: "bridal-sets",
+    sortOrder: 3,
+    description: "Kesaxun, Dhulbiri, and copper bridal sets.",
+  },
+  {
+    name: "Bangles & Bracelets",
+    slug: "bangles-bracelets",
+    sortOrder: 4,
+    description: "Temple, polki, and gold-tone bangles.",
+  },
+  {
+    name: "Rings",
+    slug: "rings",
+    sortOrder: 5,
+    description: "Bridal and everyday rings.",
+  },
+  {
+    name: "Mekhela Sador",
+    slug: "mekhela-sador",
+    sortOrder: 6,
+    description: "Handwoven and bridal Mekhela Sador.",
+  },
+  {
+    name: "Bridal Outfits",
+    slug: "bridal-outfits",
+    sortOrder: 7,
+    description: "Bridal ensembles for the wedding and reception.",
+  },
 ];
 
 const collections = [
-  { name: "Bridal", slug: "bridal", description: "Heirloom pieces for the big day.", isFeatured: true },
-  { name: "Festive", slug: "festive", description: "Celebration-ready colour and sparkle.", isFeatured: true },
-  { name: "New Arrivals", slug: "new-arrivals", description: "The latest additions to Onusri.", isFeatured: true }
+  {
+    name: "Bridal",
+    slug: "bridal",
+    description: "Kesaxun-led bridal jewellery and Mekhela Sador for the wedding.",
+    isFeatured: true,
+  },
+  {
+    name: "Festive",
+    slug: "festive",
+    description: "Gold-tone, polki, and silver-toned pieces for celebration.",
+    isFeatured: true,
+  },
+  {
+    name: "New Arrivals",
+    slug: "new-arrivals",
+    description: "The latest additions to the house.",
+    isFeatured: false,
+  },
+  {
+    name: "Kesaxun",
+    slug: "kesaxun",
+    description: "Our signature bridal set - the heart of the Onusri wedding edit.",
+    isFeatured: true,
+  },
+  {
+    name: "Dhulbiri",
+    slug: "dhulbiri",
+    description: "Long, layered gold-tone necklaces for the festive wardrobe.",
+    isFeatured: false,
+  },
+  {
+    name: "Golpota",
+    slug: "golpota",
+    description: "Heritage neckpieces in the Assamese Golpota form.",
+    isFeatured: false,
+  },
+  {
+    name: "Silver & Earcuffs",
+    slug: "silver-earcuffs",
+    description: "Silver-toned earcuffs and everyday Assamese accents.",
+    isFeatured: false,
+  },
+  {
+    name: "Copper Bridal Sets",
+    slug: "copper-bridal-sets",
+    description: "Copper-based bridal sets with a warm, traditional finish.",
+    isFeatured: false,
+  },
+];
+
+const legacyCategorySlugs = ["sarees", "lehengas", "kurta-sets", "dupattas"];
+const legacyProductSlugs = [
+  "kundan-jhumka-earrings",
+  "polki-bangle-set",
+  "kundan-choker-set",
+  "banarasi-red-lehenga",
+  "blue-embroidered-lehenga",
+  "black-chanderi-lehenga",
+  "emerald-silk-lehenga",
 ];
 
 const products: SeedProduct[] = [
   {
-    slug: "kundan-jhumka-earrings",
-    title: "Kundan Jhumka Earrings",
-    shortDescription: "Hand-set Kundan with pearl drops.",
+    slug: "kesaxun-bridal-set",
+    title: "Kesaxun Bridal Set",
+    shortDescription: "The signature Kesaxun bridal set, finished by hand in Duliajan.",
     description:
-      "A pair of statement Kundan jhumkas with pearl and emerald-tone drops. Made for bridal and festive occasions.",
-    categorySlug: "earrings",
+      "The Kesaxun bridal set is the heart of the Onusri wedding edit: a layered necklace, matching earrings, and a maang tikka in a warm gold-tone finish with Kundan-style stones and pearls. Made to order for the wedding day.",
+    categorySlug: "bridal-sets",
     productType: ProductType.JEWELLERY,
-    material: "Kundan, pearls, gold-tone finish",
+    material: "Gold-tone finish, Kundan-style stones, pearls",
     occasion: "Bridal",
-    pricePaise: 189900,
-    compareAtPricePaise: 229900,
+    pricePaise: 8990000,
+    compareAtPricePaise: 9990000,
     featured: true,
-    optionName: "Finish",
-    optionValues: ["Gold-tone"],
-    images: [{ url: "/images/products/earrings-kundan-jhumka.jpg", alt: "Kundan jhumka earrings with pearl drops" }],
-    collections: ["festive", "new-arrivals"]
-  },
-  {
-    slug: "polki-bangle-set",
-    title: "Polki Bangle Set",
-    shortDescription: "A stack of polki-set bangles.",
-    description:
-      "A set of slim polki bangles with a warm gold finish. Layer them together or wear one as a subtle statement.",
-    categorySlug: "bangles-bracelets",
-    productType: ProductType.JEWELLERY,
-    material: "Polki, gold-tone finish",
-    occasion: "Festive",
-    pricePaise: 249900,
-    featured: true,
-    optionName: "Size",
-    optionValues: ["2.4", "2.6", "2.8"],
+    madeToOrder: true,
+    leadTimeDays: 28,
+    optionName: "Set",
+    optionValues: ["Necklace, earrings & tikka"],
     images: [
-      { url: "/images/products/bangles-polki-set.jpg", alt: "Stack of polki bangles on a neutral background" },
-      { url: "/images/products/bangle-gold-single.jpg", alt: "Single gold-tone bangle with stones" }
+      { url: "/images/lookbook/hero-assamese-bridal.jpg", alt: "Kesaxun bridal set worn with layered gold Assamese jewellery" },
+      { url: "/images/products/earrings-kundan-jhumka.jpg", alt: "Kundan jhumka earrings with pearl drops" },
     ],
-    collections: ["festive", "new-arrivals"]
+    collections: ["bridal", "kesaxun"],
   },
   {
-    slug: "temple-gold-bangle",
-    title: "Temple Gold Bangle",
-    shortDescription: "Classic temple-inspired gold bangle.",
-    description: "A single temple-inspired bangle with a fine stone line. Designed to be worn every day.",
-    categorySlug: "bangles-bracelets",
-    productType: ProductType.JEWELLERY,
-    material: "Gold-tone finish, stones",
-    occasion: "Everyday",
-    pricePaise: 129900,
-    optionName: "Size",
-    optionValues: ["2.4", "2.6"],
-    images: [{ url: "/images/products/bangle-gold-single.jpg", alt: "Gold-tone temple bangle" }],
-    collections: ["festive"]
-  },
-  {
-    slug: "kundan-choker-set",
-    title: "Kundan Choker Set",
-    shortDescription: "Kundan choker with matching earrings.",
+    slug: "dhulbiri-gold-necklace",
+    title: "Dhulbiri Gold Necklace",
+    shortDescription: "A long, layered Dhulbiri necklace for the festive wardrobe.",
     description:
-      "A bridal Kundan choker with matching earrings, finished with pearls. An heirloom silhouette for the wedding day.",
+      "The Dhulbiri necklace is a long, layered gold-tone piece with pearl and red-stone detail. It sits over a Mekhela Sador or a festive silk blouse, and is made to be worn beyond the wedding.",
     categorySlug: "necklaces",
     productType: ProductType.JEWELLERY,
-    material: "Kundan, pearls, gold-tone finish",
-    occasion: "Bridal",
-    pricePaise: 349900,
-    compareAtPricePaise: 399900,
+    material: "Gold-tone finish, pearls, red-tone stones",
+    occasion: "Festive",
+    pricePaise: 4590000,
     featured: true,
+    madeToOrder: false,
     optionName: "Length",
-    optionValues: ["Choker"],
-    images: [{ url: "/images/products/necklace-kundan-set.jpg", alt: "Kundan choker and earrings set" }],
-    collections: ["bridal", "new-arrivals"]
+    optionValues: ["Long"],
+    images: [
+      { url: "/images/lookbook/hero-assamese-bridal.jpg", alt: "Long layered gold-tone Assamese necklace on a bride" },
+      { url: "/images/products/bridal-red-detail.jpg", alt: "Layered bridal necklaces with gold and red detail" },
+    ],
+    collections: ["festive", "dhulbiri"],
   },
   {
-    slug: "banarasi-red-lehenga",
-    title: "Banarasi Red Lehenga",
-    shortDescription: "Handwoven Banarasi silk with zari.",
+    slug: "golpota-heritage-necklace",
+    title: "Golpota Heritage Necklace",
+    shortDescription: "A heritage Golpota neckpiece with a warm, traditional finish.",
     description:
-      "A handwoven Banarasi silk lehenga in a deep red, paired with a black lace blouse and a heavily worked border. Made to order for bridal and festive wear.",
-    categorySlug: "lehengas",
-    productType: ProductType.OUTFIT,
-    material: "Banarasi silk, zari",
+      "Golpota is one of the defining forms of Axomiya gohona. This choker-length piece is built around a warm gold-tone finish, with a central pendant and fine stone detail. Style it with a Mekhela Sador for the wedding or the reception.",
+    categorySlug: "necklaces",
+    productType: ProductType.JEWELLERY,
+    material: "Gold-tone finish, stones",
     occasion: "Bridal",
-    pricePaise: 599900,
+    pricePaise: 3490000,
+    featured: false,
+    madeToOrder: false,
+    optionName: "Length",
+    optionValues: ["Choker"],
+    images: [
+      { url: "/images/products/bridal-red-detail.jpg", alt: "Layered Assamese bridal necklace with gold and red detail" },
+    ],
+    collections: ["bridal", "golpota"],
+  },
+  {
+    slug: "silver-earcuffs",
+    title: "Silver Earcuffs",
+    shortDescription: "Silver-toned earcuffs for an easy Assamese accent.",
+    description:
+      "A pair of silver-toned earcuffs with a fine, hand-finished surface. They sit close to the ear and work with a Mekhela Sador, a simple kurta, or a festive look. Light enough for all-day wear.",
+    categorySlug: "earrings",
+    productType: ProductType.JEWELLERY,
+    material: "Silver-tone finish",
+    occasion: "Everyday",
+    pricePaise: 890000,
+    featured: false,
+    madeToOrder: false,
+    optionName: "Finish",
+    optionValues: ["Silver-tone"],
+    images: [
+      { url: "/images/products/earrings-kundan-jhumka.jpg", alt: "Kundan jhumka earrings with pearl drops" },
+    ],
+    collections: ["festive", "new-arrivals", "silver-earcuffs"],
+  },
+  {
+    slug: "copper-bridal-set",
+    title: "Copper Bridal Set",
+    shortDescription: "A copper-based bridal set with a warm, traditional finish.",
+    description:
+      "A copper bridal set with a deep, warm finish and hand-set stone detail. The necklace and earrings are made to sit together for the wedding, and separately for the days after. A softer alternative to bright gold-tone.",
+    categorySlug: "bridal-sets",
+    productType: ProductType.JEWELLERY,
+    material: "Copper, stone detail",
+    occasion: "Bridal",
+    pricePaise: 5990000,
+    compareAtPricePaise: 6690000,
+    featured: false,
+    madeToOrder: true,
+    leadTimeDays: 21,
+    optionName: "Set",
+    optionValues: ["Necklace & earrings"],
+    images: [
+      { url: "/images/products/bridal-red-detail.jpg", alt: "Copper and red bridal jewellery detail with henna" },
+    ],
+    collections: ["bridal", "copper-bridal-sets"],
+  },
+  {
+    slug: "ivory-gold-mekhela-sador",
+    title: "Ivory & Gold Mekhela Sador",
+    shortDescription: "An ivory and gold Mekhela Sador for the wedding and reception.",
+    description:
+      "An ivory Mekhela Sador with a fine gold woven border and a soft, easy drape. Made to order in Duliajan, with the blouse finished to your measurements. The muted palette is made for a morning wedding or a reception.",
+    categorySlug: "mekhela-sador",
+    productType: ProductType.OUTFIT,
+    material: "Woven silk blend, gold-tone border",
+    occasion: "Bridal",
+    pricePaise: 6490000,
     featured: true,
     madeToOrder: true,
     leadTimeDays: 21,
     optionName: "Size",
     optionValues: ["S", "M", "L"],
     images: [
-      { url: "/images/products/lehenga-banarasi-red.jpg", alt: "Red Banarasi lehenga on a model" },
-      { url: "/images/products/bridal-red-detail.jpg", alt: "Close-up of red bridal embroidery and jewellery" }
+      { url: "/images/lookbook/hero-assamese-bridal.jpg", alt: "Ivory and gold Mekhela Sador with Assamese bridal jewellery" },
     ],
-    collections: ["bridal", "new-arrivals"]
+    collections: ["bridal"],
   },
   {
-    slug: "blue-embroidered-lehenga",
-    title: "Blue Embroidered Lehenga",
-    shortDescription: "Indigo lehenga with a statement border.",
+    slug: "red-bridal-mekhela-sador",
+    title: "Red Bridal Mekhela Sador",
+    shortDescription: "A red bridal Mekhela Sador with a woven gold border.",
     description:
-      "An indigo lehenga with graphic embroidery and a contrast border, finished with a structured cropped blouse. Made to order.",
-    categorySlug: "lehengas",
+      "A deep red Mekhela Sador for the wedding, with a woven gold border and a structured drape. Made to order in Duliajan and finished to your measurements. Pair it with Kesaxun or a copper bridal set.",
+    categorySlug: "mekhela-sador",
     productType: ProductType.OUTFIT,
-    material: "Silk blend, embroidery",
-    occasion: "Festive",
-    pricePaise: 499900,
+    material: "Woven silk blend, gold-tone border",
+    occasion: "Bridal",
+    pricePaise: 7990000,
+    compareAtPricePaise: 8890000,
+    featured: true,
     madeToOrder: true,
-    leadTimeDays: 14,
+    leadTimeDays: 21,
     optionName: "Size",
     optionValues: ["S", "M", "L"],
-    images: [{ url: "/images/products/lehenga-blue-embroidered.jpg", alt: "Blue embroidered lehenga on a model" }],
-    collections: ["festive", "new-arrivals"]
+    images: [
+      { url: "/images/lookbook/bridal-hero.jpg", alt: "Red bridal textile with gold and Kundan detail" },
+      { url: "/images/products/bridal-red-detail.jpg", alt: "Close-up of red bridal fabric and jewellery" },
+    ],
+    collections: ["bridal", "new-arrivals"],
   },
   {
-    slug: "black-chanderi-lehenga",
-    title: "Black Chanderi Lehenga",
-    shortDescription: "Quiet black chanderi with a woven border.",
+    slug: "temple-gold-bangle",
+    title: "Temple Gold Bangle",
+    shortDescription: "A temple-inspired gold-tone bangle for everyday wear.",
     description:
-      "A restrained chanderi lehenga in black with a woven border and a soft, easy drape. Made to order.",
-    categorySlug: "lehengas",
-    productType: ProductType.OUTFIT,
-    material: "Chanderi silk",
-    occasion: "Festive",
-    pricePaise: 449900,
-    madeToOrder: true,
-    leadTimeDays: 14,
+      "A single temple-inspired bangle in a warm gold-tone finish, with a fine stone line and a comfortable rounded edge. Wear it alone or layer it with the Polki stack.",
+    categorySlug: "bangles-bracelets",
+    productType: ProductType.JEWELLERY,
+    material: "Gold-tone finish, stones",
+    occasion: "Everyday",
+    pricePaise: 1290000,
+    featured: false,
+    madeToOrder: false,
     optionName: "Size",
-    optionValues: ["S", "M", "L"],
-    images: [{ url: "/images/products/lehenga-black-chanderi.jpg", alt: "Black chanderi lehenga on a model" }],
-    collections: ["new-arrivals"]
+    optionValues: ["2.4", "2.6"],
+    images: [
+      { url: "/images/products/bangle-gold-single.jpg", alt: "Gold-tone temple bangle with a fine stone line" },
+    ],
+    collections: ["festive"],
   },
   {
-    slug: "emerald-silk-lehenga",
-    title: "Emerald Silk Lehenga",
-    shortDescription: "Emerald silk with a printed border.",
+    slug: "polki-bangle-stack",
+    title: "Polki Bangle Stack",
+    shortDescription: "A stack of polki bangles in a warm gold-tone finish.",
     description:
-      "An emerald silk lehenga with a patterned blouse and a bold contrast border. Made to order.",
-    categorySlug: "lehengas",
-    productType: ProductType.OUTFIT,
-    material: "Silk, print",
+      "A set of slim polki bangles with a warm gold-tone finish. Layer the stack together, or wear one as a quiet accent. A festive piece that works with Mekhela Sador and bridal silks.",
+    categorySlug: "bangles-bracelets",
+    productType: ProductType.JEWELLERY,
+    material: "Polki-style stones, gold-tone finish",
     occasion: "Festive",
-    pricePaise: 549900,
+    pricePaise: 2490000,
+    featured: true,
+    madeToOrder: false,
+    optionName: "Size",
+    optionValues: ["2.4", "2.6", "2.8"],
+    images: [
+      { url: "/images/products/bangles-polki-set.jpg", alt: "Stack of polki bangles in a warm gold-tone finish" },
+      { url: "/images/products/bangle-gold-single.jpg", alt: "Single gold-tone bangle with stone detail" },
+    ],
+    collections: ["festive", "new-arrivals"],
+  },
+  {
+    slug: "bridal-cocktail-ring",
+    title: "Bridal Cocktail Ring",
+    shortDescription: "A gold-tone cocktail ring with a red stone centre.",
+    description:
+      "A gold-tone cocktail ring with a red stone centre and fine surround detail. Made for the reception, or to add a little colour to a festive look.",
+    categorySlug: "rings",
+    productType: ProductType.JEWELLERY,
+    material: "Gold-tone finish, red-tone stone",
+    occasion: "Bridal",
+    pricePaise: 1890000,
+    featured: false,
+    madeToOrder: false,
+    optionName: "Size",
+    optionValues: ["12", "14", "16"],
+    images: [
+      { url: "/images/lookbook/hero-assamese-bridal.jpg", alt: "Gold-tone cocktail ring worn with henna" },
+    ],
+    collections: ["bridal"],
+  },
+  {
+    slug: "bridal-ensemble",
+    title: "Bridal Ensemble",
+    shortDescription: "A complete bridal look, made to order in Duliajan.",
+    description:
+      "A complete bridal ensemble: Mekhela Sador, blouse, and a Kesaxun-inspired jewellery set, planned together so the colours, proportions, and finish work as one. Made to order after a consultation.",
+    categorySlug: "bridal-outfits",
+    productType: ProductType.OUTFIT,
+    material: "Woven silk blend, gold-tone jewellery",
+    occasion: "Bridal",
+    pricePaise: 9490000,
+    featured: false,
     madeToOrder: true,
-    leadTimeDays: 18,
+    leadTimeDays: 35,
     optionName: "Size",
     optionValues: ["S", "M", "L"],
-    images: [{ url: "/images/products/lehenga-emerald.jpg", alt: "Emerald silk lehenga on a model" }],
-    collections: ["festive"]
-  }
+    images: [
+      { url: "/images/lookbook/bridal-hero.jpg", alt: "Red and gold bridal ensemble detail" },
+      { url: "/images/lookbook/hero-assamese-bridal.jpg", alt: "Bride in an ivory and gold bridal ensemble" },
+    ],
+    collections: ["bridal", "new-arrivals"],
+  },
 ];
 
 function skuFor(slug: string, value: string): string {
@@ -311,6 +487,16 @@ async function main() {
     where: { slug: { in: ["kundan-choker", "banarasi-silk-saree"] } }
   });
 
+  await prisma.product.updateMany({
+    where: { slug: { in: legacyProductSlugs } },
+    data: { status: ProductStatus.ARCHIVED }
+  });
+
+  await prisma.category.updateMany({
+    where: { slug: { in: legacyCategorySlugs } },
+    data: { isActive: false }
+  });
+
   for (const category of categories) {
     await prisma.category.upsert({
       where: { slug: category.slug },
@@ -351,27 +537,34 @@ async function main() {
     await seedProduct(product);
   }
 
-  const lehengas = await prisma.category.findUniqueOrThrow({ where: { slug: "lehengas" } });
+  const mekhela = await prisma.category.findUniqueOrThrow({ where: { slug: "mekhela-sador" } });
   await prisma.sizeGuide.upsert({
     where: { id: "seed-outfit-size-guide" },
     update: {
-      categoryId: lehengas.id,
+      name: "Mekhela Sador Size Guide",
+      categoryId: mekhela.id,
       rows: [
+        { size: "XS", bust: 32, waist: 26, hip: 34 },
         { size: "S", bust: 34, waist: 28, hip: 36 },
         { size: "M", bust: 36, waist: 30, hip: 38 },
-        { size: "L", bust: 38, waist: 32, hip: 40 }
+        { size: "L", bust: 38, waist: 32, hip: 40 },
+        { size: "XL", bust: 40, waist: 34, hip: 42 },
+        { size: "XXL", bust: 42, waist: 36, hip: 44 }
       ]
     },
     create: {
       id: "seed-outfit-size-guide",
-      name: "Outfit Size Guide",
-      categoryId: lehengas.id,
+      name: "Mekhela Sador Size Guide",
+      categoryId: mekhela.id,
       unit: "IN",
-      notes: "Measurements in inches. Allow 1–2 inches ease.",
+      notes: "Measurements in inches. Allow 1-2 inches ease. Size chart is provisional until client approval.",
       rows: [
+        { size: "XS", bust: 32, waist: 26, hip: 34 },
         { size: "S", bust: 34, waist: 28, hip: 36 },
         { size: "M", bust: 36, waist: 30, hip: 38 },
-        { size: "L", bust: 38, waist: 32, hip: 40 }
+        { size: "L", bust: 38, waist: 32, hip: 40 },
+        { size: "XL", bust: 40, waist: 34, hip: 42 },
+        { size: "XXL", bust: 42, waist: 36, hip: 44 }
       ]
     }
   });
@@ -389,6 +582,20 @@ async function main() {
       key: "store.name",
       value: "Onusri",
       group: "store",
+      type: "string",
+      isPublic: true
+    }
+  });
+
+  await prisma.setting.upsert({
+    where: { key: "system.announcement" },
+    update: {
+      value: "10% off selected bridal pieces through 27 November 2026."
+    },
+    create: {
+      key: "system.announcement",
+      value: "10% off selected bridal pieces through 27 November 2026.",
+      group: "system",
       type: "string",
       isPublic: true
     }

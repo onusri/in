@@ -13,15 +13,14 @@ export default async function AccountProfilePage() {
       </div>
 
       <div className="space-y-4 rounded-lg border border-border bg-surface p-6 text-sm">
-        <Field label="Name" value={session.user.name ?? "—"} />
-        <Field label="Email" value={session.user.email ?? "—"} />
-        <Field label="Phone" value={session.user.phone ?? "—"} />
-        <Field label="Role" value={session.user.role ?? "CUSTOMER"} />
+        <Field label="Name" value={session.user.name ?? "-"} />
+        <Field label="Email" value={session.user.email ?? "-"} />
+        <Field label="Phone" value={session.user.phone ?? "-"} />
       </div>
 
       <p className="text-sm text-muted">
-        Profile editing and saved addresses will be added in a later part. Contact us if any of these
-        details need to change.
+        To change your name, phone, or email, contact us on WhatsApp or call 6002169326. We will
+        update your account after verifying the request.
       </p>
     </div>
   );

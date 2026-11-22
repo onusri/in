@@ -14,14 +14,18 @@ export default async function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="space-y-1">
         <p className="text-xs tracking-widest text-muted uppercase">Admin</p>
-        <h1 className="font-display text-3xl text-ink">Dashboard</h1>
+        <h1 className="font-display text-h1 text-ink">Dashboard</h1>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat title="Orders today" value={data.ordersToday} />
-        <Stat title="To ship" value={data.toShip} />
-        <Stat title="Revenue today" value={formatInr(data.revenueTodayPaise)} />
-        <Stat title="Low stock" value={data.lowStock.length} />
+        <Stat title="Orders today" value={data.ordersToday} href="/admin/orders" />
+        <Stat title="To ship" value={data.toShip} href="/admin/orders?status=PACKED" />
+        <Stat
+          title="Revenue today"
+          value={formatInr(data.revenueTodayPaise)}
+          href="/admin/orders"
+        />
+        <Stat title="Low stock" value={data.lowStock.length} href="/admin/products" />
       </div>
 
       <Card>
@@ -41,11 +45,21 @@ export default async function AdminDashboardPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs tracking-wide text-muted uppercase">
-                    <th className="py-2 pr-4">Order</th>
-                    <th className="py-2 pr-4">Date</th>
-                    <th className="py-2 pr-4">Total</th>
-                    <th className="py-2 pr-4">Payment</th>
-                    <th className="py-2 pr-4">Status</th>
+                    <th scope="col" className="py-2 pr-4">
+                      Order
+                    </th>
+                    <th scope="col" className="py-2 pr-4">
+                      Date
+                    </th>
+                    <th scope="col" className="py-2 pr-4">
+                      Total
+                    </th>
+                    <th scope="col" className="py-2 pr-4">
+                      Payment
+                    </th>
+                    <th scope="col" className="py-2 pr-4">
+                      Status
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -61,7 +75,7 @@ export default async function AdminDashboardPage() {
                           order.placedAt,
                         )}
                       </td>
-                      <td className="py-2 pr-4">{formatInr(order.totalPaise)}</td>
+                      <td className="py-2 pr-4 tabular-nums">{formatInr(order.totalPaise)}</td>
                       <td className="py-2 pr-4">{order.paymentMethod}</td>
                       <td className="py-2 pr-4">
                         <OrderStatusBadge status={order.status} />
@@ -103,11 +117,14 @@ export default async function AdminDashboardPage() {
   );
 }
 
-function Stat({ title, value }: { title: string; value: string | number }) {
+function Stat({ title, value, href }: { title: string; value: string | number; href: string }) {
   return (
-    <div className="rounded-lg border border-border bg-surface p-5">
+    <Link
+      href={href}
+      className="rounded-lg border border-border bg-surface p-5 transition-colors hover:border-brand"
+    >
       <p className="text-xs tracking-widest text-muted uppercase">{title}</p>
       <p className="mt-2 font-display text-2xl text-ink">{value}</p>
-    </div>
+    </Link>
   );
 }

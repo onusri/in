@@ -1,7 +1,7 @@
 # Onusri — Client Pack
 
-Welcome! This folder contains everything you need to review and approve before development begins.
-It is written for you (the client) — plain language, no jargon.
+Welcome! This folder contains everything you need to review, approve, and supply content for your
+website. It is written for you (the client) — plain language, no jargon.
 
 ## What's inside
 

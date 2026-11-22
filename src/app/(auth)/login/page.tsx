@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -42,9 +43,10 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6">
       <div className="space-y-2">
         <p className="font-display text-3xl tracking-[0.12em] text-brand">ONUSRI</p>
-        <h1 className="text-2xl font-semibold text-ink">Sign in or create account</h1>
+        <h1 className="text-2xl font-semibold text-ink">Sign in to Onusri</h1>
         <p className="text-sm text-muted">
-          Enter your phone or email. New to Onusri? We&apos;ll create your account automatically.
+          Enter your phone or email. We&apos;ll send a one-time code. New to Onusri? Your account is
+          created when you verify.
         </p>
       </div>
 
@@ -58,7 +60,7 @@ export default function LoginPage() {
             required
             value={identifier}
             onChange={(event) => setIdentifier(event.target.value)}
-            placeholder="you@example.com or 9876543210"
+            placeholder="9876543210 or you@example.com"
           />
         </div>
 
@@ -91,6 +93,12 @@ export default function LoginPage() {
             Development: use code <span className="font-mono">000000</span>.
           </p>
         ) : null}
+
+        <p className="text-center text-xs text-muted">
+          <Link href="/" className="text-accent underline">
+            Back to the storefront
+          </Link>
+        </p>
       </form>
     </main>
   );

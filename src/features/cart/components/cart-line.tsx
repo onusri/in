@@ -56,13 +56,7 @@ export function CartLine({ line }: { line: CartLineData }) {
   return (
     <div className="flex gap-4 border-b border-border py-5">
       <div className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-md bg-brass-soft/20">
-        <Image
-          src={line.imageUrl}
-          alt={line.imageAlt}
-          fill
-          sizes="96px"
-          className="object-cover"
-        />
+        <Image src={line.imageUrl} alt={line.imageAlt} fill sizes="96px" className="object-cover" />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3">
@@ -75,11 +69,11 @@ export function CartLine({ line }: { line: CartLineData }) {
               {line.title}
             </Link>
             <p className="text-sm text-muted">{line.variantLabel}</p>
-            {line.isMadeToOrder ? (
-              <p className="text-xs text-muted">Made to order</p>
-            ) : null}
+            {line.isMadeToOrder ? <p className="text-xs text-muted">Made to order</p> : null}
           </div>
-          <p className="text-sm font-medium text-ink">{formatInr(line.lineTotalPaise)}</p>
+          <p className="text-sm font-medium text-ink tabular-nums">
+            {formatInr(line.lineTotalPaise)}
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -89,11 +83,11 @@ export function CartLine({ line }: { line: CartLineData }) {
               aria-label="Decrease quantity"
               onClick={() => setQuantity(line.quantity - 1)}
               disabled={isPending || line.quantity <= 1}
-              className="inline-flex h-9 w-9 items-center justify-center text-ink disabled:opacity-40"
+              className="inline-flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
             >
-              <Minus className="size-4" />
+              <Minus className="size-4" aria-hidden="true" />
             </button>
-            <span className="min-w-8 text-center text-sm" aria-live="polite">
+            <span className="min-w-8 text-center text-sm tabular-nums" aria-live="polite">
               {line.quantity}
             </span>
             <button
@@ -101,9 +95,9 @@ export function CartLine({ line }: { line: CartLineData }) {
               aria-label="Increase quantity"
               onClick={() => setQuantity(line.quantity + 1)}
               disabled={isPending || line.quantity >= maxQuantity}
-              className="inline-flex h-9 w-9 items-center justify-center text-ink disabled:opacity-40"
+              className="inline-flex h-11 w-11 items-center justify-center text-ink disabled:opacity-40"
             >
-              <Plus className="size-4" />
+              <Plus className="size-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -111,9 +105,9 @@ export function CartLine({ line }: { line: CartLineData }) {
             type="button"
             onClick={remove}
             disabled={isPending}
-            className="inline-flex items-center gap-1 text-sm text-muted hover:text-danger disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-danger disabled:opacity-50"
           >
-            <Trash2 className="size-4" />
+            <Trash2 className="size-4" aria-hidden="true" />
             Remove
           </button>
         </div>

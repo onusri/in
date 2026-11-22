@@ -1,7 +1,7 @@
 # Design Language
 
-**Status:** CONFIRMED — direction `D-044`, type `D-045`/`D-056`, density `D-046`, palette `D-049`/`D-051`, logo `D-050`; remaining primitives swap when the brand kit arrives (`D-019`)
-**Last updated:** 2026-11-21
+**Status:** CONFIRMED — direction `D-044`, type `D-045`/`D-056`, density `D-046`, palette `D-049`/`D-051`, logo `D-050`, token implementation `D-075`, brand profile/imagery `D-084`/`D-088`; remaining primitives swap when the brand kit arrives (`D-019`)
+**Last updated:** 2026-11-22
 
 The **visual grammar** of Onusri. Exact brand values are provisional until the client brand kit; the
 *language* (mood, ratios, pairing, density) is locked. Everything is a **design token**, so the kit
@@ -32,8 +32,8 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 | `brass-soft` | `#D9C39A` | Soft borders/labels |
 | `bg` | `#FAF7F0` bone | Page background |
 | `surface` | `#FFFFFF` | Cards, sheets |
-| `text` | `#14180F` | Primary text |
-| `text-muted` | `#454B3E` | Secondary text |
+| `text` → `ink` | `#14180F` | Primary text |
+| `text-muted` → `muted` | `#454B3E` | Secondary text |
 | `border` | `#E3DFD2` | Dividers, inputs |
 | `on-brand` / `on-accent` | `#FAF7F0` / `#FFFFFF` | Text on olive / red |
 
@@ -50,6 +50,8 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - **Families:** display = **Cinzel Decorative** (brand font, SIL OFL, `D-056`); body/UI = **Inter**.
 - **Two families max.** Body 16px / 1.6 line-height; UI labels 14px.
 - **Fluid headings** via `clamp()`; display 40→64px, h1 32→48px, h2 26→36px, h3 20→24px.
+- **Display weight 400:** Cinzel Decorative ships 400/700/900; 600 would faux-bold, so display
+  headings stay at 400 (`D-075`). UI emphasis uses Inter 600.
 - **Tabular numerals** for prices; Indian grouping (`₹1,25,000`).
 - Sentence-case headings; tighter tracking on large display.
 - Loading: **self-hosted `.woff2` via `next/font/local`** (no external font CDN); variable fonts, `font-display: swap`, subset + preload primary weights.
@@ -70,7 +72,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 ## 6. Imagery & art direction
 
 - Jewellery: **macro detail**, colour-accurate, consistent warm-neutral backgrounds.
-- Outfits: **on-model** + fabric/detail shots.
+- **Mekhela Sador:** on-model + fabric/detail shots; bridal sets: flat-lay compositions (`D-088`).
 - Aspect ratios: product **4:5**, hero **16:9 / 3:2**; hover/pinch **zoom**.
 - Every image has meaningful **alt text**; add "screen colours may vary" disclaimer.
 
@@ -109,7 +111,7 @@ Three layers: **primitive → semantic → component**.
   --color-highlight: #ED090C;  /* bright red — sale/emphasis */
   --color-brass: #B08D57;      /* brass — fine detail */
   --color-bg: #FAF7F0;         /* bone */
-  --color-text: #14180F;
+  --color-ink: #14180F;        /* ink — primary text */
   --radius-md: 8px;
   --space-4: 16px;
 }

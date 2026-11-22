@@ -1,16 +1,105 @@
-import { ComingSoon } from "@/components/common/coming-soon";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-export const metadata = {
-  title: "FAQ",
-  robots: { index: false, follow: true },
+import { buttonVariants } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: "Shipping, COD & Returns FAQ",
+  description:
+    "Answers on Onusri delivery across Assam and the Northeast, Cash on Delivery, made-to-order timelines, returns, sizing, and jewellery care.",
+  alternates: { canonical: "/faq" },
 };
+
+const faqs = [
+  {
+    question: "Where do you deliver?",
+    answer:
+      "At launch, across Assam and the Northeast. Enter your pincode at checkout to confirm serviceability.",
+  },
+  {
+    question: "Is Cash on Delivery available?",
+    answer:
+      "Yes, up to ₹10,000. We verify COD orders with a one-time code on your phone.",
+  },
+  {
+    question: "How long does delivery take?",
+    answer:
+      "Ready-to-ship pieces dispatch in 3-5 business days. Made-to-order pieces show their lead time on the product page.",
+  },
+  {
+    question: "Can I return or exchange?",
+    answer:
+      "Unworn ready-to-ship pieces can be returned within 7 days. Size exchanges are available. Custom and bespoke pieces are non-returnable.",
+  },
+  {
+    id: "sizing",
+    question: "How do I choose a Mekhela Sador size?",
+    answer:
+      "Use the size guide on the product page. If you are between sizes, call or WhatsApp us before ordering.",
+  },
+  {
+    question: "What materials do you use?",
+    answer:
+      "Each product page lists the materials and finish. We use gold-tone, silver-tone, copper, Kundan-style stones, pearls, and woven textiles.",
+  },
+  {
+    question: "How should I care for my piece?",
+    answer:
+      "Store it in the pouch provided, away from moisture and perfume. Wipe with a soft cloth after wearing. Remove before bathing or sleeping.",
+  },
+  {
+    question: "Can I order a custom piece?",
+    answer:
+      "Yes. Start on WhatsApp or call us. We confirm design, price, and timeline in writing before work begins.",
+  },
+];
 
 export default function FaqPage() {
   return (
-    <ComingSoon
-      title="Frequently asked questions"
-      description="Answers on sizing, delivery, COD, returns, and care."
-      note="The FAQ content will be published with the client-approved policies in Phase 6."
-    />
+    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <div className="space-y-3">
+        <p className="text-xs tracking-[0.22em] text-muted uppercase">FAQ</p>
+        <h1 className="font-display text-h1 text-ink">Questions, answered.</h1>
+        <p className="text-muted">
+          Delivery, COD, sizing, returns, and care. If your question is not here, call or WhatsApp
+          us.
+        </p>
+      </div>
+
+      <div className="mt-8 divide-y divide-border border-y border-border">
+        {faqs.map((faq) => (
+          <details key={faq.question} id={faq.id} className="group scroll-mt-28 py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:content-none">
+              {faq.question}
+              <span className="text-muted transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p className="mt-3 text-sm text-muted">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+
+      <div className="mt-10 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <p className="text-xs tracking-widest text-muted uppercase">Still need help?</p>
+          <p className="mt-2 text-ink">
+            Call {brand.phones[0].label} or {brand.phones[1].label}, Monday-Saturday, 10:00-19:00.
+          </p>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3 sm:mt-0">
+          <Link href="/contact" className={buttonVariants({ variant: "secondary", size: "sm" })}>
+            Contact
+          </Link>
+          <a
+            href={brand.whatsapp.href}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "primary", size: "sm" })}
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }

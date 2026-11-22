@@ -1,63 +1,67 @@
 # Next Steps
 
-> **Status:** Scope approved. We're holding code until your brand kit arrives, then we start Phase 1.
+> **Status:** Scope approved and the build is in progress. Your brand profile and key answers were
+> confirmed on **22 November 2026**. We are now collecting the content needed for launch.
 
-Here's exactly what happens next, and who does what.
+Here is exactly what happens next, and who does what.
 
 ---
+
+## Confirmed so far
+
+- **Brand:** ONUSRI — traditional Assamese jewellery (**Axomiya gohona**) + **Mekhela Sador**.
+- **Catalogue:** Assamese jewellery and Mekhela Sador/bridal outfits; no sarees, lehengas, kurta
+  sets, or dupattas.
+- **Shipping:** Assam and the Northeast at launch.
+- **Language:** English.
+- **Contact:** both phones, WhatsApp, Duliajan address, store hours, Facebook; no public email.
+- **Launch offer:** 10% off selected bridal pieces, through 27 November 2026.
 
 ## On your side (client)
 
 | # | Action | Why | When |
 |---|---|---|---|
-| 1 | Read the **proposal** and **scope of work** | Confirm the offer and boundaries | This week |
-| 2 | Review the **requirements checklist** and mark Yes/No/Change | Make sure we build what you need | This week |
-| 3 | Fill the **brand questionnaire** and send logo/brand files | So the design matches your brand | This week |
-| 4 | Answer the key questions below | They unblock design & checkout | Before we start |
-| 5 | Start **Razorpay KYC** | Payments can't go live without it (takes a few days) | This week |
-| 6 | Begin gathering **product info & photos** (content checklist) | Needed to launch | Next 2–3 weeks |
-
-### Key questions we need answered
-
-1. Your product categories and roughly how many products at launch.
-2. Domestic India only, or international too?
-3. GST rates for your product types (your CA can advise).
-4. Shipping charges/zones and which pincodes support COD.
-5. Your returns/exchange policy.
-6. Are brand logo, colours, and product photos ready? If not, when?
+| 1 | Send **photography references** and final photos when ready | We are using placeholders until then | Before launch |
+| 2 | Send **size charts** for Mekhela Sador and jewellery length details | Size guides need real measurements | Before launch |
+| 3 | Send **product data** for 30–60 products (names, prices, variants, stock, HSN, lead times) | Populates the catalogue | Before launch |
+| 4 | Confirm the **Assam/Northeast pincode list** for shipping and COD | Checkout serviceability | Before launch |
+| 5 | Confirm **GST/HSN rates** with your CA | Correct invoices and totals | Before launch |
+| 6 | Complete **Razorpay KYC** | Online payments cannot go live without it | This week |
+| 7 | Review the **legal page drafts** (privacy, terms, shipping & returns) | Launch compliance | Before launch |
+| 8 | Share the **exact Google Maps place link** (optional) | We are using a map search link meanwhile | When available |
 
 ## On our side (developer)
 
 | # | Action | Status |
 |---|---|---|
-| 1 | Prepare full project documentation set | Done |
-| 2 | Deliver proposal, scope, and checklists | Done |
-| 3 | Review your answers; confirm scope & start date | Waiting on you |
-| 4 | Begin Foundation phase (setup, design system, structure) | After sign-off |
-| 5 | Weekly demos and progress updates | Ongoing |
+| 1 | Full project documentation set | Done |
+| 2 | Storefront catalogue, cart, COD checkout, accounts, search | Built |
+| 3 | Admin orders and product/inventory management | Built |
+| 4 | Update categories, collections, navigation and seed data to the Assamese range | In progress |
+| 5 | Restrict shipping/COD to Assam + Northeast; add the launch promotion | In progress |
+| 6 | Remaining admin sections, Razorpay, content pages, launch hardening | Next |
 
-## What we need to start
+## What we need to launch
 
-To begin building, we need:
-- ✅ Your **approval** of the proposal and scope (and the first milestone payment)
-- ✅ Answers to the **key questions** above
-- ✅ Your **brand assets** (or confirmation we should start with placeholders)
+- Final product photos, or approval to launch with what is ready.
+- Size charts, SKU data, GST table, and the serviceable pincode list.
+- Razorpay KYC completed.
+- Legal pages reviewed and approved.
 
-We can begin the foundation work with placeholders while brand assets and photos are being prepared —
-but launch requires the real content.
+We can keep building with placeholders while these arrive, but launch requires the real content.
 
 ## Timeline at a glance
 
-1. **Foundation** (weeks 1–2) — structure, design system, setup
-2. **Catalogue** (weeks 3–4) — products & browsing
-3. **Checkout & payments** (weeks 5–6) — buying works
-4. **Accounts & Admin** (weeks 7–9) — you can run the store
-5. **Content & Bespoke** (week 10) — blog, lookbook, custom design
-6. **Launch** (weeks 11–12) — go live + training
+1. **Foundation & catalogue** — done
+2. **Cart, COD checkout, accounts, search** — done
+3. **Admin core** — done; remaining sections next
+4. **Razorpay & launch promotion** — next
+5. **Content, photography & legal** — as soon as your inputs arrive
+6. **Launch & handover** — after content and payments are ready
 
-Dates adjust if inputs are delayed — we'll flag early and keep you updated.
+Dates adjust if inputs are delayed — we will flag early and keep you updated.
 
 ---
 
-**Questions?** Reply any time. Every decision we make will be written down and shared, so we always
-stay on the same page.
+**Questions?** Reply any time. Every decision we make is written down and shared, so we always stay
+on the same page.
