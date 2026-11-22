@@ -16,6 +16,12 @@ export async function generateMetadata({
   return {
     title: data.collection.name,
     description: data.collection.description ?? `Shop the ${data.collection.name} collection.`,
+    alternates: { canonical: `/collections/${data.collection.slug}` },
+    openGraph: {
+      title: data.collection.name,
+      description: data.collection.description ?? undefined,
+      url: `/collections/${data.collection.slug}`,
+    },
   };
 }
 

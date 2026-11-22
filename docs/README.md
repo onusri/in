@@ -67,4 +67,5 @@ Use these consistently at the top of any document:
 - Admin: **orders + products/inventory built** — dashboard, orders, statuses, packing slip, product/variant/stock editor (`D-067`/`D-072`); categories/collections next
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — keyword search, header/mobile entry, noindex results (`D-069`)
+- SEO: **foundations built** - sitemap, robots, canonicals, noindex hygiene (`D-073`); GSC/Bing + analytics pending
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

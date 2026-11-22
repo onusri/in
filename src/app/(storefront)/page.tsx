@@ -1,9 +1,23 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getCollections, getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
+
+export const metadata: Metadata = {
+  title: "Jewellery & Traditional Outfits",
+  description:
+    "Onusri designs jewellery and traditional outfits for weddings, festivals, and everyday. Ready to ship and made to order in India.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Onusri - Jewellery & Traditional Outfits",
+    description:
+      "Jewellery and traditional outfits, crafted in India. Ready to ship and made to order.",
+    url: "/",
+  },
+};
 
 const collectionImages: Record<string, string> = {
   bridal: "/images/lookbook/bridal-hero.jpg",

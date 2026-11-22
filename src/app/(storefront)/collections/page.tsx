@@ -12,7 +12,8 @@ const collectionImages: Record<string, string> = {
 
 export const metadata: Metadata = {
   title: "Collections",
-  description: "Shop Onusri collections — bridal, festive, and new arrivals.",
+  description: "Shop Onusri collections - bridal, festive, and new arrivals.",
+  alternates: { canonical: "/collections" },
 };
 
 export default async function CollectionsPage() {

@@ -55,6 +55,12 @@ export async function generateMetadata({
   return {
     title: data.category.name,
     description: data.category.description ?? `Shop ${data.category.name} at Onusri.`,
+    alternates: { canonical: `/shop/${data.category.slug}` },
+    openGraph: {
+      title: data.category.name,
+      description: data.category.description ?? undefined,
+      url: `/shop/${data.category.slug}`,
+    },
   };
 }
 

@@ -1,6 +1,9 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
-export const metadata = { title: "Shipping & Returns" };
+export const metadata = {
+  title: "Shipping & Returns",
+  alternates: { canonical: "/shipping-returns" },
+};
 
 export default function ShippingReturnsPage() {
   return (

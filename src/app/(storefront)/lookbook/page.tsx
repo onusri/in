@@ -2,7 +2,8 @@ import Image from "next/image";
 
 export const metadata = {
   title: "Lookbook",
-  description: "The Onusri edit — bridal, festive, and everyday.",
+  description: "The Onusri edit - bridal, festive, and everyday.",
+  alternates: { canonical: "/lookbook" },
 };
 
 const images = [

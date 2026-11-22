@@ -1,7 +1,7 @@
 # SEO Plan
 
-**Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — technical foundations built (`D-073`); content/GSC pending
+**Last updated:** 2026-11-22
 
 SEO is a primary acquisition channel. Next.js gives SSR/ISR; the plan below ensures products and
 content are fully indexable.
@@ -12,15 +12,20 @@ content are fully indexable.
 
 - **Rendering:** PLP/PDP/blog server-rendered (ISR) — content in HTML, not client-only.
 - **Metadata API:** unique `title`, `description`, `canonical`, Open Graph + Twitter cards per page.
-- **Sitemap:** generated `sitemap.xml` (products, categories, collections, blog, static) via Next `sitemap.ts`; updated on publish.
-- **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/api`.
+- **Sitemap:** generated `sitemap.xml` (products, categories, collections, static) via Next `sitemap.ts`; hourly revalidation and product-save invalidation (`D-073`).
+- **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/order/`, `/search`, `/api/` (`D-073`).
 - **Search pages** are `noindex, follow` to avoid thin/duplicate results.
 - **Canonicals:** self-referencing; filters/sorts canonicalise to base category URL to avoid duplicate content.
+- **Noindex:** auth, account, cart, checkout, order confirmation, search, and coming-soon placeholders; only indexable storefront pages enter the sitemap.
 - **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
 - **Slugs:** human-readable, stable (`/product/kundan-choker-pearl-drop`); redirect old→new on change (301).
 - **Headings:** single H1 per page; logical hierarchy.
 - **Images:** descriptive `alt`, meaningful filenames, responsive sizes, lazy below fold.
 - **Performance:** Core Web Vitals in budget (see `performance.md`) — a ranking factor.
+
+> **Site origin:** `NEXT_PUBLIC_SITE_URL` is required for production canonicals/sitemap. Vercel
+> previews fall back to `VERCEL_URL`; local falls back to localhost. Final domain still pending
+> (`D-022`/`C-02`).
 
 ## Structured data (JSON-LD)
 
@@ -60,10 +65,10 @@ Validate with Google Rich Results Test before launch.
 
 ## Launch SEO checklist
 
-- [ ] Metadata + canonicals on all templates
+- [x] Metadata + canonicals on indexable templates
 - [ ] JSON-LD valid on PDP/blog
-- [ ] Sitemap + robots correct
-- [ ] No `noindex` beyond admin/account/checkout
+- [x] Sitemap + robots correct
+- [x] No `noindex` on indexable pages; private/placeholder pages excluded
 - [ ] Redirects for any migrated URLs
 - [ ] GSC/Bing verified, sitemap submitted
 - [ ] 404/500 pages helpful

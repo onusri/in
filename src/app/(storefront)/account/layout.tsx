@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AccountNav } from "@/features/accounts/components/account-nav";
 import { requireCustomer } from "@/features/accounts/auth";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AccountLayout({ children }: { children: ReactNode }) {
   const session = await requireCustomer();

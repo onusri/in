@@ -1,6 +1,9 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
-export const metadata = { title: "Terms & Conditions" };
+export const metadata = {
+  title: "Terms & Conditions",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

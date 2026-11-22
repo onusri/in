@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Contact",
   description: "Contact Onusri for orders, sizing, and bespoke requests.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

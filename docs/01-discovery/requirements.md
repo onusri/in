@@ -85,7 +85,7 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 | NFR-PERF-01 | Mobile Lighthouse performance | ≥ 90 | PROPOSED |
 | NFR-PERF-02 | Core Web Vitals | LCP < 2.5s, CLS < 0.1, INP < 200ms (p75 mobile) | PROPOSED |
 | NFR-A11Y-01 | Accessibility | WCAG 2.1 AA | PROPOSED |
-| NFR-SEO-01 | Server-rendered, indexable product/collection pages, structured data | — | PROPOSED |
+| NFR-SEO-01 | Server-rendered, indexable product/collection pages, structured data | — | CONFIRMED |
 | NFR-SEC-01 | OWASP Top 10 mitigated; secrets never in repo | — | PROPOSED |
 | NFR-SEC-02 | Payment PCI scope minimised via Razorpay hosted checkout | SAQ-A | PROPOSED |
 | NFR-REL-01 | Checkout success path uptime | 99.9% (hosting SLA) | PROPOSED |

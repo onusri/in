@@ -1,6 +1,9 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
-export const metadata = { title: "Custom Design" };
+export const metadata = {
+  title: "Custom Design",
+  robots: { index: false, follow: true },
+};
 
 export default function CustomDesignPage() {
   return (

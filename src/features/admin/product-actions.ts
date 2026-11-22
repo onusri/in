@@ -41,6 +41,7 @@ export async function saveProductAction(input: {
     revalidatePath("/admin");
     revalidatePath("/admin/products");
     revalidatePath(`/admin/products/${result.productId}`);
+    revalidatePath("/sitemap.xml");
   }
 
   return result;

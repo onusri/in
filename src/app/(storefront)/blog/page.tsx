@@ -1,6 +1,9 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
-export const metadata = { title: "Journal" };
+export const metadata = {
+  title: "Journal",
+  robots: { index: false, follow: true },
+};
 
 export default function BlogPage() {
   return (

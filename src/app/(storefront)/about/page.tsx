@@ -2,7 +2,8 @@ import Image from "next/image";
 
 export const metadata = {
   title: "Our Story",
-  description: "Onusri — jewellery and traditional outfits, crafted in India.",
+  description: "Onusri - jewellery and traditional outfits, crafted in India.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

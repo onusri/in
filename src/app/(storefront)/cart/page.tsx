@@ -12,7 +12,10 @@ import { getCart } from "@/features/cart/queries";
 import { formatInr } from "@/lib/money";
 import { getSetting } from "@/lib/settings";
 
-export const metadata = { title: "Cart" };
+export const metadata = {
+  title: "Cart",
+  robots: { index: false, follow: false },
+};
 
 export default async function CartPage() {
   const [cart, freeShippingThresholdPaise, flatShippingPaise] = await Promise.all([

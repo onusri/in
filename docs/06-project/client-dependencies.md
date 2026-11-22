@@ -15,7 +15,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
 | C-01 | Razorpay account, KYC complete, live keys, settlement account | Before M3 (start at M0) | Yes |
-| C-02 | Domain — **none yet** (`D-022`): choose/register a domain, then DNS control; developer assists | Before M6 | Yes |
+| C-02 | Domain — **none yet** (`D-022`): choose/register a domain, then DNS control; developer assists. Needed for final canonical/sitemap URLs | Before M6 | Yes |
 | C-03 | Account ownership — **decided**: client owns Vercel/Neon/ImageKit/ZeptoMail/Razorpay/SMS; developer has delegated access (`D-015`) | M1 | No |
 | C-04 | GSTIN + registered business details for invoices | M3 | Yes |
 | C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — production COD OTP** (dev OTP works locally) |

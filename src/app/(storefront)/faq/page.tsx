@@ -1,6 +1,9 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
-export const metadata = { title: "FAQ" };
+export const metadata = {
+  title: "FAQ",
+  robots: { index: false, follow: true },
+};
 
 export default function FaqPage() {
   return (

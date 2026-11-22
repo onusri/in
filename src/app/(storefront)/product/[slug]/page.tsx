@@ -11,6 +11,7 @@ import { getProductBySlug } from "@/features/catalog/queries";
 import { WishlistButton } from "@/features/accounts/components/wishlist-button";
 import { isWishlisted } from "@/features/accounts/queries";
 import { auth } from "@/lib/auth";
+import { getSiteUrl } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -24,7 +25,13 @@ export async function generateMetadata({
   return {
     title: product.title,
     description: product.shortDescription ?? undefined,
-    openGraph: product.images[0] ? { images: [product.images[0].url] } : undefined,
+    alternates: { canonical: `/product/${product.slug}` },
+    openGraph: {
+      title: product.title,
+      description: product.shortDescription ?? undefined,
+      url: `/product/${product.slug}`,
+      images: product.images[0] ? [product.images[0].url] : undefined,
+    },
   };
 }
 
@@ -46,7 +53,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const prices = product.variants.map((variant) => variant.pricePaise);
   const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
   const maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   const jsonLd = {
     "@context": "https://schema.org",

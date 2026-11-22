@@ -4,7 +4,7 @@ Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditi
 
 > **Status: PHASE 4 — Storefront accounts, search, admin orders, and product management.**
 > Customers can sign in, search, track orders, save addresses/wishlist; the admin can add products, manage stock, and fulfil orders.
-> COD is OTP-verified locally (real MSG91 SMS pending). Razorpay (UPI/cards) remains next, after KYC.
+> COD is OTP-verified locally (real MSG91 SMS pending). SEO foundations (sitemap, robots, canonicals) are live. Razorpay (UPI/cards) remains next, after KYC.
 > Storefront imagery is placeholder until client photography arrives.
 
 ---
