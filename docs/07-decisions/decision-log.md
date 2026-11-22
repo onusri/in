@@ -79,6 +79,7 @@ Source: link to the meeting note, ADR, or requirement that led to it.
 | D-061 | 2026-11-22 | **Auth scaffold:** Auth.js v5 JWT sessions + Credentials dev-OTP (non-production only); server-side guards for `/account` and `/admin`; real MSG91/email OTP pending Phase 3. | CONFIRMED | Unblock authenticated routes without external OTP yet | — | `04-engineering/security.md`; `08-meetings/2026-11-22-auth-ui-scaffold.md` |
 | D-062 | 2026-11-22 | **UI primitives:** Button, Input, Label, Card, Badge built on semantic tokens; no Radix dependency yet. | CONFIRMED | Foundation UI needs consistent components | — | `08-meetings/2026-11-22-auth-ui-scaffold.md` |
 | D-063 | 2026-11-22 | **Phase 2 catalogue built** — home, PLP, PDP, collections, variants, size guide, price sort/filter, Product JSON-LD; **8 seeded products**; **CC0/PDM placeholder images** for visual testing only; add-to-cart is preview-only until Phase 3. | CONFIRMED | Start visual catalogue before client photography | — | `03-design/image-credits.md`; `08-meetings/2026-11-22-catalogue.md` |
+| D-064 | 2026-11-22 | **Cart built:** guest cart via opaque httpOnly token cookie (30 days), server-authoritative prices/stock, add/update/remove server actions, cart page + header count; checkout is next. | CONFIRMED | Phase 3 commerce core starts with a trustworthy cart | — | `04-engineering/security.md`; `08-meetings/2026-11-22-cart.md` |
 
 ---
 

@@ -2,6 +2,8 @@ import { Heart, ShoppingBag, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getCartCount } from "@/features/cart/queries";
+
 import { MobileMenu } from "./mobile-menu";
 
 const jewellery = [
@@ -27,7 +29,9 @@ const utilityLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const cartCount = await getCartCount();
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
       <div className="bg-brand px-4 py-2 text-center text-[11px] tracking-wide text-bg">
@@ -101,10 +105,15 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/cart"
-            aria-label="Cart"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+            aria-label={`Cart (${cartCount} items)`}
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
           >
             <ShoppingBag className="size-5" />
+            {cartCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            ) : null}
           </Link>
           <MobileMenu />
         </div>

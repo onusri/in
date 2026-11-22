@@ -62,4 +62,5 @@ Use these consistently at the top of any document:
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Auth: **dev OTP scaffold** (`D-061`); production OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
+- Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`); checkout next
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

@@ -50,6 +50,8 @@ change**, not a phase.
   the bypass is disabled in production by code and must never ship enabled.
 - Session cookies: `HttpOnly`, `Secure`, `SameSite=Lax`; reasonable expiry; rotate on privilege change.
 - Admin uses same auth with role `OWNER|STAFF`; **every** admin action re-checks role server-side.
+- **Cart cookie (`D-064`):** opaque random token, httpOnly, SameSite=Lax, Secure on HTTPS, 30-day
+  expiry; cart contents and prices are server-authoritative.
 - Never reveal whether an email/phone exists (neutral responses).
 
 ## Authorization

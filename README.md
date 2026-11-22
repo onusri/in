@@ -2,9 +2,9 @@
 
 Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditional outfit design.
 
-> **Status: PHASE 2 — Catalogue in progress.**
-> Phase 1 foundation is complete (Neon, auth, design tokens). The storefront catalogue is built
-> with **CC0/public-domain placeholder imagery** until client photography arrives.
+> **Status: PHASE 3 — Commerce core (cart built).**
+> Catalogue and guest cart are live locally. Checkout (address, Razorpay/COD) is next.
+> Storefront imagery is **CC0/public-domain placeholder** until client photography arrives.
 
 ---
 
