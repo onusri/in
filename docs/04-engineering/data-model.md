@@ -133,6 +133,11 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 - id, provider, `providerEventId` (unique), type, payload (JSON), processedAt, createdAt.
 - Dedupes retries; authoritative fallback for payment status.
 
+### CodOtp (COD verification)
+- id, phone, `cartHash`, `codeHash`, `salt`, expiresAt, attempts, verifiedAt, usedAt, createdAt.
+- Code is salted+hashed; bound to phone + cart token; single-use; retained 24h for abuse review,
+  then opportunistically deleted. No plaintext OTP or cart token stored.
+
 ### Shipment
 - id, orderId (1–1), courier, awb, trackingUrl, status (`PENDING|IN_TRANSIT|DELIVERED|RTO`),
   shippedAt, deliveredAt.

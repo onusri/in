@@ -10,17 +10,20 @@ import {
 import { getDb } from "@/lib/db";
 import { getSetting } from "@/lib/settings";
 
+import { findVerifiedCodOtp } from "./cod-otp-service";
 import {
   calculateCodFeePaise,
   calculateIncludedTaxPaise,
   calculateOrderTotalPaise,
   calculateShippingPaise,
+  isCodOrderWithinCapPaise,
   type PaymentMethodOption,
 } from "./lib/quote";
 
 export type CheckoutQuote = {
   serviceable: boolean;
   codAvailable: boolean;
+  codOtpRequired: boolean;
   subtotalPaise: number;
   shippingPaise: number;
   codFeePaise: number;
@@ -132,7 +135,16 @@ export async function quoteCart({
   const codRule = codRules.find(
     (candidate) => candidate.pincodes.length === 0 || candidate.pincodes.includes(pincode),
   );
-  const codAvailable = codEnabled && Boolean(codRule) && subtotalPaise <= codCapPaise;
+  const codFeeCandidate = codRule ? calculateCodFeePaise("COD", codRule.feePaise) : 0;
+  const codAvailable =
+    codEnabled &&
+    Boolean(codRule) &&
+    isCodOrderWithinCapPaise({
+      subtotalPaise,
+      shippingPaise,
+      feePaise: codFeeCandidate,
+      capPaise: codCapPaise,
+    });
   const codFeePaise = codRule && codAvailable
     ? calculateCodFeePaise(paymentMethod, codRule.feePaise)
     : 0;
@@ -143,6 +155,7 @@ export async function quoteCart({
     quote: {
       serviceable: true,
       codAvailable,
+      codOtpRequired: codAvailable && Boolean(codRule?.otpRequired),
       subtotalPaise,
       shippingPaise,
       codFeePaise,
@@ -174,6 +187,11 @@ export async function createCodOrder({
   const quote = quoteResult.quote;
   if (!quote.codAvailable) return { ok: false, error: "COD_UNAVAILABLE" };
 
+  const codOtp = quote.codOtpRequired
+    ? await findVerifiedCodOtp({ token, phone: input.phone })
+    : null;
+  if (quote.codOtpRequired && !codOtp) return { ok: false, error: "OTP_REQUIRED" };
+
   try {
     const order = await db.$transaction(async (tx) => {
       const duplicate = await tx.order.findUnique({
@@ -189,6 +207,14 @@ export async function createCodOrder({
         0,
       );
       if (subtotalPaise !== quote.subtotalPaise) throw new Error("CART_CHANGED");
+
+      if (codOtp) {
+        const claimed = await tx.codOtp.updateMany({
+          where: { id: codOtp.id, usedAt: null, verifiedAt: { not: null } },
+          data: { usedAt: new Date() },
+        });
+        if (claimed.count !== 1) throw new Error("OTP_REQUIRED");
+      }
 
       const address = {
         name: input.name,
@@ -286,7 +312,7 @@ export async function createCodOrder({
     return { ok: true, orderId: order.id };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    if (["EMPTY_CART", "OUT_OF_STOCK", "CART_CHANGED"].includes(message)) {
+    if (["EMPTY_CART", "OUT_OF_STOCK", "CART_CHANGED", "OTP_REQUIRED"].includes(message)) {
       return { ok: false, error: message };
     }
 

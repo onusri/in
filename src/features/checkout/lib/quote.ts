@@ -30,3 +30,17 @@ export function calculateOrderTotalPaise(
 ): number {
   return subtotalPaise + shippingPaise + codFeePaise;
 }
+
+export function isCodOrderWithinCapPaise({
+  subtotalPaise,
+  shippingPaise,
+  feePaise,
+  capPaise,
+}: {
+  subtotalPaise: number;
+  shippingPaise: number;
+  feePaise: number;
+  capPaise: number;
+}): boolean {
+  return subtotalPaise + shippingPaise + feePaise <= capPaise;
+}

@@ -5,6 +5,7 @@ import {
   calculateIncludedTaxPaise,
   calculateOrderTotalPaise,
   calculateShippingPaise,
+  isCodOrderWithinCapPaise,
 } from "../../src/features/checkout/lib/quote";
 
 describe("checkout quote", () => {
@@ -25,5 +26,32 @@ describe("checkout quote", () => {
 
   it("sums subtotal, shipping, and COD fee", () => {
     expect(calculateOrderTotalPaise(100000, 9900, 4900)).toBe(114800);
+  });
+
+  it("applies the COD cap to the payable total", () => {
+    expect(
+      isCodOrderWithinCapPaise({
+        subtotalPaise: 990000,
+        shippingPaise: 0,
+        feePaise: 4900,
+        capPaise: 1000000,
+      }),
+    ).toBe(true);
+    expect(
+      isCodOrderWithinCapPaise({
+        subtotalPaise: 995200,
+        shippingPaise: 0,
+        feePaise: 4900,
+        capPaise: 1000000,
+      }),
+    ).toBe(false);
+    expect(
+      isCodOrderWithinCapPaise({
+        subtotalPaise: 1000000,
+        shippingPaise: 0,
+        feePaise: 0,
+        capPaise: 1000000,
+      }),
+    ).toBe(true);
   });
 });

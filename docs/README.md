@@ -63,7 +63,7 @@ Use these consistently at the top of any document:
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); dev OTP scaffold; real MSG91/email OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
-- Checkout: **COD built** — address, pincode quote, idempotent order, stock lock (`D-065`); Razorpay next
+- Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
 - Admin: **order management built** — dashboard, orders, statuses, packing slip (`D-067`)
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — keyword search, header/mobile entry, noindex results (`D-069`)

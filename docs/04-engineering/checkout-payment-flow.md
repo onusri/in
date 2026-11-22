@@ -1,9 +1,9 @@
 # Checkout & Payment Flow
 
-**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`); **COD checkout implemented (`D-065`)**
+**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`); **COD checkout + OTP implemented (`D-065`/`D-071`)**
 **Last updated:** 2026-11-22
 
-> Implementation: COD order flow is live (address, pincode quote, stock lock, idempotency); Razorpay is pending KYC.
+> Implementation: COD order flow is live (address, pincode quote, OTP, stock lock, idempotency); Razorpay is pending KYC.
 
 Online payments use **Razorpay only** for v1, behind a `PaymentProvider` adapter so Cashfree can be
 added later without changing checkout. **Cash on Delivery (COD)** is in-house. Currency **INR**;
@@ -70,11 +70,18 @@ v1 implements `RazorpayProvider`. A second gateway = a new adapter + a config sw
 
 ## 5. COD flow
 
-1. Validate pincode serviceability + **₹10,000 cap** (`D-024`).
-2. **OTP confirmation** to the customer's phone.
+1. Validate pincode serviceability. Apply the **₹10,000 cap to the total payable** (subtotal +
+   shipping + COD fee); above the cap, only prepaid payment is offered (`D-024`/`D-071`).
+2. **OTP confirmation** to the customer's phone (`D-071`):
+   - 6 digits, 5-minute expiry, single-use, max 5 attempts; resend invalidates the previous code.
+   - Salted hash (scrypt); bound to phone + cart token hash; no plaintext OTP stored.
+   - Sends: 3 / 10 min per phone, 10 / 10 min per cart, 60-second cooldown.
+   - Verified proof is valid for 10 minutes and is claimed atomically with order creation
+     (replay-safe).
+   - Dev uses `000000`; **production fails closed until MSG91 is connected**.
 3. Create `Order` (`CONFIRMED`), commit stock; send confirmation.
 4. Fulfilment without online payment; reconciliation not applicable.
-5. Block repeat cancellers / flag high-risk customers.
+5. Block repeat cancellers / flag high-risk customers (post-v1 follow-up).
 
 ## 6. Idempotency
 
@@ -111,6 +118,7 @@ v1 implements `RazorpayProvider`. A second gateway = a new adapter + a config sw
 
 ## 11. Acceptance tests
 
+- [x] COD OTP: wrong/expired/replayed codes rejected; cap enforced on total.
 - [ ] COD order: confirm → stock committed → confirmation email.
 - [ ] Razorpay (test mode): pay → webhook → `PAID` → stock committed.
 - [ ] Invalid webhook signature → rejected, order unchanged.

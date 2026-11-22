@@ -15,11 +15,58 @@ import { formatInr } from "@/lib/money";
 import {
   getCheckoutQuote,
   placeOrderAction,
+  sendCodOtpAction,
+  verifyCodOtpAction,
   type PlaceOrderState,
 } from "../actions";
 import type { CheckoutQuote } from "../service";
 
 const initialState: PlaceOrderState = { status: "idle" };
+
+type OtpState = {
+  status: "idle" | "sent" | "verified";
+  code: string;
+  message: string | null;
+  devCode: string | null;
+  attemptsRemaining: number | null;
+};
+
+function emptyOtpState(): OtpState {
+  return {
+    status: "idle",
+    code: "",
+    message: null,
+    devCode: null,
+    attemptsRemaining: null,
+  };
+}
+
+function otpErrorMessage(error: string, attemptsRemaining?: number): string {
+  switch (error) {
+    case "INVALID_PHONE":
+      return "Enter a valid 10-digit mobile number.";
+    case "EMPTY_CART":
+      return "Your cart is empty.";
+    case "COD_UNAVAILABLE":
+      return "Cash on Delivery isn't available for this order.";
+    case "OTP_RATE_LIMITED":
+      return "Too many OTP requests. Please wait 10 minutes.";
+    case "OTP_COOLDOWN":
+      return "Please wait a minute before requesting another OTP.";
+    case "OTP_UNAVAILABLE":
+      return "Phone verification is temporarily unavailable.";
+    case "OTP_EXPIRED":
+      return "This OTP expired. Please request a new one.";
+    case "OTP_INVALID":
+      return attemptsRemaining !== undefined
+        ? `Incorrect OTP. ${attemptsRemaining} attempts left.`
+        : "Incorrect OTP. Please try again.";
+    case "OTP_LOCKED":
+      return "Too many incorrect attempts. Please request a new OTP.";
+    default:
+      return "Could not verify your phone. Please try again.";
+  }
+}
 
 function quoteErrorMessage(error: string): string {
   switch (error) {
@@ -65,9 +112,12 @@ export function CheckoutForm({
   const [quote, setQuote] = useState<CheckoutQuote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
   const [isQuoting, startQuote] = useTransition();
+  const [otp, setOtp] = useState<OtpState>(emptyOtpState);
+  const [isOtpPending, startOtp] = useTransition();
 
   function update(key: keyof typeof form, value: string) {
     setForm((previous) => ({ ...previous, [key]: value }));
+    if (key === "phone") setOtp(emptyOtpState());
   }
 
   function fieldError(name: string): string | undefined {
@@ -78,6 +128,7 @@ export function CheckoutForm({
     setSelectedAddressId(id);
     setQuote(null);
     setQuoteError(null);
+    setOtp(emptyOtpState());
 
     if (!id) {
       setForm((previous) => ({
@@ -124,14 +175,70 @@ export function CheckoutForm({
       }
 
       setQuote(result.quote);
+      if (!result.quote.codOtpRequired) setOtp(emptyOtpState());
       if (!result.quote.codAvailable) {
         setQuoteError("Cash on Delivery isn't available for this order.");
       }
     });
   }
 
+  function sendOtp() {
+    if (!/^[6-9]\d{9}$/.test(form.phone)) {
+      setOtp({ ...emptyOtpState(), message: "Enter a valid 10-digit mobile number." });
+      return;
+    }
+
+    startOtp(async () => {
+      const result = await sendCodOtpAction({ phone: form.phone, pincode: form.pincode });
+      if (!result.ok) {
+        setOtp({ ...emptyOtpState(), message: otpErrorMessage(result.error) });
+        return;
+      }
+
+      setOtp({
+        status: "sent",
+        code: "",
+        message: `OTP sent to ${form.phone}.`,
+        devCode: result.devCode ?? null,
+        attemptsRemaining: null,
+      });
+    });
+  }
+
+  function verifyOtp() {
+    if (!/^\d{6}$/.test(otp.code)) {
+      setOtp((previous) => ({ ...previous, message: "Enter the 6-digit code." }));
+      return;
+    }
+
+    startOtp(async () => {
+      const result = await verifyCodOtpAction({ phone: form.phone, code: otp.code });
+      if (!result.ok) {
+        setOtp((previous) => ({
+          ...previous,
+          message: otpErrorMessage(result.error, result.attemptsRemaining),
+        }));
+        return;
+      }
+
+      setOtp((previous) => ({
+        ...previous,
+        status: "verified",
+        message: "Phone verified.",
+        devCode: null,
+        attemptsRemaining: null,
+      }));
+    });
+  }
+
+  const needsOtp = quote?.codOtpRequired === true;
+  const otpVerified = otp.status === "verified";
   const submitDisabled =
-    isPending || (quote !== null && (!quote.serviceable || !quote.codAvailable));
+    isPending ||
+    !quote ||
+    !quote.serviceable ||
+    !quote.codAvailable ||
+    (needsOtp && !otpVerified);
 
   return (
     <form action={formAction} className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
@@ -180,7 +287,9 @@ export function CheckoutForm({
                 name="phone"
                 inputMode="numeric"
                 value={form.phone}
-                onChange={(event) => update("phone", event.target.value)}
+                onChange={(event) =>
+                  update("phone", event.target.value.replace(/\D/g, "").slice(0, 10))
+                }
                 autoComplete="tel"
                 required
                 aria-invalid={Boolean(fieldError("phone"))}
@@ -190,6 +299,82 @@ export function CheckoutForm({
               ) : null}
             </div>
           </div>
+
+          {quote?.codOtpRequired && quote.codAvailable ? (
+            <div className="rounded-md border border-border bg-brass-soft/15 p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium text-ink">Phone verification for COD</p>
+                  <p className="text-xs text-muted">
+                    We&apos;ll text a 6-digit code to {form.phone}.
+                  </p>
+                </div>
+                {otpVerified ? <Badge variant="success">Verified</Badge> : null}
+              </div>
+
+              {!otpVerified ? (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    isLoading={isOtpPending}
+                    onClick={sendOtp}
+                  >
+                    {otp.status === "sent" ? "Resend OTP" : "Send OTP"}
+                  </Button>
+                  {otp.status === "sent" ? (
+                    <>
+                      <Input
+                        id="otpCode"
+                        aria-label="One-time code"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        placeholder="6-digit code"
+                        maxLength={6}
+                        value={otp.code}
+                        onChange={(event) =>
+                          setOtp((previous) => ({
+                            ...previous,
+                            code: event.target.value.replace(/\D/g, "").slice(0, 6),
+                          }))
+                        }
+                        className="w-36"
+                      />
+                      <Button
+                        type="button"
+                        size="md"
+                        isLoading={isOtpPending}
+                        onClick={verifyOtp}
+                      >
+                        Verify
+                      </Button>
+                    </>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {otp.message ? (
+                <p
+                  className={
+                    otp.status === "verified"
+                      ? "mt-2 text-xs text-success"
+                      : otp.message.startsWith("OTP sent")
+                        ? "mt-2 text-xs text-muted"
+                        : "mt-2 text-xs text-danger"
+                  }
+                  role="status"
+                >
+                  {otp.message}
+                </p>
+              ) : null}
+              {otp.devCode ? (
+                <p className="mt-1 text-xs text-muted">
+                  Local dev OTP: <span className="font-mono">{otp.devCode}</span>
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         <section className="space-y-4">
@@ -399,6 +584,13 @@ export function CheckoutForm({
           <p className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">
             {state.message}
           </p>
+        ) : null}
+
+        {!quote ? (
+          <p className="text-xs text-muted">Check your pincode to see delivery and the total.</p>
+        ) : null}
+        {needsOtp && !otpVerified ? (
+          <p className="text-xs text-muted">Verify your phone to place this COD order.</p>
         ) : null}
 
         <Button type="submit" fullWidth size="lg" isLoading={isPending} disabled={submitDisabled}>

@@ -13,6 +13,7 @@ import {
   quoteCart,
   type CheckoutQuote,
 } from "./service";
+import { requestCodOtp, verifyCodOtp } from "./cod-otp-service";
 import type { PaymentMethodOption } from "./lib/quote";
 
 const quoteSchema = z.object({
@@ -59,6 +60,59 @@ const placeOrderSchema = z.object({
   checkoutKey: z.string().uuid(),
 });
 
+const phoneSchema = z.string().trim().regex(/^[6-9]\d{9}$/);
+const sendOtpSchema = z.object({
+  phone: phoneSchema,
+  pincode: z.string().trim().regex(/^\d{6}$/),
+});
+const verifyOtpSchema = z.object({
+  phone: phoneSchema,
+  code: z.string().trim().regex(/^\d{6}$/),
+});
+
+export type CodOtpActionResult =
+  | { ok: true; devCode?: string }
+  | { ok: false; error: string; attemptsRemaining?: number };
+
+export async function sendCodOtpAction(input: {
+  phone: string;
+  pincode: string;
+}): Promise<CodOtpActionResult> {
+  const parsed = sendOtpSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "INVALID_PHONE" };
+
+  const token = (await cookies()).get(CART_COOKIE)?.value;
+  if (!token) return { ok: false, error: "EMPTY_CART" };
+
+  const quoteResult = await quoteCart({
+    token,
+    pincode: parsed.data.pincode,
+    paymentMethod: "COD",
+  });
+  if (!quoteResult.ok) return { ok: false, error: quoteResult.error };
+  if (!quoteResult.quote.codAvailable) return { ok: false, error: "COD_UNAVAILABLE" };
+  if (!quoteResult.quote.codOtpRequired) return { ok: false, error: "OTP_NOT_REQUIRED" };
+
+  return requestCodOtp({ token, phone: parsed.data.phone });
+}
+
+export async function verifyCodOtpAction(input: {
+  phone: string;
+  code: string;
+}): Promise<CodOtpActionResult> {
+  const parsed = verifyOtpSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "OTP_INVALID" };
+
+  const token = (await cookies()).get(CART_COOKIE)?.value;
+  if (!token) return { ok: false, error: "EMPTY_CART" };
+
+  return verifyCodOtp({
+    token,
+    phone: parsed.data.phone,
+    code: parsed.data.code,
+  });
+}
+
 export type PlaceOrderState = {
   status: "idle" | "error";
   message?: string;
@@ -71,6 +125,7 @@ const errorMessages: Record<string, string> = {
   NOT_SERVICEABLE: "We don't deliver to this pincode yet.",
   COD_UNAVAILABLE: "Cash on Delivery isn't available for this order.",
   CART_CHANGED: "Your cart changed. Please review it and try again.",
+  OTP_REQUIRED: "Verify your phone number before placing this COD order.",
   ORDER_FAILED: "We couldn't place the order. Please try again.",
 };
 

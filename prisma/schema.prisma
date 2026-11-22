@@ -666,6 +666,23 @@ model CodRule {
   updatedAt   DateTime @updatedAt
 }
 
+model CodOtp {
+  id         String    @id @default(cuid())
+  phone      String
+  cartHash   String
+  codeHash   String
+  salt       String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  verifiedAt DateTime?
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, cartHash, createdAt])
+  @@index([cartHash, createdAt])
+  @@index([createdAt])
+}
+
 model PaymentMethodConfig {
   id        String   @id @default(cuid())
   provider  String   @unique

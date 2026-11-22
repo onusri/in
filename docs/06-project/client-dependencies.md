@@ -18,7 +18,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | C-02 | Domain — **none yet** (`D-022`): choose/register a domain, then DNS control; developer assists | Before M6 | Yes |
 | C-03 | Account ownership — **decided**: client owns Vercel/Neon/ImageKit/ZeptoMail/Razorpay/SMS; developer has delegated access (`D-015`) | M1 | No |
 | C-04 | GSTIN + registered business details for invoices | M3 | Yes |
-| C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | No (email fallback) |
+| C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — production COD OTP** (dev OTP works locally) |
 | C-06 | Email domain DNS (SPF/DKIM/DMARC) for transactional mail | M1 | No |
 | C-21 | **Zoho Mail** mailbox (support@/orders@) + **ZeptoMail** account (`D-036`) | M1 | No |
 

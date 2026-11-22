@@ -35,7 +35,7 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 | FR-CHK-04 | Guest checkout allowed | Must | PROPOSED |
 | FR-CHK-05 | Address entry with pincode validation | Must | CONFIRMED |
 | FR-CHK-06 | Razorpay payment (UPI/cards/netbanking) | Must | CONFIRMED |
-| FR-CHK-07 | Cash on Delivery with serviceability check | Must | CONFIRMED |
+| FR-CHK-07 | Cash on Delivery with serviceability check, ₹10,000 cap, and OTP confirmation | Must | CONFIRMED |
 | FR-CHK-08 | Order confirmation page + email | Must | CONFIRMED |
 | FR-CHK-09 | GST-compliant invoice generation | Must | CONFIRMED |
 | FR-CHK-10 | Abandoned-cart recovery email | Could | PROPOSED |

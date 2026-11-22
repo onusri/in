@@ -20,7 +20,7 @@ ownership, browser auth, KYC, DNS, or secrets.
 | ImageKit | ❌ Not created | Client | Phase 2 (media) | Free tier |
 | Razorpay | ❌ Not created | Client | Phase 3 (KYC) | Start KYC early |
 | Zoho Mail + ZeptoMail | ❌ Not created | Client | Phase 3 (email) | DNS/SPF/DKIM/DMARC |
-| MSG91 + DLT | ❌ Not created | Client | Phase 3 (OTP) | DLT takes time |
+| MSG91 + DLT | ❌ Not created | Client | Phase 3 (OTP) | DLT takes time; COD OTP is dev-only until connected |
 | Sentry | ❌ Not created | Client | Phase 4/6 | Free tier |
 | Domain | ❌ Not registered | Client | M6 | `D-022` |
 | Docker / local Postgres | Not needed | — | — | Neon replaces local DB |
