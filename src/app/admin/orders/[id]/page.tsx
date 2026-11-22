@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
 import { OrderActions } from "@/features/admin/components/order-actions";
-import { OrderStatusBadge } from "@/features/admin/components/order-status-badge";
+import { OrderStatusBadge } from "@/components/common/order-status-badge";
 import { requireAdmin } from "@/features/admin/auth";
 import { getAdminOrderById } from "@/features/admin/queries";
 import { formatInr } from "@/lib/money";

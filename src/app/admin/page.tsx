@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { OrderStatusBadge } from "@/features/admin/components/order-status-badge";
+import { OrderStatusBadge } from "@/components/common/order-status-badge";
 import { requireAdmin } from "@/features/admin/auth";
 import { getDashboardData } from "@/features/admin/queries";
 import { formatInr } from "@/lib/money";

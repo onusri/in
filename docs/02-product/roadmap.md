@@ -32,7 +32,7 @@ assume the flexible, focused schedule from the kickoff (see `docs/06-project/tim
 **Includes:** cart, coupon, address/pincode, shipping calc, Razorpay + COD, webhooks, order creation, GST invoice, confirmation emails.
 **Exit criteria:** sandbox Razorpay + COD order end-to-end; invoice correct; webhook idempotent; e2e checkout test green.
 
-## Phase 4 — Accounts & admin (IN PROGRESS — admin orders built)
+## Phase 4 — Accounts & admin (IN PROGRESS — admin orders + customer account built)
 
 **Goal:** Customers self-serve; owner operates.
 **Includes:** accounts, order history/tracking, wishlist, admin products/inventory/orders/categories, design-request inbox.

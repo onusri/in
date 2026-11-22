@@ -2,7 +2,9 @@ import { Heart, ShoppingBag, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getWishlistCount } from "@/features/accounts/queries";
 import { getCartCount } from "@/features/cart/queries";
+import { auth } from "@/lib/auth";
 
 import { MobileMenu } from "./mobile-menu";
 
@@ -30,7 +32,9 @@ const utilityLinks = [
 ];
 
 export async function SiteHeader() {
+  const session = await auth();
   const cartCount = await getCartCount();
+  const wishlistCount = session?.user?.id ? await getWishlistCount(session.user.id) : 0;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
@@ -97,11 +101,16 @@ export async function SiteHeader() {
             <User className="size-5" />
           </Link>
           <Link
-            href="/account"
-            aria-label="Wishlist"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+            href="/account/wishlist"
+            aria-label={`Wishlist (${wishlistCount} items)`}
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
           >
             <Heart className="size-5" />
+            {wishlistCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-bg">
+                {wishlistCount > 99 ? "99+" : wishlistCount}
+              </span>
+            ) : null}
           </Link>
           <Link
             href="/cart"

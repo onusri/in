@@ -65,4 +65,5 @@ Use these consistently at the top of any document:
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, idempotent order, stock lock (`D-065`); Razorpay next
 - Admin: **order management built** — dashboard, orders, statuses, packing slip (`D-067`)
+- Accounts: **order history/tracking, wishlist, profile built** (`D-068`); saved addresses/editing next
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

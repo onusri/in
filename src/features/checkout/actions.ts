@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { CART_COOKIE } from "@/features/cart/queries";
+import { auth } from "@/lib/auth";
 
 import {
   createCodOrder,
@@ -109,7 +110,11 @@ export async function placeOrderAction(
   const token = store.get(CART_COOKIE)?.value;
   if (!token) return { status: "error", message: "Your cart is empty." };
 
-  const result = await createCodOrder({ token, input: parsed.data });
+  const session = await auth();
+  const result = await createCodOrder({
+    token,
+    input: { ...parsed.data, customerId: session?.user?.id },
+  });
 
   if (!result.ok) {
     return {

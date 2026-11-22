@@ -79,6 +79,8 @@ change**, not a phase.
 - Flag repeat-cancellation customers; high-value COD may require prepayment.
 - Order creation is server-authoritative, **idempotent** (`checkoutKey`), and decrements stock under a
   row lock; confirmation pages are `noindex`.
+- Customer order pages are scoped by `customerId`; cross-customer access returns **404** (IDOR).
+  Wishlist mutations require auth.
 
 ## Input & data protection
 

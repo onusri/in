@@ -49,6 +49,7 @@ export type PlaceOrderInput = {
   pincode: string;
   paymentMethod: PaymentMethodOption;
   checkoutKey: string;
+  customerId?: string;
 };
 
 export type PlaceOrderResult = { ok: true; orderId: string } | { ok: false; error: string };
@@ -205,6 +206,7 @@ export async function createCodOrder({
         data: {
           orderNumber: generateOrderNumber(),
           checkoutKey: input.checkoutKey,
+          customerId: input.customerId ?? null,
           status: OrderStatus.CONFIRMED,
           paymentMethod: PaymentMethod.COD,
           subtotalPaise,
