@@ -61,4 +61,5 @@ Use these consistently at the top of any document:
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Auth: **dev OTP scaffold** (`D-061`); production OTP pending
+- Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

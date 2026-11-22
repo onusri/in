@@ -20,7 +20,7 @@ assume the flexible, focused schedule from the kickoff (see `docs/06-project/tim
 **Includes:** repo + tooling, CI, Prisma schema, DB, auth scaffold, design system + layout, seeded sample data, environment setup, deploy pipeline to preview.
 **Exit criteria:** preview URL renders home + placeholder catalogue; auth login works; CI green; schema reviewed.
 
-## Phase 2 — Catalogue
+## Phase 2 — Catalogue (IN PROGRESS — core built)
 
 **Goal:** Shoppers can find and understand products.
 **Includes:** category/collection listing, filters/sort, PDP, variants, size guides, images/zoom, SEO metadata + structured data.

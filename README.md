@@ -2,10 +2,9 @@
 
 Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditional outfit design.
 
-> **Status: PHASE 1 — Foundation in progress.**
-> Discovery is complete, the proposal is approved (`D-029`), and Phase 1 has started (`D-058`).
-> Brand colours, logo, and font are received; product photography, SKU data, and the GST table are
-> deferred to later phases. Photography is **not** a Phase 1 blocker.
+> **Status: PHASE 2 — Catalogue in progress.**
+> Phase 1 foundation is complete (Neon, auth, design tokens). The storefront catalogue is built
+> with **CC0/public-domain placeholder imagery** until client photography arrives.
 
 ---
 

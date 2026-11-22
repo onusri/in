@@ -1,0 +1,29 @@
+# Placeholder Image Credits
+
+**Status:** PLACEHOLDER — visual testing only
+**Last updated:** 2026-11-22
+
+**These are not client photographs.** They are CC0 / public-domain images used to test the
+storefront visually before the client's photography arrives. Replace them before launch.
+
+| File | Source | Licence |
+|---|---|---|
+| `products/earrings-kundan-jhumka.jpg` | Rawpixel via Openverse — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2FpYzE5MDg1Ni1pbWFnZS5qcGc.jpg | CC0 |
+| `products/bangles-polki-set.jpg` | Rawpixel via Openverse — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMzE1LWltYWdlLmpwZw.jpg | CC0 |
+| `products/bangle-gold-single.jpg` | Rawpixel via Openverse — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMjE2LWltYWdlLmpwZw.jpg | CC0 |
+| `products/necklace-kundan-set.jpg` | Flickr (Portfolio Oct 2016) — https://live.staticflickr.com/5619/30291168746_bd767b4555_b.jpg | PDM |
+| `products/lehenga-blue-embroidered.jpg` | Flickr (ZC-FP04) — https://live.staticflickr.com/5593/31015877920_5e060995f5_b.jpg | PDM |
+| `products/lehenga-banarasi-red.jpg` | Flickr (ZC-FP01) — https://live.staticflickr.com/5347/31015766870_2ceaee722e_b.jpg | PDM |
+| `products/lehenga-black-chanderi.jpg` | Flickr (ZC-FP05) — https://live.staticflickr.com/5568/31240943862_f365e099c2_b.jpg | PDM |
+| `products/lehenga-emerald.jpg` | Flickr (ZC-FP02) — https://live.staticflickr.com/5449/31348730066_3063c17516_b.jpg | PDM |
+| `products/bridal-red-detail.jpg` | pd.w.org — https://pd.w.org/2022/11/68063876939131634.69290872-2048x1365.jpg | CC0 |
+| `lookbook/bridal-hero.jpg` | Crop of `bridal-red-detail` source above | CC0 |
+| `lookbook/earrings-market.jpg` | pd.w.org — https://pd.w.org/2025/10/71468eb73fe3b7a59.80745187-1536x2048.jpg | CC0 |
+| `lookbook/lehenga-blue.jpg` | Crop of `lehenga-blue-embroidered` source above | PDM |
+| `placeholder.svg` | Generated in-repo | — |
+
+## Rules
+
+- Placeholder only — **replace with client photography before launch**.
+- CC0/PDM require no attribution, but provenance is recorded here.
+- If any image is swapped for a CC BY / BY-SA image, add attribution and a visible credit.
