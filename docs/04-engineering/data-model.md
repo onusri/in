@@ -1,0 +1,208 @@
+# Data Model
+
+**Status:** CONFIRMED — variant model (`D-040`), inventory (`D-041`), returns (`D-042`)
+**Last updated:** 2026-11-20
+
+Relational model (PostgreSQL + Prisma). IDs are `cuid`/`uuid`. All tables have `createdAt`/`updatedAt`.
+Soft-delete (`deletedAt`) on catalog/content entities to protect order history references.
+
+---
+
+## Principles
+
+- **Postgres + Prisma**, foreign keys enforced, migrations via Prisma Migrate.
+- **Money as integer paise** — never floats.
+- **Immutable snapshots** on orders/invoices (product, price, address, tax).
+- **Server-authoritative totals** — recompute at order creation.
+- **Transactions** for order creation + stock changes (no oversell).
+- **Audit** order status changes and settings changes.
+- **Soft delete** catalog/content; orders are archived via status, never hard-deleted.
+- **Idempotency** for payment webhooks.
+
+## Entity relationship (high level)
+
+```
+Category 1─* Product 1─* ProductImage
+Product 1─* ProductOption 1─* ProductOptionValue
+Product 1─* ProductVariant *─* ProductOptionValue   (via VariantOptionValue)
+ProductVariant 1─1 Inventory
+Product *─* Collection  (via ProductCollection)
+Product 1─* Review
+Category 1─* SizeGuide
+
+Customer 1─* Address
+Customer 1─* Cart 1─* CartItem *─1 ProductVariant
+Customer 1─* Order 1─* OrderItem
+Order 1─* OrderEvent
+Order 1─1 Payment 1─* Refund
+Order 1─1 Shipment
+Order 1─1 Invoice
+Order *─1 Coupon 1─* CouponRedemption
+Payment 1─* PaymentWebhookEvent
+
+Customer 1─* WishlistItem *─1 Product
+
+BlogPost · LookbookItem · Page · DesignRequest
+Setting · SettingAudit · TaxRate · ShippingZone/ShippingRate · CodRule
+PaymentMethodConfig · MenuItem · Banner/HomeSection · EmailTemplate · FeatureFlag
+```
+
+---
+
+## Catalog
+
+### Category / Collection
+- `Category`: id, name, slug (unique), parentId (nullable), description, image, seo*, sortOrder, isActive, deletedAt.
+- `Collection`: id, name, slug (unique), description, heroImage, isFeatured, startsAt/endsAt, isActive, deletedAt.
+- `ProductCollection`: productId, collectionId (composite PK).
+
+### Product
+- id, title, slug (unique), description (rich), shortDescription
+- `categoryId` (FK), status (`DRAFT|PUBLISHED|ARCHIVED`)
+- `productType`: `JEWELLERY | OUTFIT`
+- brand/material/occasion (enum set or tags)
+- seoTitle, seoDescription, ogImage
+- `isFeatured`, `isMadeToOrder`, `leadTimeDays`
+- deletedAt, timestamps
+- Indexes: slug (unique), status, categoryId; trigram on title/description for search.
+
+### ProductOption → ProductOptionValue → Variant (`D-040`)
+Normalised options keep variants flexible across product types (Size/Length/Metal/Stone).
+
+- `ProductOption`: id, productId, name (e.g. "Size", "Metal"), position.
+- `ProductOptionValue`: id, optionId, value (e.g. "M", "Gold"), position.
+- `ProductVariant`: id, productId, sku (unique), pricePaise, compareAtPricePaise, weightGrams, barcode, isActive.
+- `VariantOptionValue`: variantId + optionValueId (composite unique) — defines the variant.
+- Variant label is derived from its option values (e.g. "M / Gold / Kundan").
+- Filtering queries option values directly; adding a new attribute = data, not schema.
+
+### Inventory (`D-041`)
+- `Inventory`: variantId (PK, 1–1), quantity, reserved, lowStockThreshold, updatedAt.
+- Available = `quantity − reserved`. Decrement/reserve inside the order transaction.
+- Low-stock alerts read `quantity ≤ lowStockThreshold`.
+
+### ProductImage
+- id, productId, `filePath` (ImageKit), url, alt, width, height, position, isPrimary.
+
+### SizeGuide
+- id, name, categoryId (nullable), unit (`IN|CM`), rows (JSON table), notes.
+
+### Review
+- id, productId, customerId (nullable), rating (1–5), title, body, isApproved, createdAt.
+
+---
+
+## Cart
+
+- `Cart`: id, customerId (nullable), token (unique, for guests), updatedAt.
+- `CartItem`: id, cartId, variantId, quantity; unique(cartId, variantId).
+- Guest cart keyed by cookie token; merged into the customer cart on login.
+
+---
+
+## Commerce
+
+### Customer / AdminUser / Address
+- `Customer`: id, phone (unique, nullable), email (unique, nullable), name, emailVerified.
+- `AdminUser`: id, email (unique), name, role (`OWNER|STAFF`), isActive.
+- `Address`: id, customerId, name, phone, line1, line2, city, state, pincode, country (IN), isDefault.
+
+### Order
+- id, `orderNumber` (unique), customerId (nullable = guest), status, paymentMethod
+- amounts (paise): subtotal, discount, shipping, tax, total; currency (INR)
+- couponId (nullable)
+- **shipping/billing address snapshots** (JSON, immutable)
+- `reservationExpiresAt` (nullable, stock hold), notes, placedAt, cancelledAt, deletedAt (admin archive)
+- Indexes: orderNumber, customerId, status, createdAt, pincode.
+
+### OrderItem
+- id, orderId, variantId/productId (nullable), **snapshots**: title, variantLabel, sku, imageUrl,
+  `unitPricePaise`, `taxRatePct`, `hsn`, quantity, `lineTotalPaise`.
+- Snapshots keep historical invoices correct even after products change.
+
+### OrderEvent (audit / tracking timeline)
+- id, orderId, type (`PLACED|CONFIRMED|PACKED|SHIPPED|DELIVERED|CANCELLED|RETURNED|REFUNDED|NOTE`),
+  message, actorId, createdAt.
+
+### Payment / Refund
+- `Payment`: id, orderId (1–1), provider (`razorpay`), providerOrderId, providerPaymentId, status
+  (`CREATED|PAID|FAILED|REFUNDED`), amountPaise, method, createdAt.
+- `Refund`: id, orderId, paymentId, amountPaise, reason, providerRefundId, status, createdAt.
+
+### PaymentWebhookEvent (idempotency)
+- id, provider, `providerEventId` (unique), type, payload (JSON), processedAt, createdAt.
+- Dedupes retries; authoritative fallback for payment status.
+
+### Shipment
+- id, orderId (1–1), courier, awb, trackingUrl, status (`PENDING|IN_TRANSIT|DELIVERED|RTO`),
+  shippedAt, deliveredAt.
+
+### Invoice
+- id, orderId (1–1), `invoiceNumber` (unique, sequential), gstin, taxSummary (JSON), pdfUrl, issuedAt.
+
+### Coupon / CouponRedemption
+- `Coupon`: id, code (unique, case-insensitive), type (`FLAT|PERCENT`), value, minOrderPaise,
+  maxDiscountPaise, startsAt, endsAt, usageLimit, usedCount, isActive.
+- `CouponRedemption`: id, couponId, orderId, customerId, amountPaise; unique(couponId, orderId).
+
+### Returns (v1 — `D-042`)
+- Admin-managed: mark order `RETURNED`/`REFUNDED`, record a `Refund`, and note the reason in
+  `OrderEvent`. **No self-service return portal or Return entity in v1.**
+
+---
+
+## Accounts
+
+- `WishlistItem`: id, customerId, productId, createdAt; unique(customerId, productId).
+  Guest wishlist is client-side and merged on login.
+- Auth: OTP-first (`D-010`); Auth.js session tables as required by the chosen adapter.
+
+---
+
+## Content
+
+- `BlogPost`: id, title, slug, excerpt, coverImage, body, category, seo*, status, publishedAt.
+- `LookbookItem`: id, title, image, caption, productLinks[], position.
+- `Page` / `LegalPage`: id, slug, title, body, seo*, status, updatedAt.
+- `DesignRequest`: id, customerId (nullable), name, phone, email, occasion, budgetRange, description,
+  imageUrls[], status (`NEW|CONTACTED|QUOTED|WON|LOST`), notes, createdAt.
+
+---
+
+## Configuration & settings (`D-031`)
+
+Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `TaxRate`,
+`ShippingZone`/`ShippingRate`, `CodRule`, `PaymentMethodConfig`, `MenuItem`, `Banner`/`HomeSection`,
+`Page`, `EmailTemplate`, `FeatureFlag`, `SettingAudit`. See `configuration.md`. Secrets never stored here.
+
+---
+
+## Enums (canonical)
+
+- `OrderStatus`: PENDING, CONFIRMED, PACKED, SHIPPED, DELIVERED, CANCELLED, RETURNED, REFUNDED
+- `PaymentMethod`: RAZORPAY, COD
+- `PaymentStatus`: CREATED, PAID, FAILED, REFUNDED
+- `ProductStatus`: DRAFT, PUBLISHED, ARCHIVED
+- `ProductType`: JEWELLERY, OUTFIT
+- `AdminRole`: OWNER, STAFF
+- `ShipmentStatus`: PENDING, IN_TRANSIT, DELIVERED, RTO
+- `CouponType`: FLAT, PERCENT
+- `DesignRequestStatus`: NEW, CONTACTED, QUOTED, WON, LOST
+
+---
+
+## Constraints & indexes
+
+- **Unique:** slugs, SKUs, orderNumber, invoiceNumber, coupon code (ci), cart token, providerEventId,
+  (cartId, variantId), (customerId, productId) wishlist, (couponId, orderId).
+- **Index:** status, createdAt, customerId, categoryId, variantId, pincode, providerPaymentId.
+- **FK behaviour:** restrict on referenced catalog rows; soft-delete instead of cascade for history.
+
+## Rules
+
+- Money in integer paise; format INR at the UI edge.
+- Snapshots immutable after placement.
+- Stock decrement/reservation inside the order transaction; COD policy per `D-024`.
+- Webhooks idempotent via `PaymentWebhookEvent`.
+- Every order status change writes an `OrderEvent`.
+- No secrets in any config table.

@@ -1,0 +1,21 @@
+# Normalise line endings so scripts (e.g. git hooks) work cross-platform.
+* text=auto
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary

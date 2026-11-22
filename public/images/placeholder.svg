@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Product image coming soon">
+  <rect width="800" height="1000" fill="#FAF7F0"/>
+  <rect x="40" y="40" width="720" height="920" fill="none" stroke="#E3DFD2" stroke-width="2"/>
+  <text x="400" y="490" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" letter-spacing="6" fill="#151E0D">ONUSRI</text>
+  <text x="400" y="545" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#454B3E">Image coming soon</text>
+</svg>

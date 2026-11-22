@@ -1,0 +1,117 @@
+# Brand Guidelines
+
+**Status:** DRAFT — colours + logo + font received (`D-049`/`D-050`/`D-056`); designer vector, SVG lockup/icon-only, photography pending (`D-019`, Q-006)
+**Last updated:** 2026-11-21
+
+These guidelines define how Onusri presents itself. Values marked **[TBD]** are placeholders
+until the client supplies the remaining brand kit. Once finalised, this document is the authority
+for all visual and verbal brand decisions.
+
+---
+
+## 1. Brand essence
+
+- **Personality:** timeless, confident, warm, crafted, Indian-rooted but contemporary.
+- **Feeling:** "heirloom modern" — heritage materials, clean presentation.
+- **Promise:** pieces worth passing down, made personal.
+
+## 2. Logo
+
+- **Received:** `client/Onusri-logo.png` (white Didone wordmark, transparent) and `client/Onusri.png`
+  (lockup: ornate gold/red icon + wordmark on dark olive).
+- **SVG wordmark received:** `client/Onusri-logo.svg` (auto-traced, olive background). Derived
+  transparent variants: `onusri-wordmark-mono.svg` (`currentColor`), `-olive.svg`, `-white.svg`,
+  each with a proper `viewBox` (`D-055`). Prefer the designer's original vector when available.
+- **Favicon set received:** `client/favicon/` — `favicon.ico`, `favicon-96x96.png`, `favicon.svg`.
+  The `.svg` is a **~563KB raster-wrapped** file (not true vector) — do not ship as-is; use the
+  ICO/PNG for now. A **simplified small-size mark (monogram "O")** will be used for 16–32px tabs;
+  the ornate icon is for 96px+/social (`D-054`). See `brand-assets.md`.
+- **Lockup:** horizontal icon + wordmark (received); stacked and icon-only versions needed.
+- **Icon:** gold-glitter square, red ring, Kundan-style necklace — needs a **simplified small-size /
+  favicon** version (the detail won't read at 32px).
+- **Clear space:** at least the wordmark cap height on all sides.
+- **Minimum size:** wordmark ≥ 24px digital; icon-only needs a simplified mark below 48px.
+- **Backgrounds:** white wordmark on olive/dark (received); an **olive/dark wordmark on light** is
+  needed. Never stretch, recolour, or add effects.
+- **Files needed:** SVG (wordmark, lockup, icon-only), dark wordmark, favicon/OG set, monochrome.
+- The wordmark is a **decorative serif**; display type uses **Cinzel Decorative** (the brand font, `D-056`).
+
+## 3. Colour
+
+> Client supplied the two banner colours; the logo confirms olive/red with gold. The derived
+> **modern scales** below are our refinement (accessible across UI). Remaining kit items pending
+> (`D-019`). Implementation must use **semantic tokens**; never raw hex in components.
+
+| Role | Value | Notes |
+|---|---|---|
+| Brand / olive | `#151E0D` (olive-900) | Identity, nav, footer, strong headings |
+| Brand hover | `#1D2913` | |
+| Action red (refined) | `#B90D16` (red-700) | Primary CTA, links, focus; AA with white |
+| Action hover | `#A00810` | |
+| Highlight red (client) | `#ED090C` (red-500) | Sale/badges, sparingly; large text only |
+| Brass (supporting) | `#B08D57` (brass-500) | Fine dividers, small icons, premium labels |
+| Brass soft | `#D9C39A` (brass-300) | Soft borders/labels |
+| Background (bone) | `#FAF7F0` | Page background |
+| Surface | `#FFFFFF` | Cards, sheets |
+| Ink / text | `#14180F` | Primary text |
+| Muted text | `#454B3E` | Secondary text |
+| Border | `#E3DFD2` | Dividers, inputs |
+| On brand / on red | `#FAF7F0` / `#FFFFFF` | Text on olive / red |
+| Success / warning / danger | `#2F6B3A` / `#B26A00` / `#9F1D1D` | Semantic |
+
+**Scales**
+
+- **Olive:** 950 `#0B1007` · 900 `#151E0D` · 800 `#1D2913` · 700 `#28361B` · 600 `#374A25` · 500 `#4C6234` · 400 `#6E8A50` · 300 `#9DB681` · 200 `#C7D6B7` · 100 `#E6EDDD` · 50 `#F4F7EF`
+- **Red:** 950 `#4A0407` · 900 `#7A060C` · 800 `#A00810` · 700 `#B90D16` · 600 `#D4141C` · 500 `#ED090C` · 400 `#F2454B` · 300 `#F78A8E` · 200 `#FBC6C8` · 100 `#FDE7E8`
+- **Brass:** 700 `#8A6B3F` · 600 `#9C7A49` · 500 `#B08D57` · 400 `#C4A574` · 300 `#D9C39A` · 200 `#E8D9BE` · 100 `#F3EADB`
+- **Neutral:** bone-50 `#FAF7F0` · bone-100 `#F3EFE4` · white `#FFFFFF` · ink-900 `#14180F` · ink-600 `#454B3E` · border `#E3DFD2`
+
+**Rules**
+- Ratio **60/30/10:** bone/white surfaces · olive text/furniture · red actions/highlights. Brass
+  lives inside the ~10% accent budget, used sparingly.
+- **Red is action/emphasis**, not large fills or body text. One primary red action per screen.
+- Use refined red `#B90D16` for buttons/links; reserve `#ED090C` for sale badges and large emphasis.
+- **Brass is fine detail only** — dividers, small icons, premium labels. Never CTAs or body text.
+- Avoid pure `#ED090C` for small text on white (≈4.5:1 borderline). Verify AA before sign-off.
+
+## 4. Typography
+
+- **Display / headings:** **Cinzel Decorative** — the client brand font (SIL OFL, free); use for the wordmark, hero, and short display headings (`D-056`); self-hosted.
+- **Body / UI:** **Inter** — highly legible sans.
+- **Numeric/prices:** clear, tabular where aligned; use Indian number formatting (₹1,25,000).
+- **Scale:** defined once in `theme-instructions.md` (type scale tokens).
+- **Delivery:** **self-hosted** `.woff2` files via `next/font/local`, with the licence file; **no external font CDN**.
+
+## 5. Imagery & photography
+
+- High-resolution, natural light, warm neutral backgrounds; show **texture and detail** (metal, stones, weave).
+- Model shots for outfits; macro shots for jewellery; consistent colour grading.
+- Every product needs: hero, 3–5 angles, detail macro, on-model/scale shot, and a **colour-accurate** representation.
+- Aspect ratios: product 4:5 (primary), hero 16:9 / 3:2; preserve consistent crop behaviour.
+- Alt text required for every image (accessibility + SEO).
+
+## 6. Motion & sound
+
+- Restrained, elegant transitions (fades, gentle image zoom). No autoplay sound.
+- Respect `prefers-reduced-motion`.
+
+## 7. Voice & tone
+
+- Warm, assured, slightly poetic but never flowery to the point of vagueness.
+- Precise on facts (materials, sizes, delivery, care). See `content-style-guide.md`.
+- Speak to the customer as "you"; refer to the brand as "Onusri".
+
+## 8. Application checklist (per surface)
+
+- Logo correct variant + clear space
+- Only tokenised colours and type styles used
+- Imagery meets the photography spec
+- Voice consistent with `content-style-guide.md`
+- AA contrast verified
+
+---
+
+## Sign-off
+
+Brand guidelines are CONFIRMED only after the client approves the full brand kit and this document is
+referenced by a decision entry in `docs/07-decisions/decision-log.md`.

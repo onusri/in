@@ -1,0 +1,54 @@
+#!/bin/sh
+# Onusri secret-scan pre-commit hook (D-013).
+# Blocks commits that stage likely secrets or sensitive files.
+# Intentional bypass only: git commit --no-verify
+set -u
+
+RED=$(printf '\033[31m')
+YEL=$(printf '\033[33m')
+NC=$(printf '\033[0m')
+
+blocked=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+IFS='
+'
+for f in $staged; do
+  case "$f" in
+    *.example|*.sample) : ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|*.jks|id_rsa|id_ed25519)
+      printf '%s[secret-scan] Blocked: %s (sensitive file)%s\n' "$RED" "$f" "$NC"
+      blocked=1
+      continue
+      ;;
+  esac
+
+  if ! git show ":$f" 2>/dev/null | grep -Iq .; then
+    continue
+  fi
+
+  matches=$(git show ":$f" 2>/dev/null | grep -inE \
+    -e 'AKIA[0-9A-Z]{16}' \
+    -e '-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----' \
+    -e 'rzp_(live|test)_[A-Za-z0-9]{14,}' \
+    -e '(sk|pk)_(live|test)_[A-Za-z0-9]{16,}' \
+    -e '(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}' \
+    -e 'xox[baprs]-[A-Za-z0-9-]{10,}' \
+    -e 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}' \
+    -e '(api[_-]?key|secret|password|passwd|access[_-]?token)[[:space:]]*[:=][[:space:]]*["'"'"'][A-Za-z0-9_./+-]{12,}["'"'"']' \
+    || true)
+
+  if [ -n "$matches" ]; then
+    printf '%s[secret-scan] Blocked potential secret(s) in %s:%s\n' "$RED" "$f" "$NC"
+    printf '%s\n' "$matches" | sed 's/^/    /'
+    blocked=1
+  fi
+done
+
+if [ "$blocked" -eq 1 ]; then
+  printf '%sCommit blocked by secret scan (D-013). Remove/rotate the secret. Use --no-verify only with explicit intent.%s\n' "$YEL" "$NC"
+  exit 1
+fi
+
+exit 0

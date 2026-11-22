@@ -1,0 +1,68 @@
+# SEO Plan
+
+**Status:** PROPOSED
+**Last updated:** 2026-11-20
+
+SEO is a primary acquisition channel. Next.js gives SSR/ISR; the plan below ensures products and
+content are fully indexable.
+
+---
+
+## Technical SEO
+
+- **Rendering:** PLP/PDP/blog server-rendered (ISR) — content in HTML, not client-only.
+- **Metadata API:** unique `title`, `description`, `canonical`, Open Graph + Twitter cards per page.
+- **Sitemap:** generated `sitemap.xml` (products, categories, collections, blog, static) via Next `sitemap.ts`; updated on publish.
+- **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/api`.
+- **Canonicals:** self-referencing; filters/sorts canonicalise to base category URL to avoid duplicate content.
+- **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
+- **Slugs:** human-readable, stable (`/product/kundan-choker-pearl-drop`); redirect old→new on change (301).
+- **Headings:** single H1 per page; logical hierarchy.
+- **Images:** descriptive `alt`, meaningful filenames, responsive sizes, lazy below fold.
+- **Performance:** Core Web Vitals in budget (see `performance.md`) — a ranking factor.
+
+## Structured data (JSON-LD)
+
+| Page | Schema |
+|---|---|
+| Product | `Product` (name, image, description, sku, brand, offers incl. price/availability/currency, aggregateRating) |
+| Breadcrumbs | `BreadcrumbList` |
+| Blog article | `Article` |
+| Site | `Organization` + `WebSite` (with SearchAction if search) |
+| Home/FAQ | `FAQPage` where relevant |
+
+Validate with Google Rich Results Test before launch.
+
+## Keyword & content strategy
+
+- **Product/collection pages** target transactional intent ("kundan choker set online", "designer lehenga India").
+- **Blog** targets informational intent (styling guides, "how to choose a bridal set", care guides) linking to collections.
+- **Lookbook** targets brand/aspirational queries and social sharing.
+- One page per intent; no cannibalisation.
+
+## Local / brand SEO
+
+- `Organization` with NAP (name, address, phone) consistent with Google Business Profile (if applicable).
+- Brand name "Onusri" in title templates: `{Page} | Onusri`.
+
+## Off-page / launch
+
+- Submit sitemap to Google Search Console + Bing.
+- Set up GSC property, verify, monitor coverage + Core Web Vitals.
+- Social OG images per product/collection for shareability (WhatsApp/Instagram).
+
+## Measurement
+
+- Search Console: impressions, clicks, CTR, indexing errors.
+- GA4: organic sessions, landing-page conversion.
+- Monthly SEO review in retainer; fix coverage errors within a week.
+
+## Launch SEO checklist
+
+- [ ] Metadata + canonicals on all templates
+- [ ] JSON-LD valid on PDP/blog
+- [ ] Sitemap + robots correct
+- [ ] No `noindex` beyond admin/account/checkout
+- [ ] Redirects for any migrated URLs
+- [ ] GSC/Bing verified, sitemap submitted
+- [ ] 404/500 pages helpful
