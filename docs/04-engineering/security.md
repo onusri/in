@@ -85,6 +85,9 @@ change**, not a phase.
 ## Input & data protection
 
 - Zod validation at every boundary; parameterised queries via Prisma (no raw SQL string interpolation).
+- **Search** uses Prisma's parameterised query builder (never raw SQL); terms are length-capped and
+  LIKE wildcard-stripped. The only raw SQL is the inventory `FOR UPDATE` lock, which uses
+  parameterised template values. Never use `$queryRawUnsafe` with user input.
 - Rich text (product/blog) sanitised on render (allowlist) to prevent stored XSS.
 - File uploads (design request): validate MIME + size, scan/limit, store on ImageKit, never execute.
 - Output encoding; React escapes by default — avoid `dangerouslySetInnerHTML` except sanitised content.

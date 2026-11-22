@@ -2,6 +2,8 @@ import type { Prisma } from "@prisma/client";
 
 import { getDb } from "@/lib/db";
 
+import { normalizeSearchTerm } from "./lib/search";
+
 export type ProductCardData = {
   id: string;
   title: string;
@@ -173,7 +175,7 @@ export async function getNewArrivals(limit = 4) {
 }
 
 export async function searchProducts(query: string, limit = 48): Promise<ProductCardData[]> {
-  const term = query.trim();
+  const term = normalizeSearchTerm(query);
   if (term.length < 2) return [];
 
   const products = await getDb().product.findMany({

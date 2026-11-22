@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
+import { normalizeSearchTerm } from "@/features/catalog/lib/search";
 import { searchProducts } from "@/features/catalog/queries";
 
 export async function generateMetadata({
@@ -12,7 +13,7 @@ export async function generateMetadata({
   searchParams: Promise<{ q?: string }>;
 }): Promise<Metadata> {
   const { q } = await searchParams;
-  const query = typeof q === "string" ? q.trim() : "";
+  const query = normalizeSearchTerm(typeof q === "string" ? q : "");
 
   return {
     title: query ? `Search: ${query}` : "Search",
@@ -33,7 +34,7 @@ export default async function SearchPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const { q } = await searchParams;
-  const query = typeof q === "string" ? q.trim() : "";
+  const query = normalizeSearchTerm(typeof q === "string" ? q : "");
   const products = await searchProducts(query);
 
   return (
