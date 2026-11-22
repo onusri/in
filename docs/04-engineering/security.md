@@ -45,6 +45,9 @@ change**, not a phase.
 ## Authentication & sessions
 
 - Phone/email OTP via Auth.js; OTPs expire (≤5 min), single-use, rate-limited per number/IP.
+- **Dev-only OTP scaffold (`D-061`):** a fixed code (`DEV_OTP_CODE`, default `000000`) is accepted
+  **only when `NODE_ENV !== "production"`**. Production requires real MSG91/email OTP verification;
+  the bypass is disabled in production by code and must never ship enabled.
 - Session cookies: `HttpOnly`, `Secure`, `SameSite=Lax`; reasonable expiry; rotate on privilege change.
 - Admin uses same auth with role `OWNER|STAFF`; **every** admin action re-checks role server-side.
 - Never reveal whether an email/phone exists (neutral responses).

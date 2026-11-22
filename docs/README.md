@@ -60,4 +60,5 @@ Use these consistently at the top of any document:
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
+- Auth: **dev OTP scaffold** (`D-061`); production OTP pending
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)
