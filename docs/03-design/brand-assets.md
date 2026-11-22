@@ -14,8 +14,7 @@ What we've received, what we derived, where it lives, and what's still needed.
 | Wordmark variants | `client/onusri-wordmark-{mono,olive,white}.svg` | SVG | Transparent, `viewBox`, single fill; mono = `currentColor` |
 | Lockup | `client/Onusri.png` | PNG, 1800×600 | Icon + wordmark on dark olive |
 | Favicon (ICO) | `client/favicon/favicon.ico` | ICO | Ornate icon; usable |
-| Favicon 96 | `client/favicon/favicon-96x96.png` | PNG | Ornate icon |
-| Favicon SVG | `client/favicon/favicon.svg` | ~563KB | Raster-wrapped — do **not** ship |
+| Favicon set (client) | `client/favicon/` | 96 PNG, SVG, apple-touch 180, manifest 192/512, webmanifest | Complete set; `favicon.svg` is raster-wrapped (don't ship); generic manifest replaced by ours |
 | Font | **Cinzel Decorative** | SIL OFL | Client brand font (`D-056`); self-host (`D-047`) |
 
 ## Derived production assets (`client/derived/`)
@@ -44,5 +43,5 @@ What we've received, what we derived, where it lives, and what's still needed.
 - Derived assets are **production-usable stopgaps**, generated from the supplied logo; a designer's
   original vector will be cleaner.
 - Never upscale PNGs; prefer SVG. Do not ship the raster-wrapped `favicon.svg`.
-- At Phase 1 copy assets to `public/brand/` and icons/favicons into `app/`; keep `client/` as the source.
-- Font files will live in `src/fonts/` with the OFL licence.
+- Assets are in place: `public/brand/`, `public/icons/`, and `src/app/` (favicon, apple-icon, opengraph).
+- Fonts live in `src/fonts/` with the OFL licences (Cinzel Decorative + Inter).

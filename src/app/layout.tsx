@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Onusri",
   },
   description: "Jewellery and traditional outfits, crafted in India.",
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
