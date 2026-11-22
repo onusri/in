@@ -1,0 +1,14 @@
+import { NextResponse } from "next/server";
+
+import { getDb } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    await getDb().$queryRaw`SELECT 1`;
+    return NextResponse.json({ ok: true, service: "onusri-api", db: "up" });
+  } catch {
+    return NextResponse.json({ ok: false, service: "onusri-api", db: "down" }, { status: 503 });
+  }
+}

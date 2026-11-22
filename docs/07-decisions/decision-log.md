@@ -74,6 +74,7 @@ Source: link to the meeting note, ADR, or requirement that led to it.
 | D-056 | 2026-11-21 | **Display font: Cinzel Decorative** (client brand font; SIL OFL, free) for wordmark/hero/short display; body **Inter**; self-hosted (`D-047`). Supersedes `D-052` (Bodoni Moda). | CONFIRMED | Client named the brand font; it is free/OFL | — | `03-design/brand-guidelines.md`; `08-meetings/2026-11-21-font-and-assets.md` |
 | D-057 | 2026-11-21 | **Derived brand assets generated** from the supplied logo: transparent wordmark variants; icon 96/180/192/512; monogram favicon 16/32/48/96/180 + valid ICO; OG 1200×630; webmanifest. Designer original still preferred. | CONFIRMED | Client asked us to derive required assets | — | `03-design/brand-assets.md`; `08-meetings/2026-11-21-font-and-assets.md` |
 | D-058 | 2026-11-21 | **Phase 1 Foundation STARTED** — build with seed data and placeholders; photography, SKU data, size charts, GST table, domain deferred to later phases. Client creates Neon; local commits allowed (no push). | CONFIRMED | Client approved starting Phase 1; photography not a Foundation blocker | — | `08-meetings/2026-11-21-phase1-kickoff.md` |
+| D-059 | 2026-11-22 | **Neon Postgres connected:** project `onusri-ecommerce` (PG 18, aws-ap-southeast-1, branch `production`); `neon deploy` pulled env to `.env.local`; Prisma pooled `DATABASE_URL` + direct `DIRECT_URL`; migration applied; seed verified; `/api/health` DB up. | CONFIRMED | Phase 1 database provisioned and verified end-to-end | — | `08-meetings/2026-11-22-neon-setup.md` |
 
 ---
 

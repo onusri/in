@@ -66,7 +66,7 @@ truth. Do not duplicate detail here; add a row and link.
 | Concern | Service / tool | Doc |
 |---|---|---|
 | App hosting | **Vercel** (preview + production) | `deployment.md` |
-| Database hosting | **Neon** (branches, PITR) | `deployment.md` |
+| Database hosting | **Neon** (provisioned: PG 18, Singapore) | `deployment.md` |
 | Source control | **GitHub** | `coding-standards.md` |
 | CI/CD | **GitHub Actions** | `testing.md` |
 | DNS / TLS | Registrar DNS + Vercel TLS | `deployment.md` |

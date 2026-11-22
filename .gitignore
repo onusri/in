@@ -32,6 +32,9 @@ prisma/*.db-journal
 prisma/dev.db*
 src/generated/prisma/
 
+# Neon CLI local context
+.neon
+
 # Environment & secrets (never commit)
 .env
 .env.*
@@ -68,3 +71,4 @@ desktop.ini
 # Build artefacts
 dist/
 build/
+.neon

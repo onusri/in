@@ -23,10 +23,13 @@ NODE_ENV
 APP_URL
 NEXT_PUBLIC_SITE_URL
 
-# Database
-DATABASE_URL
-DIRECT_URL                      # migrations
-NEON_BRANCH (if used)
+# Database (Neon)
+DATABASE_URL                    # pooled (-pooler) — app runtime
+DATABASE_URL_UNPOOLED           # direct — written by `neon deploy`
+DIRECT_URL                      # mirrors DATABASE_URL_UNPOOLED for Prisma migrations
+NEON_BRANCH
+NEON_BRANCH_ID
+NEON_FUNCTION_HOST_SUFFIX
 
 # Auth
 AUTH_SECRET
@@ -65,6 +68,14 @@ Rules:
 - `.env.local` is git-ignored.
 - `config/env.ts` validates presence/shape at boot (Zod).
 - `NEXT_PUBLIC_*` is browser-exposed — never put secrets there.
+
+## Current Neon project (provisioned 2026-11-22)
+
+- Project `onusri-ecommerce`, Postgres **18**, region **aws-ap-southeast-1 (Singapore)**, branch `production` (`D-059`).
+- `neon deploy` pulls `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED`, `NEON_BRANCH`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX` into `.env.local`.
+- Prisma uses pooled `DATABASE_URL` for the app and `DIRECT_URL` (mirror of `DATABASE_URL_UNPOOLED`) for migrations; `prisma.config.ts` loads `.env.local`.
+- Initial migration applied; seed verified; `/api/health` returns `{ ok: true, db: "up" }`.
+- `.neon` (local project/branch context) is git-ignored; `neon.ts` is committed as policy.
 
 ## Secrets management
 

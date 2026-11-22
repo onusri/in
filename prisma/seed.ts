@@ -1,6 +1,9 @@
-import "dotenv/config";
+import { config as loadEnv } from "dotenv";
 
 import { AdminRole, PrismaClient, ProductStatus, ProductType } from "@prisma/client";
+
+loadEnv({ path: ".env.local" });
+loadEnv();
 
 const prisma = new PrismaClient();
 

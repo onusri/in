@@ -17,10 +17,9 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio"
   },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  },
   "dependencies": {
+    "@neon/config": "^1.14.6",
+    "@neon/env": "^2.1.9",
     "@prisma/client": "^6.19.3",
     "dotenv": "^18.0.10",
     "lucide-react": "^1.77.0",
