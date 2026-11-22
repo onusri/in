@@ -52,6 +52,8 @@ change**, not a phase.
 - Admin uses same auth with role `OWNER|STAFF`; **every** admin action re-checks role server-side.
 - **Cart cookie (`D-064`):** opaque random token, httpOnly, SameSite=Lax, Secure on HTTPS, 30-day
   expiry; cart contents and prices are server-authoritative.
+- **OTP-first:** sign-in and sign-up are the same flow; the first verified OTP creates a `Customer`
+  (no passwords stored).
 - Never reveal whether an email/phone exists (neutral responses).
 
 ## Authorization

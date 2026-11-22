@@ -10,6 +10,7 @@ declare module "next-auth" {
 
   interface Session {
     user: {
+      id?: string;
       role?: AppRole;
       phone?: string | null;
     } & DefaultSession["user"];

@@ -44,7 +44,7 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| FR-ACC-01 | Sign up / login via phone OTP and/or email | Must | PROPOSED |
+| FR-ACC-01 | Sign up / login via phone OTP and/or email (auto-creates the account on first verify) | Must | PROPOSED |
 | FR-ACC-02 | View order history and status | Must | CONFIRMED |
 | FR-ACC-03 | Order tracking (status timeline + shipment link) | Must | CONFIRMED |
 | FR-ACC-04 | Wishlist / save for later | Must | CONFIRMED |

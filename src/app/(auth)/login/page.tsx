@@ -42,9 +42,9 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6">
       <div className="space-y-2">
         <p className="font-display text-3xl tracking-[0.12em] text-brand">ONUSRI</p>
-        <h1 className="text-2xl font-semibold text-ink">Sign in</h1>
+        <h1 className="text-2xl font-semibold text-ink">Sign in or create account</h1>
         <p className="text-sm text-muted">
-          Use your phone number or email. We&apos;ll send a one-time code.
+          Enter your phone or email. New to Onusri? We&apos;ll create your account automatically.
         </p>
       </div>
 
