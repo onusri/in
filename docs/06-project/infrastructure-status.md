@@ -1,0 +1,49 @@
+# Infrastructure & Accounts Status
+
+**Status:** LIVING
+**Last updated:** 2026-11-22
+
+Live status of every external resource.
+
+**Policy (`D-060`):** the developer installs CLIs, scaffolds integrations, and provisions where
+authorized. The client owns production accounts (`D-015`). The developer asks only for account
+ownership, browser auth, KYC, DNS, or secrets.
+
+## Current status
+
+| Resource | Status | Owner | Needed by | Notes |
+|---|---|---|---|---|
+| Neon Postgres | ✅ Provisioned | Client | Done | PG 18, Singapore, branch `production` (`D-059`) |
+| Local git repo | ✅ Initialized | Developer | Done | Commits local; no remote yet |
+| GitHub remote | ❌ Not created | Client/Developer | Before CI/preview/push | `gh` not installed; needs auth + owner choice |
+| Vercel | ❌ Not created | Client | Before preview deploy | `vercel` not installed; needs auth |
+| ImageKit | ❌ Not created | Client | Phase 2 (media) | Free tier |
+| Razorpay | ❌ Not created | Client | Phase 3 (KYC) | Start KYC early |
+| Zoho Mail + ZeptoMail | ❌ Not created | Client | Phase 3 (email) | DNS/SPF/DKIM/DMARC |
+| MSG91 + DLT | ❌ Not created | Client | Phase 3 (OTP) | DLT takes time |
+| Sentry | ❌ Not created | Client | Phase 4/6 | Free tier |
+| Domain | ❌ Not registered | Client | M6 | `D-022` |
+| Docker / local Postgres | Not needed | — | — | Neon replaces local DB |
+
+## Who does what
+
+- **I do myself (once authorized):** install CLIs (`gh`, `vercel` via winget), create/link projects,
+  create Neon branches, configure env vars, deploy previews, run migrations, set up CI.
+- **Needs you:** create/own accounts, browser sign-in, KYC, DNS, keys/secrets, domain purchase,
+  access grants.
+
+## When I'll ask you
+
+1. **GitHub remote** — when we want CI, previews, backup, or push. I'll install `gh`, then ask you to
+   authorize and choose the owner (client vs developer).
+2. **Vercel** — when we're ready for a preview deploy. I'll install/link the CLI and ask you to sign in.
+3. **ImageKit** — before catalogue images (Phase 2).
+4. **Razorpay** — start KYC now; needed by Phase 3 (takes days).
+5. **MSG91 + DLT / Zoho** — before OTP/email (Phase 3).
+6. **Domain** — before launch (M6).
+
+## Rules
+
+- No secrets in chat or the repo; `.env.local` and Vercel env only.
+- Client owns production accounts (`D-015`).
+- I proceed locally without blocking on accounts that aren't needed yet.

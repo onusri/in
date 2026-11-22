@@ -6,6 +6,8 @@
 Everything here is the **client's responsibility**. Each item unblocks a specific part of the build.
 Items marked **[BLOCKING]** stop progress or launch.
 
+> Live provisioning status: [`infrastructure-status.md`](infrastructure-status.md).
+
 ---
 
 ## Accounts & access

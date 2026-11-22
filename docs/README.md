@@ -59,4 +59,5 @@ Use these consistently at the top of any document:
 - Phase: **Phase 1 — Foundation in progress** (`D-058`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
+- Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)
