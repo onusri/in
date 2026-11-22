@@ -85,6 +85,8 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 
 - **150–250ms, ease-out**; fades and gentle image zoom; no bouncy or attention-grabbing animation.
 - Respect `prefers-reduced-motion`; **no auto-advancing carousels**.
+- Exception: the hero highlight ribbon runs a slow 50s linear marquee, pauses on hover/focus, and
+  falls back to a static scrollable line under reduced motion (`D-093`).
 
 ## 9. Component language
 

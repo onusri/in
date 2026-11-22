@@ -31,7 +31,7 @@ export async function SiteHeader() {
       <TopBar signedIn={Boolean(session?.user?.id)} announcement={announcement} />
 
       <HeaderSearchProvider>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
           <Link href="/" className="shrink-0" aria-label="Onusri home">
             <Image
               src="/brand/onusri-wordmark-olive.svg"
@@ -43,7 +43,7 @@ export async function SiteHeader() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 text-sm lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-5 text-base font-medium lg:flex" aria-label="Main">
             <ShopMenu />
 
             {utilityLinks.map((item) => (
@@ -57,21 +57,21 @@ export async function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-0.5 sm:gap-1">
+          <div className="flex items-center gap-0.5 sm:gap-1 lg:justify-self-end">
             <HeaderSearchTrigger />
             <Link
               href="/account"
               aria-label="Account"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
             >
-              <User className="size-5" aria-hidden="true" />
+              <User className="size-6" aria-hidden="true" />
             </Link>
             <Link
               href="/account/wishlist"
               aria-label={`Wishlist (${wishlistCount} items)`}
-              className="relative hidden h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30 sm:inline-flex"
+              className="relative hidden h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover sm:inline-flex"
             >
-              <Heart className="size-5" aria-hidden="true" />
+              <Heart className="size-6" aria-hidden="true" />
               {wishlistCount > 0 ? (
                 <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-on-brand">
                   {wishlistCount > 99 ? "99+" : wishlistCount}
@@ -81,9 +81,9 @@ export async function SiteHeader() {
             <Link
               href="/cart"
               aria-label={`Cart (${cartCount} items)`}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
             >
-              <ShoppingBag className="size-5" aria-hidden="true" />
+              <ShoppingBag className="size-6" aria-hidden="true" />
               {cartCount > 0 ? (
                 <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
                   {cartCount > 99 ? "99+" : cartCount}

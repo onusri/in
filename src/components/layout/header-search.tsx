@@ -161,7 +161,7 @@ function HeaderSearchForm({
         aria-label="Close search"
         title="Close search"
         onClick={onClose}
-        className="h-11 w-11 shrink-0 px-0 text-ink hover:bg-brass-soft/30"
+        className="h-11 w-11 shrink-0 px-0 text-ink hover:bg-surface-hover"
       >
         <ArrowLeft className="size-5" aria-hidden="true" />
       </Button>
@@ -180,9 +180,9 @@ export function HeaderSearchTrigger() {
       aria-expanded={open}
       aria-controls="header-search-form"
       onClick={openSearch}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
     >
-      <Search className="size-5" aria-hidden="true" />
+      <Search className="size-6" aria-hidden="true" />
     </button>
   );
 }

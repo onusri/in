@@ -72,6 +72,9 @@
 | UI-28 | Dep | PLP/PDP | Replace placeholder photography with client photos/references when supplied (`D-088`); placeholders stay meanwhile | client + UI | PARTIAL - client hero supplied; product photography pending |
 | UI-29 | Dep | Checkout/copy | Copy states Assam + Northeast; final serviceable pincode list/restriction still pending (`D-086`/C-14) | feature data | DEPENDENCY |
 | UI-30 | Dep | Brand copy | Full page copy deck and Assamese sample catalogue (`D-089`); final SKU data/legal approval pending | client + content | PARTIAL - site copy live; C-08/legal review pending |
+| UI-31 | P2 | Buttons | Secondary (white) hover used a brass tint (`brass-soft/20`) that read green; primary darkens within its own family | `button.tsx`, `globals.css` | DONE - `surface-hover` token; secondary darkens white → warm ivory; error-page link uses the primitive |
+| UI-32 | P2 | Home | Added a single-line hero highlight ribbon (free shipping, COD, returns, brand line) | `app/(storefront)/page.tsx` | DONE - live settings values; olive band with brass-soft icons; seamless slow marquee, pauses on hover/focus; reduced motion static + scrollable; no invented copy |
+| UI-33 | P2 | Header | Nav text (14px, mixed weights) felt undersized; 20px icon glyphs felt light; `justify-between` left the nav off-centre with uneven optical gaps; icon hover used the brass tint | `site-header.tsx`, `shop-menu.tsx`, `header-search.tsx`, `mobile-menu.tsx` | DONE - 16px medium nav, 24px glyphs in 44px targets, true-centre 3-column grid at `lg+`, `surface-hover` icon cells |
 
 ## 4. Execution waves
 

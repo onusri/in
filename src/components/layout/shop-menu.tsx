@@ -20,9 +20,10 @@ const outfits = [
 ];
 
 const collections = [
+  { label: "Festive jewellery", href: "/collections/festive" },
+  { label: "New arrivals", href: "/collections/new-arrivals" },
+  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
   { label: "Bridal", href: "/collections/bridal" },
-  { label: "Kesaxun", href: "/collections/kesaxun" },
-  { label: "Festive", href: "/collections/festive" },
   { label: "All collections", href: "/collections" },
 ];
 
@@ -64,7 +65,7 @@ export function ShopMenu() {
         aria-controls={menuId}
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-11 items-center gap-1 rounded-md text-sm font-medium text-ink hover:text-accent"
+        className="inline-flex h-11 items-center gap-1 rounded-md text-base font-medium text-ink hover:text-accent"
       >
         Shop
         <ChevronDown

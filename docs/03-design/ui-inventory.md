@@ -12,17 +12,20 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ## Global chrome
 
-### Header (utility bar + main nav + search) — `D-077`/`D-078`/`D-079`
+### Header (utility bar + main nav + search) — `D-077`/`D-078`/`D-079`/`D-095`
 - **Utility bar:** 32px tall; Home/About/Blog (left) · shipping/COD note (center, `md+`) ·
   Login/Register/Contact (right). Signed-in: My account + Contact. Full-height square hover cells
   (`brand-hover`) sitting adjacent with no added gap; no radius, no vertical padding/margin
   (`D-078`, 44px exception).
-- **Main nav:** Shop dropdown, Collections, Custom Design, Lookbook.
+- **Main nav:** Shop dropdown, Collections, Custom Design, Lookbook; `text-base` (16px) medium,
+  20px gaps. At `lg+` the row is a 3-column grid (logo · nav · icons) so the nav is exactly
+  centred; below `lg` it flexes logo left / icons right (`D-095`).
 - **Search:** click the header search icon → the **main row becomes one contained search field**
   (`D-080`/`D-083`): leading icon submits, in-field `X` clears, outside back-arrow closes; no text
   button. Autofocus, ESC/outside/back-arrow close, `GET /search`, prefilled from `q` on results.
   No separate search row, no search icon link, no page/menu search form.
-- **Icons:** search trigger, account, wishlist (`sm+`), cart; mobile menu trigger (`<lg`).
+- **Icons:** search trigger, account, wishlist (`sm+`), cart; mobile menu trigger (`<lg`). 24px
+  lucide glyphs inside 44px targets; `surface-hover` icon cells (no brass tint).
 - **Mobile:** About/Blog/Register and the center note collapse; the mobile menu carries the full
   navigation. Register uses the shared OTP flow (`D-066`).
 
@@ -36,7 +39,16 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ### Home (composition approved — `D-039`)
 - **Purpose:** Brand impression + route to collections + bespoke funnel.
-- **Sections (in order):** announcement bar → hero (lookbook) → featured collections → new arrivals → best sellers → brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
+- **Sections (in order):** announcement bar → hero (lookbook, with highlight ribbon) → featured collections → new arrivals → best sellers → brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
+- **Hero headline (`D-089`):** static “Assamese jewellery and Mekhela Sador, for ” + one rotating
+  phrase at a time — “the festival.” / “the wedding.” / “the everyday.” — 3s loop, 200ms fade.
+  Inline grid reserves the longest phrase (no layout shift); reduced motion shows the full static
+  sentence. Desktop text block is wider (`max-w-4xl` hero, `max-w-2xl` subline): H1 ≤4 lines.
+- **Hero highlight ribbon (`D-092`/`D-093`/`D-094`):** single-line olive strip attached to the hero's
+  bottom edge with a lucide icon per highlight; shows the live free-shipping threshold
+  (`commerce.freeShippingThresholdPaise`), COD availability (`cod.enabled`), the 7-day
+  ready-to-ship return window, and “Designed in Duliajan, Assam”. Seamless 50s linear marquee,
+  pauses on hover/focus; reduced motion shows a static, horizontally scrollable line. Never wraps.
 - **States:** empty (pre-launch), loaded.
 - **Perf:** hero image LCP-optimised; below-fold images lazy.
 

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 export default function GlobalError({
   error,
@@ -25,10 +25,7 @@ export default function GlobalError({
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Button onClick={reset}>Try again</Button>
-        <Link
-          href="/"
-          className="inline-flex h-11 items-center justify-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-ink hover:bg-brass-soft/20"
-        >
+        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
           Back home
         </Link>
       </div>

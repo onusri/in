@@ -19,9 +19,10 @@ const outfits = [
 ];
 
 const collections = [
+  { label: "Festive jewellery", href: "/collections/festive" },
+  { label: "New arrivals", href: "/collections/new-arrivals" },
+  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
   { label: "Bridal", href: "/collections/bridal" },
-  { label: "Kesaxun", href: "/collections/kesaxun" },
-  { label: "Festive", href: "/collections/festive" },
   { label: "All collections", href: "/collections" },
 ];
 
@@ -102,9 +103,9 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls={open ? "mobile-menu-panel" : undefined}
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
       >
-        <Menu className="size-5" aria-hidden="true" />
+        <Menu className="size-6" aria-hidden="true" />
       </button>
 
       {open
@@ -124,9 +125,9 @@ export function MobileMenu() {
                   type="button"
                   aria-label="Close menu"
                   onClick={close}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
                 >
-                  <X className="size-5" aria-hidden="true" />
+                  <X className="size-6" aria-hidden="true" />
                 </button>
               </div>
 

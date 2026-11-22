@@ -37,6 +37,7 @@ Benefit: rebranding = swap primitive values, not editing components.
 | `--color-on-accent` | Text/icons on red | white `#FFFFFF` |
 | `--color-bg` | Page background | bone-50 `#FAF7F0` |
 | `--color-surface` | Cards/sheets | white `#FFFFFF` |
+| `--color-surface-hover` | Secondary/outline button hover/active | warm ivory `#F3EFE6` |
 | `--color-border` | Dividers, inputs | `#E3DFD2` |
 | `--color-ink` | Primary text | `#14180F` |
 | `--color-muted` | Secondary text | `#454B3E` |
