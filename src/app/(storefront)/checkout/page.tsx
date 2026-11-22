@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { getCart } from "@/features/cart/queries";
+import { getCustomerAddresses } from "@/features/accounts/queries";
 import { CheckoutForm } from "@/features/checkout/components/checkout-form";
 import { auth } from "@/lib/auth";
 
@@ -22,6 +23,10 @@ export default async function CheckoutPage() {
     phone: session?.user?.phone ?? "",
   };
 
+  const addresses = session?.user?.id
+    ? await getCustomerAddresses(session.user.id)
+    : [];
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="space-y-2">
@@ -33,7 +38,12 @@ export default async function CheckoutPage() {
       </div>
 
       <div className="mt-8">
-        <CheckoutForm cart={cart} checkoutKey={randomUUID()} defaults={defaults} />
+        <CheckoutForm
+          cart={cart}
+          addresses={addresses}
+          checkoutKey={randomUUID()}
+          defaults={defaults}
+        />
       </div>
     </div>
   );

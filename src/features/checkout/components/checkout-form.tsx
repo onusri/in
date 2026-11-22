@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { AddressData } from "@/features/accounts/address-types";
 import type { CartData } from "@/features/cart/queries";
 import { formatInr } from "@/lib/money";
 
@@ -39,34 +40,83 @@ function quoteErrorMessage(error: string): string {
 
 export function CheckoutForm({
   cart,
+  addresses,
   checkoutKey,
   defaults,
 }: {
   cart: CartData;
+  addresses: AddressData[];
   checkoutKey: string;
   defaults: { name: string; email: string; phone: string };
 }) {
   const [state, formAction, isPending] = useActionState(placeOrderAction, initialState);
-  const [pincode, setPincode] = useState("");
+  const defaultAddress = addresses.find((address) => address.isDefault) ?? addresses[0] ?? null;
+  const [selectedAddressId, setSelectedAddressId] = useState(defaultAddress?.id ?? "");
+  const [form, setForm] = useState({
+    name: defaults.name,
+    email: defaults.email,
+    phone: defaults.phone,
+    line1: defaultAddress?.line1 ?? "",
+    line2: defaultAddress?.line2 ?? "",
+    city: defaultAddress?.city ?? "",
+    state: defaultAddress?.state ?? "",
+    pincode: defaultAddress?.pincode ?? "",
+  });
   const [quote, setQuote] = useState<CheckoutQuote | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
   const [isQuoting, startQuote] = useTransition();
+
+  function update(key: keyof typeof form, value: string) {
+    setForm((previous) => ({ ...previous, [key]: value }));
+  }
 
   function fieldError(name: string): string | undefined {
     return state.fieldErrors?.[name]?.[0];
   }
 
+  function selectAddress(id: string) {
+    setSelectedAddressId(id);
+    setQuote(null);
+    setQuoteError(null);
+
+    if (!id) {
+      setForm((previous) => ({
+        ...previous,
+        line1: "",
+        line2: "",
+        city: "",
+        state: "",
+        pincode: "",
+      }));
+      return;
+    }
+
+    const address = addresses.find((candidate) => candidate.id === id);
+    if (!address) return;
+
+    setForm((previous) => ({
+      ...previous,
+      name: address.name,
+      phone: address.phone,
+      line1: address.line1,
+      line2: address.line2 ?? "",
+      city: address.city,
+      state: address.state,
+      pincode: address.pincode,
+    }));
+  }
+
   function checkPincode() {
     setQuoteError(null);
 
-    if (!/^\d{6}$/.test(pincode)) {
+    if (!/^\d{6}$/.test(form.pincode)) {
       setQuote(null);
       setQuoteError("Enter a valid 6-digit pincode.");
       return;
     }
 
     startQuote(async () => {
-      const result = await getCheckoutQuote({ pincode, paymentMethod: "COD" });
+      const result = await getCheckoutQuote({ pincode: form.pincode, paymentMethod: "COD" });
       if (!result.ok) {
         setQuote(null);
         setQuoteError(quoteErrorMessage(result.error));
@@ -97,7 +147,8 @@ export function CheckoutForm({
               <Input
                 id="name"
                 name="name"
-                defaultValue={defaults.name}
+                value={form.name}
+                onChange={(event) => update("name", event.target.value)}
                 autoComplete="name"
                 required
                 aria-invalid={Boolean(fieldError("name"))}
@@ -112,7 +163,8 @@ export function CheckoutForm({
                 id="email"
                 name="email"
                 type="email"
-                defaultValue={defaults.email}
+                value={form.email}
+                onChange={(event) => update("email", event.target.value)}
                 autoComplete="email"
                 required
                 aria-invalid={Boolean(fieldError("email"))}
@@ -127,7 +179,8 @@ export function CheckoutForm({
                 id="phone"
                 name="phone"
                 inputMode="numeric"
-                defaultValue={defaults.phone}
+                value={form.phone}
+                onChange={(event) => update("phone", event.target.value)}
                 autoComplete="tel"
                 required
                 aria-invalid={Boolean(fieldError("phone"))}
@@ -142,11 +195,32 @@ export function CheckoutForm({
         <section className="space-y-4">
           <h2 className="font-display text-xl text-ink">Shipping address</h2>
           <div className="grid gap-4 sm:grid-cols-2">
+            {addresses.length > 0 ? (
+              <div className="space-y-2 sm:col-span-2">
+                <Label htmlFor="savedAddress">Use a saved address</Label>
+                <select
+                  id="savedAddress"
+                  value={selectedAddressId}
+                  onChange={(event) => selectAddress(event.target.value)}
+                  className="h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-ink"
+                >
+                  <option value="">Enter a new address</option>
+                  {addresses.map((address) => (
+                    <option key={address.id} value={address.id}>
+                      {address.name} — {address.line1}, {address.city}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="line1">Address</Label>
               <Input
                 id="line1"
                 name="line1"
+                value={form.line1}
+                onChange={(event) => update("line1", event.target.value)}
                 autoComplete="address-line1"
                 required
                 aria-invalid={Boolean(fieldError("line1"))}
@@ -157,13 +231,21 @@ export function CheckoutForm({
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="line2">Apartment, landmark (optional)</Label>
-              <Input id="line2" name="line2" autoComplete="address-line2" />
+              <Input
+                id="line2"
+                name="line2"
+                value={form.line2}
+                onChange={(event) => update("line2", event.target.value)}
+                autoComplete="address-line2"
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="city">City</Label>
               <Input
                 id="city"
                 name="city"
+                value={form.city}
+                onChange={(event) => update("city", event.target.value)}
                 autoComplete="address-level2"
                 required
                 aria-invalid={Boolean(fieldError("city"))}
@@ -177,6 +259,8 @@ export function CheckoutForm({
               <Input
                 id="state"
                 name="state"
+                value={form.state}
+                onChange={(event) => update("state", event.target.value)}
                 autoComplete="address-level1"
                 required
                 aria-invalid={Boolean(fieldError("state"))}
@@ -194,9 +278,9 @@ export function CheckoutForm({
                   inputMode="numeric"
                   autoComplete="postal-code"
                   required
-                  value={pincode}
+                  value={form.pincode}
                   onChange={(event) => {
-                    setPincode(event.target.value.replace(/\D/g, "").slice(0, 6));
+                    update("pincode", event.target.value.replace(/\D/g, "").slice(0, 6));
                     setQuote(null);
                     setQuoteError(null);
                   }}
@@ -281,7 +365,11 @@ export function CheckoutForm({
           <div className="flex justify-between gap-4">
             <dt className="text-muted">Shipping</dt>
             <dd className="text-ink">
-              {quote ? (quote.shippingPaise === 0 ? "Free" : formatInr(quote.shippingPaise)) : "Enter pincode"}
+              {quote
+                ? quote.shippingPaise === 0
+                  ? "Free"
+                  : formatInr(quote.shippingPaise)
+                : "Enter pincode"}
             </dd>
           </div>
           <div className="flex justify-between gap-4">
@@ -298,7 +386,9 @@ export function CheckoutForm({
 
         {quote ? (
           <div className="space-y-2 text-xs text-muted">
-            <p>Included GST ({quote.taxRatePct}%): {formatInr(quote.taxPaise)}</p>
+            <p>
+              Included GST ({quote.taxRatePct}%): {formatInr(quote.taxPaise)}
+            </p>
             {quote.freeShippingRemainingPaise > 0 ? (
               <p>Add {formatInr(quote.freeShippingRemainingPaise)} more for free shipping.</p>
             ) : null}

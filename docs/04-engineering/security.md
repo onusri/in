@@ -81,6 +81,8 @@ change**, not a phase.
   row lock; confirmation pages are `noindex`.
 - Customer order pages are scoped by `customerId`; cross-customer access returns **404** (IDOR).
   Wishlist mutations require auth.
+- Address CRUD is scoped by `customerId`; max **10** per customer; exactly one default is kept when
+  addresses exist.
 
 ## Input & data protection
 

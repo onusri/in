@@ -1,6 +1,8 @@
 import type { ProductCardData } from "@/features/catalog/queries";
 import { getDb } from "@/lib/db";
 
+import type { AddressData } from "./address-types";
+
 export async function getCustomerOrders(customerId: string, limit = 50) {
   return getDb().order.findMany({
     where: { customerId },
@@ -12,6 +14,25 @@ export async function getCustomerOrders(customerId: string, limit = 50) {
 
 export async function getCustomerOrderCount(customerId: string): Promise<number> {
   return getDb().order.count({ where: { customerId } });
+}
+
+export async function getCustomerAddresses(customerId: string): Promise<AddressData[]> {
+  const rows = await getDb().address.findMany({
+    where: { customerId },
+    orderBy: [{ isDefault: "desc" }, { createdAt: "desc" }],
+  });
+
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    phone: row.phone,
+    line1: row.line1,
+    line2: row.line2,
+    city: row.city,
+    state: row.state,
+    pincode: row.pincode,
+    isDefault: row.isDefault,
+  }));
 }
 
 export async function getCustomerOrder(customerId: string, id: string) {

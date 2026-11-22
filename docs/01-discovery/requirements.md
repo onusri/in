@@ -48,7 +48,7 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 | FR-ACC-02 | View order history and status | Must | CONFIRMED |
 | FR-ACC-03 | Order tracking (status timeline + shipment link) | Must | CONFIRMED |
 | FR-ACC-04 | Wishlist / save for later | Must | CONFIRMED |
-| FR-ACC-05 | Manage saved addresses | Should | PROPOSED |
+| FR-ACC-05 | Manage saved addresses | Should | CONFIRMED |
 | FR-ACC-06 | Download invoices | Should | PROPOSED |
 
 ### Admin (`FR-ADM`)
