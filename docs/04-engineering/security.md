@@ -73,6 +73,8 @@ change**, not a phase.
 
 - Pincode serviceability allowlist; **₹10,000 COD cap**; **OTP confirmation**; prepay above cap; block repeat cancellers (`D-024`).
 - Flag repeat-cancellation customers; high-value COD may require prepayment.
+- Order creation is server-authoritative, **idempotent** (`checkoutKey`), and decrements stock under a
+  row lock; confirmation pages are `noindex`.
 
 ## Input & data protection
 

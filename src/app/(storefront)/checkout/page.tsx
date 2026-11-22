@@ -1,24 +1,39 @@
-import Link from "next/link";
+import { randomUUID } from "node:crypto";
 
-import { buttonVariants } from "@/components/ui/button";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Checkout" };
+import { getCart } from "@/features/cart/queries";
+import { CheckoutForm } from "@/features/checkout/components/checkout-form";
+import { auth } from "@/lib/auth";
 
-export default function CheckoutPage() {
+export const metadata: Metadata = {
+  title: "Checkout",
+  robots: { index: false, follow: false },
+};
+
+export default async function CheckoutPage() {
+  const [cart, session] = await Promise.all([getCart(), auth()]);
+  if (cart.lines.length === 0) redirect("/cart");
+
+  const defaults = {
+    name: session?.user?.name ?? "",
+    email: session?.user?.email ?? "",
+    phone: session?.user?.phone ?? "",
+  };
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
-      <p className="text-xs tracking-[0.22em] text-muted uppercase">Checkout</p>
-      <h1 className="mt-3 font-display text-3xl text-ink sm:text-4xl">Checkout is the next part</h1>
-      <p className="mt-4 text-muted">
-        Address, shipping, Razorpay, and Cash on Delivery are being built next. Your cart is saved.
-      </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/cart" className={buttonVariants({ variant: "primary" })}>
-          Back to cart
-        </Link>
-        <Link href="/collections" className={buttonVariants({ variant: "secondary" })}>
-          Continue shopping
-        </Link>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="space-y-2">
+        <p className="text-xs tracking-[0.22em] text-muted uppercase">Secure checkout</p>
+        <h1 className="font-display text-3xl text-ink sm:text-4xl">Checkout</h1>
+        <p className="text-sm text-muted">
+          Cash on Delivery is available now. Razorpay (UPI/cards) is enabled after KYC.
+        </p>
+      </div>
+
+      <div className="mt-8">
+        <CheckoutForm cart={cart} checkoutKey={randomUUID()} defaults={defaults} />
       </div>
     </div>
   );

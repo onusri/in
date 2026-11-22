@@ -347,6 +347,7 @@ model CartItem {
 model Order {
   id                  String         @id @default(cuid())
   orderNumber         String         @unique
+  checkoutKey         String?        @unique
   customerId          String?
   customer            Customer?      @relation(fields: [customerId], references: [id], onDelete: SetNull)
   status              OrderStatus    @default(PENDING)
@@ -354,6 +355,7 @@ model Order {
   subtotalPaise       Int
   discountPaise       Int            @default(0)
   shippingPaise       Int            @default(0)
+  codFeePaise         Int            @default(0)
   taxPaise            Int            @default(0)
   totalPaise          Int
   currency            String         @default("INR")

@@ -394,6 +394,32 @@ async function main() {
     }
   });
 
+  const existingZone = await prisma.shippingZone.findFirst({ where: { name: "Pan-India" } });
+  if (!existingZone) {
+    await prisma.shippingZone.create({
+      data: {
+        name: "Pan-India",
+        pincodes: [],
+        rates: {
+          create: [{ minOrderPaise: 0, ratePaise: 9900, freeAbovePaise: 199900, slaDays: 5 }]
+        }
+      }
+    });
+  }
+
+  const existingCod = await prisma.codRule.findFirst({ where: { name: "Default COD" } });
+  if (!existingCod) {
+    await prisma.codRule.create({
+      data: {
+        name: "Default COD",
+        pincodes: [],
+        feePaise: 4900,
+        capPaise: 1000000,
+        otpRequired: true
+      }
+    });
+  }
+
   console.log("Seed complete.");
 }
 

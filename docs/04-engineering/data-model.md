@@ -108,8 +108,8 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 - `Address`: id, customerId, name, phone, line1, line2, city, state, pincode, country (IN), isDefault.
 
 ### Order
-- id, `orderNumber` (unique), customerId (nullable = guest), status, paymentMethod
-- amounts (paise): subtotal, discount, shipping, tax, total; currency (INR)
+- id, `orderNumber` (unique), `checkoutKey` (nullable, unique — checkout idempotency), customerId (nullable = guest), status, paymentMethod
+- amounts (paise): subtotal, discount, shipping, `codFee`, tax (included), total; currency (INR)
 - couponId (nullable)
 - **shipping/billing address snapshots** (JSON, immutable)
 - `reservationExpiresAt` (nullable, stock hold), notes, placedAt, cancelledAt, deletedAt (admin archive)

@@ -2,9 +2,9 @@
 
 Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditional outfit design.
 
-> **Status: PHASE 3 — Commerce core (cart built).**
-> Catalogue and guest cart are live locally. Checkout (address, Razorpay/COD) is next.
-> Storefront imagery is **CC0/public-domain placeholder** until client photography arrives.
+> **Status: PHASE 3 — Commerce core (cart + COD checkout).**
+> Cart and Cash on Delivery checkout are live locally. Razorpay (UPI/cards) is next, after KYC.
+> Storefront imagery remains CC0/public-domain placeholder until client photography arrives.
 
 ---
 

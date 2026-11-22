@@ -68,6 +68,16 @@ export const settingDefinitions = {
     label: "Prices include GST",
     permission: "owner",
   }),
+  "tax.defaultRatePct": define({
+    key: "tax.defaultRatePct",
+    group: "tax",
+    schema: z.number().min(0).max(28),
+    defaultValue: 5,
+    label: "Default GST rate (%)",
+    description: "Provisional until the CA rate/HSN table is provided.",
+    permission: "owner",
+    isPublic: false,
+  }),
   "commerce.freeShippingThresholdPaise": define({
     key: "commerce.freeShippingThresholdPaise",
     group: "commerce",

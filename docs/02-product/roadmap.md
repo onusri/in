@@ -26,7 +26,7 @@ assume the flexible, focused schedule from the kickoff (see `docs/06-project/tim
 **Includes:** category/collection listing, filters/sort, PDP, variants, size guides, images/zoom, SEO metadata + structured data.
 **Exit criteria:** seeded catalogue browsable; PDP variant/stock logic correct; Lighthouse ≥ 90 on PLP/PDP; e2e browse test.
 
-## Phase 3 — Commerce core (IN PROGRESS — cart built)
+## Phase 3 — Commerce core (IN PROGRESS — cart + COD checkout built)
 
 **Goal:** Take real orders.
 **Includes:** cart, coupon, address/pincode, shipping calc, Razorpay + COD, webhooks, order creation, GST invoice, confirmation emails.

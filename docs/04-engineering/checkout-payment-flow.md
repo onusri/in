@@ -1,7 +1,9 @@
 # Checkout & Payment Flow
 
-**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`)
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`); **COD checkout implemented (`D-065`)**
+**Last updated:** 2026-11-22
+
+> Implementation: COD order flow is live (address, pincode quote, stock lock, idempotency); Razorpay is pending KYC.
 
 Online payments use **Razorpay only** for v1, behind a `PaymentProvider` adapter so Cashfree can be
 added later without changing checkout. **Cash on Delivery (COD)** is in-house. Currency **INR**;
