@@ -61,6 +61,8 @@ change**, not a phase.
 - Middleware guards `/admin` and `/account`, **plus** in-action checks (defence in depth).
 - Object-level checks: a customer can only read/modify their own orders/addresses (no IDOR).
 - Server Actions are public endpoints — treat them as untrusted input.
+- Admin order transitions are server-checked by role, validated by the status machine, audited in
+  `OrderEvent`, and cancellation restocks only `CONFIRMED`/`PACKED` orders.
 
 ## Payment security
 

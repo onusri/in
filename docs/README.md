@@ -56,12 +56,13 @@ Use these consistently at the top of any document:
 
 ## Current state of the project
 
-- Phase: **Phase 1 — Foundation in progress** (`D-058`)
+- Phase: **Phase 4 — Admin in progress** (`D-067`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); dev OTP scaffold; real MSG91/email OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images
-- Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`); checkout next
+- Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, idempotent order, stock lock (`D-065`); Razorpay next
+- Admin: **order management built** — dashboard, orders, statuses, packing slip (`D-067`)
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)
