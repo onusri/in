@@ -2,8 +2,8 @@
 
 Custom e-commerce platform for **Onusri**, a brand selling jewellery and traditional outfit design.
 
-> **Status: PHASE 4 — Storefront accounts + admin orders.**
-> Customers can sign in, track orders, and manage a wishlist; the admin can fulfil orders.
+> **Status: PHASE 4 — Storefront accounts, search, and admin orders.**
+> Customers can sign in, search, track orders, and manage a wishlist; the admin can fulfil orders.
 > Razorpay (UPI/cards) remains next, after KYC. Storefront imagery is placeholder until client photography arrives.
 
 ---

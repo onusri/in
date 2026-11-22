@@ -1,4 +1,4 @@
-import { Heart, ShoppingBag, User } from "lucide-react";
+import { Heart, Search, ShoppingBag, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -93,6 +93,13 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <Link
+            href="/search"
+            aria-label="Search"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-brass-soft/30"
+          >
+            <Search className="size-5" />
+          </Link>
           <Link
             href="/account"
             aria-label="Account"

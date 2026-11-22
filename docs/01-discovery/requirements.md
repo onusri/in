@@ -17,7 +17,7 @@ Each CONFIRMED requirement should reference the decision that confirmed it (e.g.
 | FR-CAT-01 | Browse products by category and collection | Must | CONFIRMED |
 | FR-CAT-02 | Filter products by price, metal, occasion, size/type | Should | PROPOSED |
 | FR-CAT-03 | Sort by newest, price, popularity | Should | PROPOSED |
-| FR-CAT-04 | Product search (keyword; typo-tolerant optional) | Should | PROPOSED |
+| FR-CAT-04 | Product search (keyword; typo-tolerant optional) | Should | CONFIRMED |
 | FR-CAT-05 | Product detail page with image gallery + zoom | Must | CONFIRMED |
 | FR-CAT-06 | Select product variants (size / length / metal / stone) | Must | CONFIRMED |
 | FR-CAT-07 | Per-variant inventory and sold-out state | Must | CONFIRMED |

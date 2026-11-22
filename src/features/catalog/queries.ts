@@ -172,6 +172,31 @@ export async function getNewArrivals(limit = 4) {
   return products.map(toCard);
 }
 
+export async function searchProducts(query: string, limit = 48): Promise<ProductCardData[]> {
+  const term = query.trim();
+  if (term.length < 2) return [];
+
+  const products = await getDb().product.findMany({
+    where: {
+      status: "PUBLISHED",
+      deletedAt: null,
+      OR: [
+        { title: { contains: term, mode: "insensitive" } },
+        { shortDescription: { contains: term, mode: "insensitive" } },
+        { description: { contains: term, mode: "insensitive" } },
+        { material: { contains: term, mode: "insensitive" } },
+        { occasion: { contains: term, mode: "insensitive" } },
+        { category: { name: { contains: term, mode: "insensitive" } } },
+      ],
+    },
+    include: productCardInclude,
+    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+    take: limit,
+  });
+
+  return products.map(toCard);
+}
+
 export async function getProductBySlug(slug: string): Promise<ProductDetailData | null> {
   const db = getDb();
 

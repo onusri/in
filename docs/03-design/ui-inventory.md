@@ -16,6 +16,11 @@ is specified in `theme-instructions.md`. Journey references point to `02-product
 - **States:** empty (pre-launch), loaded.
 - **Perf:** hero image LCP-optimised; below-fold images lazy.
 
+### Search — `/search?q=`
+- **Purpose:** Find products by keyword across titles, descriptions, materials, occasions, and categories.
+- **Components:** search field, result count, product grid, empty state with category suggestions.
+- **SEO:** `noindex, follow`.
+
 ### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
 - **Purpose:** Browse + filter + sort.
 - **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid, pagination/load-more, empty state.

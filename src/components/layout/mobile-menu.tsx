@@ -4,6 +4,9 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 const jewellery = [
   { label: "Necklaces", href: "/shop/necklaces" },
   { label: "Earrings", href: "/shop/earrings" },
@@ -45,6 +48,18 @@ export function MobileMenu() {
       {open ? (
         <div className="fixed inset-x-0 top-24 bottom-0 z-50 overflow-y-auto bg-bg px-6 py-8 shadow-lg">
           <div className="space-y-6">
+            <form
+              action="/search"
+              method="get"
+              className="flex gap-2"
+              onSubmit={() => setOpen(false)}
+            >
+              <Input name="q" placeholder="Search pieces" aria-label="Search products" />
+              <Button type="submit" variant="secondary">
+                Search
+              </Button>
+            </form>
+
             <div>
               <p className="text-xs tracking-widest text-muted uppercase">Jewellery</p>
               <div className="mt-3 grid grid-cols-2 gap-3 text-sm">

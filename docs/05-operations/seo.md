@@ -14,6 +14,7 @@ content are fully indexable.
 - **Metadata API:** unique `title`, `description`, `canonical`, Open Graph + Twitter cards per page.
 - **Sitemap:** generated `sitemap.xml` (products, categories, collections, blog, static) via Next `sitemap.ts`; updated on publish.
 - **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/api`.
+- **Search pages** are `noindex, follow` to avoid thin/duplicate results.
 - **Canonicals:** self-referencing; filters/sorts canonicalise to base category URL to avoid duplicate content.
 - **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
 - **Slugs:** human-readable, stable (`/product/kundan-choker-pearl-drop`); redirect old→new on change (301).
