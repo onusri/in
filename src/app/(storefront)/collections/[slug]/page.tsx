@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getCollectionBySlug } from "@/features/catalog/queries";
 
+export const revalidate = 60;
+
 export async function generateMetadata({
   params,
 }: {

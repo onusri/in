@@ -1,7 +1,7 @@
 # UI Audit — Storefront & Admin
 
 **Status:** CONFIRMED — Waves A–D executed 2026-11-22; remaining items and dependencies tracked below.
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 **Scope:** storefront + admin, docs-to-code comparison against `theme-instructions.md`,
 `design-language.md`, `brand-guidelines.md`, and `ui-inventory.md`.
 
@@ -80,6 +80,7 @@
 | UI-36 | P2 | Typography | Product names used the display serif (Cinzel) on cards/PDP/cart, which read too fancy and slowed scanning | `product-card.tsx`, `product/[slug]/page.tsx`, `cart-line.tsx` | DONE - product names use Inter medium; Cinzel reserved for page/section headings and collections |
 | UI-37 | P2 | Product card | Cards only linked to the PDP; no wishlist, quick add, or quick view in the grid | `product-card.tsx`, `product-grid-client.tsx`, `product-quick-view.tsx`, `product-grid.tsx` | DONE - quiet action rail + floating wishlist heart + shared native-dialog quick view; single-variant adds directly, multi-variant chooses in the modal |
 | UI-38 | P2 | Interaction | Enabled buttons (quick view, wishlist, search, Shop nav) kept the default arrow cursor; Tailwind v4 preflight no longer sets pointer on buttons | `globals.css` | DONE - global base rule: pointer on enabled `button`, `[role="button"]`, `a[href]`, submit/reset/button inputs; disabled excluded |
+| UI-39 | P1 | Admin | Collections had no management screen; owner changes required code (`FR-ADM-05`) | `src/app/admin/collections/**`, `src/features/admin/collections-*`; hero/schedule wired to storefront | DONE - list/create/edit, archive/restore, IST schedule, storefront enforcement and hero image (`D-105`) |
 
 ## 4. Execution waves
 
@@ -104,6 +105,16 @@ feature-building session; the UI session only prepares layout space where nothin
 - Menu bugfix re-verified via CDP at 320/360/390/768/1024/1280: mobile menu is full-viewport,
   closes and restores scroll/focus, Shop opens and outside-click closes, no horizontal overflow.
 - Browser sign-off by the bridge person still required for visual feel.
+
+### 2026-11-23 — Admin collections (`D-105`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 52/52 pass.
+- `npm run build` — pass (35 routes, including `/admin/collections`,
+  `/admin/collections/new`, `/admin/collections/[id]`).
+- Smoke: `/collections` and `/collections/bridal` → 200; `/admin/collections` and
+  `/admin/collections/new` → 307 to `/login` when signed out (auth guard).
 
 ## 6. Definition of done (per fix)
 

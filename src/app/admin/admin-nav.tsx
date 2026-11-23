@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 const navigation = [
   { label: "Dashboard", href: "/admin" },
   { label: "Products", href: "/admin/products" },
+  { label: "Collections", href: "/admin/collections" },
   { label: "Orders", href: "/admin/orders" },
   { label: "Newsletter", href: "/admin/newsletter" },
 ];

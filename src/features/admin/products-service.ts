@@ -12,8 +12,7 @@ import {
 import type { ProductFormInput } from "./products-schema";
 
 export type SaveProductResult =
-  | { ok: true; productId: string; slug: string }
-  | { ok: false; error: string };
+  { ok: true; productId: string; slug: string } | { ok: false; error: string };
 
 type ParsedVariant = {
   id?: string;
@@ -66,10 +65,25 @@ export async function saveProduct({
 
   const collectionIds = [...new Set(input.collectionIds)];
   if (collectionIds.length > 0) {
-    const collectionCount = await db.collection.count({
-      where: { id: { in: collectionIds }, deletedAt: null },
-    });
-    if (collectionCount !== collectionIds.length) {
+    const [liveCollections, existingLinks] = await Promise.all([
+      db.collection.findMany({
+        where: { id: { in: collectionIds }, deletedAt: null },
+        select: { id: true },
+      }),
+      id
+        ? db.productCollection.findMany({
+            where: { productId: id, collectionId: { in: collectionIds } },
+            select: { collectionId: true },
+          })
+        : Promise.resolve([] as { collectionId: string }[]),
+    ]);
+
+    const allowedIds = new Set([
+      ...liveCollections.map((collection) => collection.id),
+      ...existingLinks.map((link) => link.collectionId),
+    ]);
+
+    if (collectionIds.some((collectionId) => !allowedIds.has(collectionId))) {
       return { ok: false, error: "COLLECTION_NOT_FOUND" };
     }
   }
@@ -131,9 +145,7 @@ export async function saveProduct({
     return { ok: false, error: "INVALID_INPUT" };
   }
 
-  const leadTimeDays = input.isMadeToOrder
-    ? parseLeadTimeDays(input.leadTimeDays)
-    : null;
+  const leadTimeDays = input.isMadeToOrder ? parseLeadTimeDays(input.leadTimeDays) : null;
   if (input.isMadeToOrder && leadTimeDays === null) {
     return { ok: false, error: "INVALID_LEAD_TIME" };
   }

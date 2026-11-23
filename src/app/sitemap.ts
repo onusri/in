@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { visibleCollectionWhere } from "@/features/catalog/queries";
 import { getDb } from "@/lib/db";
 import { getSiteUrl } from "@/lib/site";
 
@@ -33,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true },
       }),
       db.collection.findMany({
-        where: { isActive: true, deletedAt: null },
+        where: visibleCollectionWhere(),
         select: { slug: true, updatedAt: true },
       }),
     ]);

@@ -83,9 +83,7 @@ function toVariantData(variant: VariantRecord): ProductVariantData {
       .map((entry) => entry.optionValue.value)
       .sort()
       .join(" / ") || variant.sku;
-  const available = variant.inventory
-    ? variant.inventory.quantity - variant.inventory.reserved
-    : 0;
+  const available = variant.inventory ? variant.inventory.quantity - variant.inventory.reserved : 0;
 
   return {
     id: variant.id,
@@ -128,16 +126,27 @@ export async function getCategoriesWithCounts() {
   });
 }
 
+export function visibleCollectionWhere(now = new Date()): Prisma.CollectionWhereInput {
+  return {
+    isActive: true,
+    deletedAt: null,
+    AND: [
+      { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
+      { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
+    ],
+  };
+}
+
 export async function getCollections() {
   return getDb().collection.findMany({
-    where: { isActive: true, deletedAt: null },
+    where: visibleCollectionWhere(),
     orderBy: [{ isFeatured: "desc" }, { name: "asc" }],
   });
 }
 
 export async function getCollectionBySlug(slug: string) {
-  const collection = await getDb().collection.findUnique({
-    where: { slug },
+  const collection = await getDb().collection.findFirst({
+    where: { slug, ...visibleCollectionWhere() },
     include: {
       products: {
         where: { product: { status: "PUBLISHED", deletedAt: null } },
@@ -146,7 +155,7 @@ export async function getCollectionBySlug(slug: string) {
     },
   });
 
-  if (!collection || !collection.isActive || collection.deletedAt) return null;
+  if (!collection) return null;
 
   return {
     collection,
