@@ -12,6 +12,8 @@ content are fully indexable.
 
 - **Rendering:** PLP/PDP/blog server-rendered (ISR) — content in HTML, not client-only.
 - **Metadata API:** unique `title`, `description`, `canonical`, Open Graph + Twitter cards per page.
+  Category pages use `seoTitle`/`seoDescription` when set, falling back to the category
+  name/description; the title template appends ` | ONUSRI` (`D-107`).
 - **Sitemap:** generated `sitemap.xml` (products, categories, collections, static) via Next `sitemap.ts`; hourly revalidation and product-save invalidation (`D-073`).
 - **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/order/`, `/search`, `/api/` (`D-073`).
 - **Search pages** are `noindex, follow` to avoid thin/duplicate results.

@@ -33,13 +33,18 @@ export async function generateMetadata({
   const { category } = await params;
   const data = await getProductsByCategory(category);
   if (!data) return { title: "Shop" };
+  const title = data.category.seoTitle || data.category.name;
+  const description =
+    data.category.seoDescription ||
+    data.category.description ||
+    `Shop ${data.category.name} at Onusri.`;
   return {
-    title: data.category.name,
-    description: data.category.description ?? `Shop ${data.category.name} at Onusri.`,
+    title,
+    description,
     alternates: { canonical: `/shop/${data.category.slug}` },
     openGraph: {
-      title: data.category.name,
-      description: data.category.description ?? undefined,
+      title,
+      description,
       url: `/shop/${data.category.slug}`,
     },
   };

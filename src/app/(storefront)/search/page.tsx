@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { normalizeSearchTerm } from "@/features/catalog/lib/search";
-import { searchProducts } from "@/features/catalog/queries";
+import { getCategoriesWithCounts, searchProducts } from "@/features/catalog/queries";
 
 export async function generateMetadata({
   searchParams,
@@ -22,13 +22,6 @@ export async function generateMetadata({
   };
 }
 
-const suggestions = [
-  { label: "Kesaxun", href: "/collections/kesaxun" },
-  { label: "Necklaces", href: "/shop/necklaces" },
-  { label: "Bangles", href: "/shop/bangles-bracelets" },
-  { label: "Bridal Sets", href: "/shop/bridal-sets" },
-];
-
 export default async function SearchPage({
   searchParams,
 }: {
@@ -36,7 +29,14 @@ export default async function SearchPage({
 }) {
   const { q } = await searchParams;
   const query = normalizeSearchTerm(typeof q === "string" ? q : "");
-  const products = await searchProducts(query);
+  const [products, categories] = await Promise.all([
+    searchProducts(query),
+    getCategoriesWithCounts(),
+  ]);
+  const suggestions = categories.map((category) => ({
+    label: category.name,
+    href: `/shop/${category.slug}`,
+  }));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -57,7 +57,7 @@ export default async function SearchPage({
             <EmptyState
               icon={<SearchX className="size-5" aria-hidden="true" />}
               title={`No pieces found for “${query}”`}
-              description="Try a different word in the search bar above, or explore a collection below."
+              description="Try a different word in the search bar above, or explore a category below."
             >
               {suggestions.map((suggestion) => (
                 <Link

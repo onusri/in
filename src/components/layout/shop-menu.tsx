@@ -4,28 +4,21 @@ import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import type { NavLink } from "@/features/catalog/lib/nav";
 import { cn } from "@/lib/cn";
 
-const jewellery = [
-  { label: "Necklaces & Golpota", href: "/shop/necklaces" },
-  { label: "Earrings & Earcuffs", href: "/shop/earrings" },
-  { label: "Bridal Sets", href: "/shop/bridal-sets" },
-  { label: "Bangles & Bracelets", href: "/shop/bangles-bracelets" },
-  { label: "Rings", href: "/shop/rings" },
-];
-
-const collections = [
-  { label: "Festive jewellery", href: "/collections/festive" },
-  { label: "New arrivals", href: "/collections/new-arrivals" },
-  { label: "Bridal", href: "/collections/bridal" },
-  { label: "All collections", href: "/collections" },
-];
-
-export function ShopMenu() {
+export function ShopMenu({
+  categories,
+  collections,
+}: {
+  categories: NavLink[];
+  collections: NavLink[];
+}) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+  const collectionLinks = [...collections, { label: "All collections", href: "/collections" }];
 
   useEffect(() => {
     if (!open) return;
@@ -73,9 +66,15 @@ export function ShopMenu() {
           id={menuId}
           className="absolute top-full left-0 z-50 mt-3 w-80 rounded-lg border border-border bg-surface p-5 shadow-md"
         >
-          <div className="grid grid-cols-2 gap-5">
-            <MenuColumn title="Jewellery" links={jewellery} onNavigate={() => setOpen(false)} />
-            <MenuColumn title="Collections" links={collections} onNavigate={() => setOpen(false)} />
+          <div className={cn("grid gap-5", categories.length > 0 ? "grid-cols-2" : "grid-cols-1")}>
+            {categories.length > 0 ? (
+              <MenuColumn title="Jewellery" links={categories} onNavigate={() => setOpen(false)} />
+            ) : null}
+            <MenuColumn
+              title="Collections"
+              links={collectionLinks}
+              onNavigate={() => setOpen(false)}
+            />
           </div>
         </div>
       ) : null}

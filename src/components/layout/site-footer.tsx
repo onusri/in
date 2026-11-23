@@ -3,15 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { NewsletterForm } from "@/features/newsletter/components/newsletter-form";
+import type { NavLink } from "@/features/catalog/lib/nav";
 import { brand } from "@/lib/brand";
-
-const shopLinks = [
-  { label: "Necklaces", href: "/shop/necklaces" },
-  { label: "Earrings & Earcuffs", href: "/shop/earrings" },
-  { label: "Bridal Sets", href: "/shop/bridal-sets" },
-  { label: "Bangles & Bracelets", href: "/shop/bangles-bracelets" },
-  { label: "Collections", href: "/collections" },
-];
 
 const helpLinks = [
   { label: "Contact", href: "/contact" },
@@ -35,7 +28,9 @@ const legalLinks = [
 const footerLinkClassName =
   "inline-flex min-h-11 items-center text-on-brand/80 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft";
 
-export function SiteFooter() {
+export function SiteFooter({ categories }: { categories: NavLink[] }) {
+  const shopLinks = [...categories, { label: "Collections", href: "/collections" }];
+
   return (
     <footer className="mt-16 border-t border-brass-soft/30 bg-brand text-on-brand">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.4fr] lg:px-8">

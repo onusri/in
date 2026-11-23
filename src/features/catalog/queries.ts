@@ -121,7 +121,7 @@ export function toProductCardData(product: ProductCardRecord): ProductCardData {
 export async function getCategoriesWithCounts() {
   return getDb().category.findMany({
     where: { isActive: true, deletedAt: null },
-    orderBy: { sortOrder: "asc" },
+    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     include: { _count: { select: { products: true } } },
   });
 }

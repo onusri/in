@@ -5,20 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const jewellery = [
-  { label: "Necklaces & Golpota", href: "/shop/necklaces" },
-  { label: "Earrings & Earcuffs", href: "/shop/earrings" },
-  { label: "Bridal Sets", href: "/shop/bridal-sets" },
-  { label: "Bangles & Bracelets", href: "/shop/bangles-bracelets" },
-  { label: "Rings", href: "/shop/rings" },
-];
-
-const collections = [
-  { label: "Festive jewellery", href: "/collections/festive" },
-  { label: "New arrivals", href: "/collections/new-arrivals" },
-  { label: "Bridal", href: "/collections/bridal" },
-  { label: "All collections", href: "/collections" },
-];
+import type { NavLink } from "@/features/catalog/lib/nav";
 
 const links = [
   { label: "Custom Design", href: "/custom-design" },
@@ -33,11 +20,18 @@ const links = [
 const focusableSelector =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function MobileMenu() {
+export function MobileMenu({
+  categories,
+  collections,
+}: {
+  categories: NavLink[];
+  collections: NavLink[];
+}) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const collectionLinks = [...collections, { label: "All collections", href: "/collections" }];
 
   useEffect(() => {
     if (!open) return;
@@ -127,8 +121,10 @@ export function MobileMenu() {
 
               <div className="flex-1 overflow-y-auto px-6 py-6">
                 <div className="space-y-7">
-                  <MenuGroup title="Jewellery" links={jewellery} onNavigate={close} />
-                  <MenuGroup title="Collections" links={collections} onNavigate={close} />
+                  {categories.length > 0 ? (
+                    <MenuGroup title="Jewellery" links={categories} onNavigate={close} />
+                  ) : null}
+                  <MenuGroup title="Collections" links={collectionLinks} onNavigate={close} />
 
                   <div className="grid gap-1 border-t border-border pt-6 text-sm">
                     {links.map((item) => (

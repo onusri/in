@@ -18,8 +18,9 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   (`brand-hover`) sitting adjacent with no added gap; no radius, no vertical padding/margin
   (`D-078`, 44px exception).
 - **Main nav:** Shop dropdown, Collections, Custom Design, Lookbook; `text-base` (16px) medium,
-  20px gaps. At `lg+` the row is a 3-column grid (logo · nav · icons) so the nav is exactly
-  centred; below `lg` it flexes logo left / icons right (`D-095`).
+  20px gaps. At `lg+` the row is a 3-column grid (logo → nav → icons) so the nav is exactly
+  centred; below `lg` it flexes logo left / icons right (`D-095`). The Shop dropdown categories and
+  the Collections column read active categories and live collections from the DB (`D-107`).
 - **Search:** click the header search icon → the **main row becomes one contained search field**
   (`D-080`/`D-083`): leading icon submits, in-field `X` clears, outside back-arrow closes; no text
   button. Autofocus, ESC/outside/back-arrow close, `GET /search`, prefilled from `q` on results.
@@ -36,8 +37,9 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   quietly shared. No noise.”, email field + Subscribe, privacy consent note). Posts to the real
   subscriber backend (`D-097`/`D-098`); no WhatsApp substitute and no fake success.
 - **Columns:** brand blurb; icon-led Contact column (address, hours, phones, WhatsApp, Facebook,
-  map); Shop / Help / About link columns. Link rows are 44px on coarse pointers and 36px on fine
-  pointers; hover uses `accent-soft` (accessible red on olive).
+  map); Shop / Help / About link columns. The Shop column reads active categories + Collections
+  from the DB (`D-107`). Link rows are 44px on coarse pointers and 36px on fine pointers; hover
+  uses `accent-soft` (accessible red on olive).
 - **Bottom bar:** copyright + Privacy / Terms legal links. Dark-surface focus rings use
   `brass-soft` for contrast. No public email/Instagram (`D-088`).
 
@@ -64,7 +66,8 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - **Purpose:** Find products by keyword across titles, descriptions, materials, occasions, and categories.
 - **Entry:** click the **header search icon** to morph the header row into a single contained field
   (`D-080`/`D-083`); the page has no separate search form. Reopening on results prefills `q`.
-- **Components:** result count, product grid, empty state with category suggestions.
+- **Components:** result count, product grid, empty state with category suggestions (active
+  categories from the DB, `D-107`).
 - **SEO:** `noindex, follow`.
 
 ### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
@@ -155,9 +158,12 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   category.
 
 ### Categories
-- CRUD, ordering, and product assignment pending (remainder of `FR-ADM-05`). The shop, mobile,
-  footer, and search category links are still hardcoded; wire them to DB categories before exposing
-  category editing (see `D-106`).
+- **List:** search, current/archived/all, state badges (live, hidden, archived), sort order, product
+  count. `D-107`.
+- **Create/Edit:** name, slug, description, SEO title/description, sort order, visibility;
+  archive/restore. Archiving is blocked while products reference the category.
+- Shop dropdown, mobile menu, footer Shop column, and search chips read active categories from the
+  DB; PLP metadata uses the SEO fields. Category image and parent stay unused (flat v1 taxonomy).
 
 ### Coupons
 - CRUD: code, type (flat/percent), value, min order, date window, usage limit.

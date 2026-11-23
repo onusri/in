@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { getWishlistCount } from "@/features/accounts/queries";
 import { getCartCount } from "@/features/cart/queries";
+import type { NavLink } from "@/features/catalog/lib/nav";
 import { auth } from "@/lib/auth";
 import { getSetting } from "@/lib/settings";
 
@@ -18,7 +19,13 @@ const utilityLinks = [
   { label: "Lookbook", href: "/lookbook" },
 ];
 
-export async function SiteHeader() {
+export async function SiteHeader({
+  categories,
+  collections,
+}: {
+  categories: NavLink[];
+  collections: NavLink[];
+}) {
   const session = await auth();
   const [cartCount, announcement] = await Promise.all([
     getCartCount(),
@@ -43,8 +50,11 @@ export async function SiteHeader() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 text-base font-medium lg:flex" aria-label="Main">
-            <ShopMenu />
+          <nav
+            className="hidden items-center gap-5 text-base font-medium lg:flex"
+            aria-label="Main"
+          >
+            <ShopMenu categories={categories} collections={collections} />
 
             {utilityLinks.map((item) => (
               <Link
@@ -90,7 +100,7 @@ export async function SiteHeader() {
                 </span>
               ) : null}
             </Link>
-            <MobileMenu />
+            <MobileMenu categories={categories} collections={collections} />
           </div>
         </div>
       </HeaderSearchProvider>

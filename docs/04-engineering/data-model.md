@@ -52,7 +52,9 @@ PaymentMethodConfig · MenuItem · Banner/HomeSection · EmailTemplate · Featur
 ## Catalog
 
 ### Category / Collection
-- `Category`: id, name, slug (unique), parentId (nullable), description, image, seo*, sortOrder, isActive, deletedAt.
+- `Category`: id, name, slug (unique), parentId (nullable; unused in v1), description, image
+  (unused in v1), seoTitle/seoDescription, sortOrder, isActive, deletedAt. Admin blocks archive
+  while any product references it (`D-107`).
 - `Collection`: id, name, slug (unique), description, heroImage, isFeatured, startsAt/endsAt, isActive, deletedAt.
 - `ProductCollection`: productId, collectionId (composite PK).
 

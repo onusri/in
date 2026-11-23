@@ -82,6 +82,7 @@
 | UI-38 | P2 | Interaction | Enabled buttons (quick view, wishlist, search, Shop nav) kept the default arrow cursor; Tailwind v4 preflight no longer sets pointer on buttons | `globals.css` | DONE - global base rule: pointer on enabled `button`, `[role="button"]`, `a[href]`, submit/reset/button inputs; disabled excluded |
 | UI-39 | P1 | Admin | Collections had no management screen; owner changes required code (`FR-ADM-05`) | `src/app/admin/collections/**`, `src/features/admin/collections-*`; hero/schedule wired to storefront | DONE - list/create/edit, archive/restore, IST schedule, storefront enforcement and hero image (`D-105`) |
 | UI-40 | P1 | Admin | Size guides had no management screen and no data; the owner could not publish measurements (`FR-ADM-05`/`FR-CAT-08`) | `src/app/admin/size-guides/**`, `src/features/admin/size-guides-*`; PDP size-guide accordion | DONE - list/create/edit, grid editor, delete, active-category options (`D-106`) |
+| UI-41 | P1 | Admin/Nav | Categories had no management screen; shop/mobile/footer/search category links were hardcoded (`FR-ADM-05`) | `src/app/admin/categories/**`; `shop-menu`, `mobile-menu`, `site-footer`, search page; PLP metadata | DONE - CRUD + archive guard, DB-driven category/collection nav, category SEO metadata (`D-107`) |
 
 ## 4. Execution waves
 
@@ -128,6 +129,20 @@ feature-building session; the UI session only prepares layout space where nothin
   `EMPTY_ROW` and `DUPLICATE_COLUMN` before any write.
 - Smoke: `/admin/size-guides` and `/admin/size-guides/new` → 307 to `/login` when signed out
   (auth guard).
+
+### 2026-11-23 — Admin categories + DB-driven nav (`D-107`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 65/65 pass.
+- `npm run build` — pass (39 routes, including `/admin/categories`,
+  `/admin/categories/new`, `/admin/categories/[id]`).
+- Runtime check: 9 categories read (5 live, 4 inactive); archive guard returned
+  `CATEGORY_HAS_PRODUCTS` for Necklaces; invalid sort order returned `INVALID_SORT_ORDER` before a
+  write; nav resolved 5 active categories and Festive / New Arrivals / Bridal.
+- Smoke: `/` and `/shop/necklaces` → 200 (PLP title "Necklaces & Golpota | ONUSRI"); `/search` →
+  200 with DB category chips; `/admin/categories` and `/admin/categories/new` → 307 to `/login`
+  when signed out (auth guard).
 
 ## 6. Definition of done (per fix)
 
