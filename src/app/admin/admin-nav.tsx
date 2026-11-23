@@ -9,6 +9,7 @@ const navigation = [
   { label: "Dashboard", href: "/admin" },
   { label: "Products", href: "/admin/products" },
   { label: "Collections", href: "/admin/collections" },
+  { label: "Size guides", href: "/admin/size-guides" },
   { label: "Orders", href: "/admin/orders" },
   { label: "Newsletter", href: "/admin/newsletter" },
 ];

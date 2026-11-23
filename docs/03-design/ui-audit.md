@@ -81,6 +81,7 @@
 | UI-37 | P2 | Product card | Cards only linked to the PDP; no wishlist, quick add, or quick view in the grid | `product-card.tsx`, `product-grid-client.tsx`, `product-quick-view.tsx`, `product-grid.tsx` | DONE - quiet action rail + floating wishlist heart + shared native-dialog quick view; single-variant adds directly, multi-variant chooses in the modal |
 | UI-38 | P2 | Interaction | Enabled buttons (quick view, wishlist, search, Shop nav) kept the default arrow cursor; Tailwind v4 preflight no longer sets pointer on buttons | `globals.css` | DONE - global base rule: pointer on enabled `button`, `[role="button"]`, `a[href]`, submit/reset/button inputs; disabled excluded |
 | UI-39 | P1 | Admin | Collections had no management screen; owner changes required code (`FR-ADM-05`) | `src/app/admin/collections/**`, `src/features/admin/collections-*`; hero/schedule wired to storefront | DONE - list/create/edit, archive/restore, IST schedule, storefront enforcement and hero image (`D-105`) |
+| UI-40 | P1 | Admin | Size guides had no management screen and no data; the owner could not publish measurements (`FR-ADM-05`/`FR-CAT-08`) | `src/app/admin/size-guides/**`, `src/features/admin/size-guides-*`; PDP size-guide accordion | DONE - list/create/edit, grid editor, delete, active-category options (`D-106`) |
 
 ## 4. Execution waves
 
@@ -115,6 +116,18 @@ feature-building session; the UI session only prepares layout space where nothin
   `/admin/collections/new`, `/admin/collections/[id]`).
 - Smoke: `/collections` and `/collections/bridal` → 200; `/admin/collections` and
   `/admin/collections/new` → 307 to `/login` when signed out (auth guard).
+
+### 2026-11-23 — Admin size guides (`D-106`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 58/58 pass.
+- `npm run build` — pass (37 routes, including `/admin/size-guides`,
+  `/admin/size-guides/new`, `/admin/size-guides/[id]`).
+- Runtime query check: `getAdminSizeGuides` returned 0 (no guides yet); `saveSizeGuide` returned
+  `EMPTY_ROW` and `DUPLICATE_COLUMN` before any write.
+- Smoke: `/admin/size-guides` and `/admin/size-guides/new` → 307 to `/login` when signed out
+  (auth guard).
 
 ## 6. Definition of done (per fix)
 

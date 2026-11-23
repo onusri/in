@@ -148,8 +148,16 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - Products are assigned from the product editor. Manual ordering is not available yet: `/collections`
   keeps a curated order and sorts new collections after it.
 
-### Categories & Size Guides
-- CRUD and product assignment pending (remainder of `FR-ADM-05`).
+### Size Guides
+- **List:** search, category filter, guide/category/unit/row count.
+- **Create/Edit:** name, category (active only), unit, notes, column/row grid editor; delete with
+  confirmation. One guide per category (`D-106`); the product page renders the guide for its
+  category.
+
+### Categories
+- CRUD, ordering, and product assignment pending (remainder of `FR-ADM-05`). The shop, mobile,
+  footer, and search category links are still hardcoded; wire them to DB categories before exposing
+  category editing (see `D-106`).
 
 ### Coupons
 - CRUD: code, type (flat/percent), value, min order, date window, usage limit.

@@ -85,7 +85,7 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 - id, productId, `filePath` (ImageKit), url, alt, width, height, position, isPrimary.
 
 ### SizeGuide
-- id, name, categoryId (nullable), unit (`IN|CM`), rows (JSON table), notes.
+- id, name, categoryId (nullable), unit (`IN|CM`), rows (JSON array of objects keyed by column label), notes. The admin requires a category and enforces one guide per category; the product page renders the first guide for its category (`D-106`).
 
 ### Review
 - id, productId, customerId (nullable), rating (1–5), title, body, isApproved, createdAt.

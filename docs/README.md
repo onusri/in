@@ -71,7 +71,7 @@ Use these consistently at the top of any document:
   ONUSRI Axomiya Gohona, short ONUSRI (`D-104`); legal/client review pending
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
-- Admin: **orders + products/inventory + collections built** — dashboard, orders, statuses, packing slip, product/variant/stock editor, collection editor with hero/schedule/archive (`D-067`/`D-072`/`D-105`); categories and size guides next
+- Admin: **orders, products/inventory, collections, size guides built** — dashboard, order flow, product/variant/stock editor, collection editor (hero/schedule/archive), size-guide grid editor (`D-067`/`D-072`/`D-105`/`D-106`); categories next (needs DB-driven nav links)
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)
 - UI/UX: **workstream active** — design tokens, primitives, a11y nav, mobile filter sheet,
