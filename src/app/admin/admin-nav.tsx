@@ -13,6 +13,7 @@ const navigation = [
   { label: "Size guides", href: "/admin/size-guides" },
   { label: "Orders", href: "/admin/orders" },
   { label: "Newsletter", href: "/admin/newsletter" },
+  { label: "Settings", href: "/admin/settings" },
 ];
 
 export function AdminNav() {

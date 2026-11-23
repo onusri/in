@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getWishlistCount } from "@/features/accounts/queries";
 import { getCartCount } from "@/features/cart/queries";
 import type { NavLink } from "@/features/catalog/lib/nav";
+import { isAnnouncementLive } from "@/lib/announcement";
 import { auth } from "@/lib/auth";
 import { getSetting } from "@/lib/settings";
 
@@ -27,15 +28,17 @@ export async function SiteHeader({
   collections: NavLink[];
 }) {
   const session = await auth();
-  const [cartCount, announcement] = await Promise.all([
+  const [cartCount, announcement, announcementEndsAt] = await Promise.all([
     getCartCount(),
     getSetting("system.announcement"),
+    getSetting("system.announcementEndsAt"),
   ]);
+  const liveAnnouncement = isAnnouncementLive(announcement, announcementEndsAt) ? announcement : "";
   const wishlistCount = session?.user?.id ? await getWishlistCount(session.user.id) : 0;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
-      <TopBar signedIn={Boolean(session?.user?.id)} announcement={announcement} />
+      <TopBar signedIn={Boolean(session?.user?.id)} announcement={liveAnnouncement} />
 
       <HeaderSearchProvider>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">

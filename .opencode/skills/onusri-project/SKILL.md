@@ -24,7 +24,7 @@ conflict and log the change.
 - **Repo:** `F:\Onusri`. Docs live in `docs/`; client-safe material in `client/`.
 - **Phase:** Active build — feature and UI/UX workstreams run in parallel (`D-058`, `D-074`).
   Storefront catalogue/cart/COD checkout/accounts/search and admin orders/products/collections/categories/size
-  guides are built; the UI audit is current (`03-design/ui-audit.md`).
+  guides/settings are built; the UI audit is current (`03-design/ui-audit.md`).
 - **Source of truth:** `docs/07-decisions/decision-log.md` beats every other doc.
 
 Read first when context is unclear, in order: `docs/README.md` → `docs/07-decisions/decision-log.md`
@@ -188,14 +188,15 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 
 ## 10. Current snapshot (verify against the decision log — it may have moved)
 
-- Decisions logged: `D-001`…`D-107`; ADR-0001 accepted (Next.js full-stack).
+- Decisions logged: `D-001`…`D-108`; ADR-0001 accepted (Next.js full-stack).
 - **Workstreams:** feature build and UI/UX polish run in parallel (`D-074`); UI rules are binding
   on both (`D-076`).
 - **Built:** storefront catalogue/PLP/PDP, guest cart, COD checkout with OTP, OTP accounts,
   orders/tracking, wishlist, addresses, search, admin orders and product/inventory CRUD, admin
   collections (hero/schedule/archive), admin categories (SEO/sort/archive guard), admin size guides
-  (grid editor), DB-driven category/collection navigation, newsletter capture/admin list, SEO
-  foundations; seeded Assamese jewellery catalogue with placeholder imagery.
+  (grid editor), settings hub with audit/restore and announcement expiry, DB-driven
+  category/collection navigation, newsletter capture/admin list, SEO foundations; seeded Assamese
+  jewellery catalogue with placeholder imagery.
 - **Brand/catalogue:** **jewellery only** — Mekhela Sador/outfits removed from docs, code, seed, and
   database (`D-103`). Full name ONUSRI Axomiya Gohona, short ONUSRI (`D-104`). Shipping restricted
   to Assam + Northeast (`D-086`); launch promo 10% off selected bridal pieces through 27 Nov 2026
@@ -203,8 +204,8 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 - **UI state:** audit Waves A–D executed (`D-075`); tokens, primitives, a11y nav, filter sheet,
   sticky PDP CTA, product-card quick actions, footer/newsletter, system states done. Open: gallery
   lightbox, availability filter, coupons, pagination, newsletter campaign sending (`UI-24`/`UI-35`).
-- **Next milestones:** Razorpay after KYC; remaining admin sections (coupons, content/settings);
-  data-driven home collection cards; client photography/SKU/GST/domain for launch.
+- **Next milestones:** Razorpay after KYC; remaining admin sections (coupons, content/blog/lookbook,
+  design requests); data-driven home collection cards; client photography/SKU/GST/domain for launch.
 - Blocking client items: see `docs/README.md` “Current state” and `06-project/client-dependencies.md`.
 
 ## 11. UI/UX workstream rules (`D-074`/`D-076`)

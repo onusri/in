@@ -178,12 +178,16 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - List, order history, contact.
 
 ### Settings (config-first — `D-031`/`D-032`)
-- Grouped hub: Store, Tax, Shipping, COD, Payments, Commerce, Content, SEO, Notifications, Access, System.
-- Inline validation + help text, preview for content, confirmation for dangerous changes.
-- **RBAC:** OWNER edits all; STAFF limited to catalogue/orders/content (enforced server-side).
-- **Audit log** view (who/what/when, before→after) with one-click revert.
-- Danger guards: cannot disable all payment methods, set invalid tax, or delete a non-empty category.
-- No secrets ever shown or editable here.
+- **Built (`D-108`):** grouped hub for live registry keys — Tax (default GST rate), Shipping &
+  commerce (free/ flat), Cash on delivery (enabled, cap), Announcement (text, IST end date).
+  Paise-backed values use rupee inputs.
+- **Validation/UX:** registry Zod validation, inline errors + summary, Default/Custom badges,
+  COD-disable confirmation; no-op saves report "No changes".
+- **RBAC:** OWNER edits all; STAFF edits only `system.announcement` + end date (server-enforced).
+- **Audit:** append-only `SettingAudit` at `/admin/settings/audit` (owner-only) with one-click
+  restore; restores are audited too.
+- **Hidden for now:** store name/currency/contact email, tax-inclusive flag, SEO defaults, and
+  maintenance mode stay non-editable until wired. No secrets.
 
 ---
 

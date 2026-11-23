@@ -1,7 +1,7 @@
 # Configuration & Admin Settings
 
-**Status:** CONFIRMED (`D-031`, `D-032`)
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED (`D-031`, `D-032`, `D-108`)
+**Last updated:** 2026-11-23
 
 **Principle — config-first:** no hardcoded business values. Defaults live in **code**; overrides live
 in the **database** and are editable in the **admin**. Secrets and infrastructure stay in **env**.
@@ -36,15 +36,16 @@ Admin edits **values, not algorithms**. These remain in code/env for safety:
 2. **User-facing config:** DB override → code default.
 3. **Structured config:** database rows, seeded with defaults.
 
-Settings are cached server-side and invalidated on save (`revalidateTag('settings')`). Components
-read through typed accessors, never raw tables.
+Settings are read per request through typed accessors, never raw tables. Admin saves revalidate the
+storefront layout and affected pages (`D-108`); no deploy is required.
 
 ## 4. Config model
 
 ### 4.1 Typed key/value settings
 - `Setting` table (`key`, `value` JSONB, `group`, `type`, `isPublic`, `schemaVersion`, `updatedBy`, `updatedAt`).
 - Code **registry** (`config/settings.ts`): each key declares `default`, `zodSchema`, `label`,
-  `description`, `group`, `permission` (owner/staff), and `isPublic`.
+  `description`, `group`, `permission` (owner/staff), `isPublic`, and optional `adminEditable`
+  / `input` UI hints. Only wired keys are `adminEditable` (`D-108`).
 - `getSetting()` / `getSettings()` server accessors; admin forms generated and validated from the registry.
 - Adding a setting = one registry entry + default; it becomes editable with no new UI code.
 
@@ -77,13 +78,16 @@ functional out of the box. Changing a default is a code change; the client's ove
 
 ## 6. Admin UX & RBAC
 
-- **Settings hub**: grouped, searchable, with inline help text from the registry.
-- **Roles:** `OWNER` edits everything; `STAFF` is limited to catalogue/orders/content (no tax,
-  payments, roles, or destructive settings) — enforced **server-side**.
-- **Validation** before save; **preview** for content; **confirm** for dangerous changes.
+- **Settings hub (`D-108`):** grouped, registry-driven, inline help text; only live settings are
+  shown. Paise-backed values use rupee inputs.
+- **Roles:** `OWNER` edits every visible setting; `STAFF` edits only `system.announcement` and its
+  end date; owner-only changes are rejected **server-side**.
+- **Validation:** registry Zod schemas; inline errors + summary; COD-disable confirmation; no-op
+  saves report "No changes".
 - **Danger guards:** cannot disable all payment methods, set an invalid tax rate, or delete a
   category that has products.
-- **Audit log:** every change records who, what, when, and before→after.
+- **Audit log:** `/admin/settings/audit` (owner-only) records who, what, when, and before→after in
+  an append-only `SettingAudit`; one-click restore is also audited.
 - **Draft/publish** for content; **optimistic concurrency** (`updatedAt`) to avoid overwrites.
 
 ## 7. Safety & audit

@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { RotatingPhrase } from "@/components/common/rotating-phrase";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
+import { isAnnouncementLive } from "@/lib/announcement";
 import { brand, brandSeo } from "@/lib/brand";
 import { formatInr } from "@/lib/money";
 import { getSetting } from "@/lib/settings";
@@ -30,13 +31,17 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [newArrivals, featured, announcement, freeShippingPaise, codEnabled] = await Promise.all([
-    getNewArrivals(4),
-    getFeaturedProducts(4),
-    getSetting("system.announcement"),
-    getSetting("commerce.freeShippingThresholdPaise"),
-    getSetting("cod.enabled"),
-  ]);
+  const [newArrivals, featured, announcement, announcementEndsAt, freeShippingPaise, codEnabled] =
+    await Promise.all([
+      getNewArrivals(4),
+      getFeaturedProducts(4),
+      getSetting("system.announcement"),
+      getSetting("system.announcementEndsAt"),
+      getSetting("commerce.freeShippingThresholdPaise"),
+      getSetting("cod.enabled"),
+    ]);
+
+  const liveAnnouncement = isAnnouncementLive(announcement, announcementEndsAt) ? announcement : "";
 
   const highlights: HeroHighlight[] = [
     { icon: Truck, label: `Free shipping above ${formatInr(freeShippingPaise)}` },
@@ -92,12 +97,12 @@ export default async function HomePage() {
         <HeroRibbon highlights={highlights} />
       </section>
 
-      {announcement ? (
+      {liveAnnouncement ? (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 rounded-lg border border-brass-soft bg-brass-soft/20 p-5 sm:flex-row sm:items-center sm:p-6">
             <div>
               <p className="text-xs tracking-[0.22em] text-muted uppercase">The wedding edit</p>
-              <p className="mt-1 font-display text-h3 text-ink">{announcement}</p>
+              <p className="mt-1 font-display text-h3 text-ink">{liveAnnouncement}</p>
             </div>
             <Link
               href="/collections/bridal"

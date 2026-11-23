@@ -12,3 +12,9 @@ export async function requireAdmin() {
   if (!isAdminRole(session.user.role)) redirect("/account");
   return session;
 }
+
+export async function requireOwner() {
+  const session = await requireAdmin();
+  if (session.user.role !== "OWNER") redirect("/admin");
+  return session;
+}

@@ -67,7 +67,7 @@
 | UI-23 | Dep | Product card | Sold-out state needed stock in `ProductCardData` | `catalog/queries.ts` | DONE - `inStock` derived from inventory |
 | UI-24 | Dep | Cart/PLP | Coupon field, pagination, availability filter, gallery lightbox are feature-level | `ui-inventory.md` | DEPENDENCY |
 | UI-25 | Dep | Taxonomy/nav | Header/mobile menu/seed still use Sarees, Lehengas, Kurta Sets, Dupattas; replace with the Assamese range (`D-085`) | feature session (categories/seed/nav data) | DONE - Assamese categories, collections, seed and nav (`D-089`) |
-| UI-26 | Dep | Home/announcement | Launch promotion (10% off selected bridal pieces through 27 Nov 2026) needs announcement copy, homepage banner, and config (`D-087`) | feature + UI | DONE - `system.announcement` + home band + sale prices; admin editing/auto-expiry pending |
+| UI-26 | Dep | Home/announcement | Launch promotion (10% off selected bridal pieces through 27 Nov 2026) needs announcement copy, homepage banner, and config (`D-087`) | feature + UI | DONE - `system.announcement` + home band + sale prices; admin editing and IST auto-expiry via `system.announcementEndsAt` (`D-108`); set the end date in Settings |
 | UI-27 | Dep | Contact/footer | Publish confirmed phones, address, hours, WhatsApp, Facebook, and map; no public email (`D-088`) | UI content | DONE - contact page + footer + structured data |
 | UI-28 | Dep | PLP/PDP | Replace placeholder photography with client photos/references when supplied (`D-088`); placeholders stay meanwhile | client + UI | PARTIAL - client hero supplied; product photography pending |
 | UI-29 | Dep | Checkout/copy | Copy states Assam + Northeast; final serviceable pincode list/restriction still pending (`D-086`/C-14) | feature data | DEPENDENCY |
@@ -83,6 +83,7 @@
 | UI-39 | P1 | Admin | Collections had no management screen; owner changes required code (`FR-ADM-05`) | `src/app/admin/collections/**`, `src/features/admin/collections-*`; hero/schedule wired to storefront | DONE - list/create/edit, archive/restore, IST schedule, storefront enforcement and hero image (`D-105`) |
 | UI-40 | P1 | Admin | Size guides had no management screen and no data; the owner could not publish measurements (`FR-ADM-05`/`FR-CAT-08`) | `src/app/admin/size-guides/**`, `src/features/admin/size-guides-*`; PDP size-guide accordion | DONE - list/create/edit, grid editor, delete, active-category options (`D-106`) |
 | UI-41 | P1 | Admin/Nav | Categories had no management screen; shop/mobile/footer/search category links were hardcoded (`FR-ADM-05`) | `src/app/admin/categories/**`; `shop-menu`, `mobile-menu`, `site-footer`, search page; PLP metadata | DONE - CRUD + archive guard, DB-driven category/collection nav, category SEO metadata (`D-107`) |
+| UI-42 | P1 | Admin | Settings had code defaults and DB overrides but no admin screen or audit trail (`FR-ADM-10`/`FR-ADM-11`) | `/admin/settings`, `/admin/settings/audit`; `SettingAudit` | DONE - live settings hub, rupee inputs, RBAC, COD confirmation, append-only audit + restore, announcement expiry (`D-108`) |
 
 ## 4. Execution waves
 
@@ -143,6 +144,18 @@ feature-building session; the UI session only prepares layout space where nothin
 - Smoke: `/` and `/shop/necklaces` → 200 (PLP title "Necklaces & Golpota | ONUSRI"); `/search` →
   200 with DB category chips; `/admin/categories` and `/admin/categories/new` → 307 to `/login`
   when signed out (auth guard).
+
+### 2026-11-23 — Admin settings (`D-108`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 73/73 pass.
+- `npm run build` — pass (41 routes, including `/admin/settings` and `/admin/settings/audit`).
+- Runtime check: no-change save returned `changed: []`; a STAFF change to the GST rate returned
+  `FORBIDDEN`; invalid paise and an invalid calendar date returned `INVALID_SETTING`; the audit log
+  was empty; the existing `system.announcement` override is present.
+- Smoke: `/` and `/cart` → 200 (announcement visible with no end date); `/admin/settings` and
+  `/admin/settings/audit` → 307 to `/login` when signed out (auth guard).
 
 ## 6. Definition of done (per fix)
 
