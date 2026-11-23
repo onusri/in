@@ -1,7 +1,7 @@
 # Content & Microcopy Style Guide
 
-**Status:** CONFIRMED — voice/audience confirmed (`D-084`); copy rules living.
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED — voice/audience confirmed (`D-084`); jewellery-only range (`D-103`); name usage (`D-104`).
+**Last updated:** 2026-11-23
 **Page copy source:** [`site-copy.md`](site-copy.md) - page-by-page copy deck (draft for client review).
 
 Governs all customer- and admin-facing copy. Keep it practical: these rules should let anyone
@@ -12,8 +12,9 @@ write consistent copy without asking.
 ## 1. Voice
 
 - **Elegant & refined** (`D-084`): warm, assured, precise. Confident without being salesy.
-- Primary audience: **bridal customers in Assam and the Northeast**.
-- Address the customer as **"you"**. Refer to the brand as **Onusri** (wordmark **ONUSRI**).
+- Primary audience: **Assamese jewellery customers in Assam and the Northeast**; bridal is the lead edit (`D-090`/`D-103`).
+- Address the customer as **"you"**. Refer to the brand as **Onusri** (wordmark **ONUSRI**; full name
+  **ONUSRI Axomiya Gohona** on legal, auth, footer, and documentation surfaces — `D-104`).
 - Concrete over abstract: "hand-set stones on a silver base" not "exquisite craftsmanship".
 
 ## 2. Grammar & mechanics
@@ -35,15 +36,15 @@ write consistent copy without asking.
 
 - Pattern: `[Craft/Material] [Item] [Distinguishing detail]` e.g. "Kesaxun Bridal Set with Pearl Drop".
 - Use the Assamese terms with consistent spelling: **Kesaxun**, **Dhulbiri**, **Golpota**,
-  **Axomiya gohona**, **Mekhela Sador**.
-- Never use saree, lehenga, kurta set, or dupatta — they are not part of the range (`D-085`).
+  **Axomiya gohona**.
+- Never use Mekhela Sador, outfit, bridal outfit, saree, lehenga, kurta set, or dupatta — they are
+  not part of the range (`D-103`).
 - No ALL CAPS, no keyword stuffing. Keep under ~60 chars for SEO titles.
 
 ## 5. Sizes & measurements
 
-- **Mekhela Sador:** use standard labels (XS–XXL) plus bust/waist/hip in **inches** (and cm in the guide).
-- Jewellery: length in cm/inches; specify adjustable where true.
-- Always link the size guide; never guess.
+- Jewellery: length in cm/inches; bangle/ring sizes; specify adjustable where true.
+- Always link the size guide; never guess. There are no apparel size charts (`D-103`).
 
 ## 6. Standard microcopy
 
@@ -96,8 +97,8 @@ write consistent copy without asking.
 
 | Do | Don't |
 |---|---|
-| "Handcrafted in Duliajan" | "Best quality ever!!" |
+| "Designed in Duliajan" | "Handcrafted in Duliajan" (as a blanket claim) |
 | "Ships in 3–5 business days" | "Fast shipping" |
 | "Only 2 left" (true) | "Hurry, almost gone!" (fake) |
 | "incl. GST" visible | "Taxes calculated at checkout" (as a surprise) |
-| "Mekhela Sador" | "saree" / "lehenga" |
+| "ONUSRI" / "ONUSRI Axomiya Gohona" | "ONUSREI" / "saree" / "lehenga" / "outfit" |

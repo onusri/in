@@ -1,7 +1,7 @@
 # Open Questions
 
 **Status:** OPEN (living document)
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 Status values: `OPEN` · `ANSWERED` · `BLOCKING` (stops work) · `DEFERRED`.
 Owner is who must answer. When answered, record the answer inline and also log the
@@ -24,7 +24,7 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-013 | Do products need made-to-order / lead-time handling (bespoke + ready-to-ship)? | Client | Inventory model | ANSWERED |
 | Q-014 | Review moderation: pre-moderate or auto-publish? | Client | Admin, reviews | DEFERRED (post-v1) |
 | Q-015 | Legal pages needed: privacy, T&C, shipping/returns, contact — client-provided or drafted? | Client | Launch compliance | ANSWERED |
-| Q-016 | Is Onusri an Assamese jewellery brand only, or should the site also include outfits (sarees, lehengas, kurta sets, dupattas) as planned in `D-016`? Public profiles describe a jewellery store. | Client | Catalogue taxonomy, homepage, copy, photography brief | ANSWERED |
+| Q-016 | Is Onusri an Assamese jewellery brand only, or should the site also include outfits (sarees, lehengas, kurta sets, dupattas) as planned in `D-016`? Public profiles describe a jewellery store. | Client | Catalogue taxonomy, homepage, copy, photography brief | ANSWERED (`D-085`, refined by `D-103` — jewellery only) |
 | Q-017 | Confirm the public brand details before publishing: brand spelling (Axomiya/Akhomiya), phone numbers, store address/hours, email, Instagram profile, WhatsApp, and the wedding-season promotion (through 27 Nov 2026). | Client | Contact/footer/social links, promo content, structured data | ANSWERED |
 
 ---
@@ -58,5 +58,8 @@ resulting decision in `docs/07-decisions/decision-log.md`.
     placeholders (`D-088`).
   - Brand identity/voice (`D-084`), shipping **Assam + Northeast** (`D-086`), and the 10% bridal
     promotion through 27 Nov 2026 (`D-087`) were also confirmed.
+- **Corrections — 2026-11-23** (`08-meetings/2026-11-23-jewellery-only-brand-name.md`):
+  - Range is **jewellery only**; Mekhela Sador/bridal outfits removed (`D-103`).
+  - Full name is **ONUSRI Axomiya Gohona**, short name **ONUSRI**; no "ONUSREI" (`D-104`).
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

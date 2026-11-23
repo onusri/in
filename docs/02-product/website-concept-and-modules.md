@@ -1,7 +1,7 @@
 # Website Concept, Modules & Design Considerations
 
-**Status:** CONFIRMED — IA/navigation (`D-038`) and homepage composition (`D-039`) approved; brand profile `D-084`, taxonomy `D-085`, shipping `D-086`, launch details `D-087`/`D-088`
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED — IA/navigation (`D-038`) and homepage composition (`D-039`) approved; brand profile `D-084`, jewellery-only taxonomy `D-103`, shipping `D-086`, launch details `D-087`/`D-088`
+**Last updated:** 2026-11-23
 
 Master overview of **what we are building and how it fits together**. This page is a map; detail
 lives in the linked docs, which remain the source of truth.
@@ -11,8 +11,8 @@ lives in the linked docs, which remain the source of truth.
 ## 1. Website concept
 
 - **What:** a direct-to-consumer (D2C) **website + web application** for Onusri — Assamese
-  jewellery (**Axomiya gohona**) and **Mekhela Sador** in Assam and the Northeast — built as one
-  full-stack Next.js application.
+  jewellery (**Axomiya gohona**) in Assam and the Northeast — built as one full-stack Next.js
+  application.
 - **Who:** bridal customers in Assam and the Northeast; see `personas.md`.
 - **Promise:** heirloom-quality Assamese craft made personal — ready-to-ship and bespoke — with a
   storefront that feels trustworthy and considered.
@@ -29,7 +29,6 @@ lives in the linked docs, which remain the source of truth.
 ```
 Shop ▾
   ├─ Jewellery  (Necklaces incl. Golpota, Earrings & earcuffs, Bridal sets, Bangles & bracelets, Rings)
-  ├─ Outfits    (Mekhela Sador, Bridal outfits)
   └─ Collections (Bridal, Festive, New Arrivals, Kesaxun, Dhulbiri, Golpota, Silver/Earcuffs, Copper bridal sets)
 Custom Design
 Lookbook
@@ -41,11 +40,11 @@ Contact
 
 **Footer:**
 
-- **Shop:** Jewellery, Mekhela Sador, Collections, New Arrivals
+- **Shop:** Jewellery, Collections, New Arrivals, Bridal
 - **Help:** Shipping & Returns, FAQ, Size Guide, Contact
 - **About:** Our Story, Craft, Custom Design
 - **Legal:** Privacy, Terms, Shipping & Returns
-- **Social** + **Newsletter/WhatsApp signup**
+- **Social** + **email newsletter signup** (`D-098`)
 
 **Sitemap:**
 
@@ -127,7 +126,7 @@ international shipping/currency.
 
 ## 7. Confirmations
 
-- **IA / navigation** — approved (`D-038`); submenu updated for the Assamese range (`D-085`).
+- **IA / navigation** — approved (`D-038`); outfit column removed for the jewellery-only range (`D-103`).
 - **Homepage composition** — approved (`D-039`); launch offer slot added (`D-087`).
 - **Brand profile/voice** — confirmed (`D-084`).
 - **Shipping** — Assam + Northeast at launch (`D-086`).

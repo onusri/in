@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: brandSeo.title,
-    template: "%s | Onusri",
+    template: "%s | ONUSRI",
   },
   description: brandSeo.description,
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Onusri",
+    siteName: "ONUSRI",
     title: brandSeo.title,
     description: brandSeo.description,
   },

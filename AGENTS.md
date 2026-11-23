@@ -1,7 +1,9 @@
 # Onusri — Agent Instructions
 
-This repository is the **Onusri** e-commerce project — **ONUSRI**, an Assamese jewellery
-(Axomiya gohona) and Mekhela Sador store in Duliajan, Assam.
+This repository is the **Onusri** e-commerce project — **ONUSRI Axomiya Gohona** (short name
+**ONUSRI**), an **Assamese jewellery (Axomiya gohona) only** store in Duliajan, Assam. No Mekhela
+Sador or outfits. Use the short name for the wordmark/header/SEO; the full name for legal, auth,
+footer, and documentation (`D-103`/`D-104`).
 
 **Before doing any work, load and follow the `onusri-project` skill**
 (`.opencode/skills/onusri-project/SKILL.md`). It defines the agent's role as the full delivery team,

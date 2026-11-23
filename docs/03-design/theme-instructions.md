@@ -1,7 +1,7 @@
 # Theme Instructions (Design System Spec)
 
 **Status:** CONFIRMED — tokens implemented in `src/app/globals.css` (`D-075`); palette fixed by `D-049`/`D-051`, brand profile `D-084`, final kit swap still possible (`D-019`).
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 **Compliance:** every UI change must also follow [`ui-guardrails.md`](ui-guardrails.md) (`D-076`).
 
 > Visual language (mood, palette usage, type pairing, imagery, motion): [`design-language.md`](design-language.md).
@@ -138,7 +138,8 @@ Every interactive component must define: **default · hover · focus-visible · 
 
 - **Pricing:** always format `₹` with Indian grouping; show original vs sale price with strikethrough; state "incl. GST" explicitly.
 - **Jewellery imagery:** support pinch-zoom/hover zoom; consistent background; warn that "screen colours may vary slightly."
-- **Mekhela Sador:** show the size-guide link next to the size selector; show model height/size worn if available.
+- **Jewellery sizing:** show the size/length guide link next to the selector; show model/scale
+  reference if available. No apparel size charts (`D-103`).
 - **Stock:** `Sold out` badge + disabled add-to-cart; low-stock hint ("Only 2 left") optional.
 - **Trust:** surface delivery estimate, COD availability, returns link near the buy CTA.
 - **Custom design:** emphasise the human follow-up and expected response time.

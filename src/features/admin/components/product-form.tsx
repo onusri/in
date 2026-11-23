@@ -19,7 +19,6 @@ import type {
   AdminProductFormPayload,
   AdminProductImageInput,
   AdminProductStatus,
-  AdminProductType,
   AdminProductVariantInput,
 } from "../product-types";
 
@@ -599,18 +598,10 @@ export function ProductForm({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="productType">Product type</Label>
-                <select
-                  id="productType"
-                  value={form.productType}
-                  onChange={(event) =>
-                    setField("productType", event.target.value as AdminProductType)
-                  }
-                  className={selectClass}
-                >
-                  <option value="JEWELLERY">Jewellery</option>
-                  <option value="OUTFIT">Outfit</option>
-                </select>
+                <Label>Product type</Label>
+                <p className="flex h-11 items-center rounded-md border border-border bg-bg px-3 text-sm text-muted">
+                  Jewellery
+                </p>
               </div>
 
               <label className="flex items-start gap-2 text-sm">

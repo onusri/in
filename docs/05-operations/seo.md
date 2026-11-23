@@ -1,7 +1,7 @@
 # SEO Plan
 
 **Status:** CONFIRMED — technical foundations built (`D-073`); content/GSC pending
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 SEO is a primary acquisition channel. Next.js gives SSR/ISR; the plan below ensures products and
 content are fully indexable.
@@ -18,6 +18,8 @@ content are fully indexable.
 - **Canonicals:** self-referencing; filters/sorts canonicalise to base category URL to avoid duplicate content.
 - **Noindex:** auth, account, cart, checkout, order confirmation, search, and coming-soon placeholders; only indexable storefront pages enter the sitemap.
 - **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
+- **Removed URLs:** the retired outfit routes (`/shop/mekhela-sador`, `/shop/bridal-outfits`, and
+  the three outfit product URLs) permanently redirect to the closest jewellery page (`D-103`).
 - **Slugs:** human-readable, stable (`/product/kundan-choker-pearl-drop`); redirect old→new on change (301).
 - **Headings:** single H1 per page; logical hierarchy.
 - **Images:** descriptive `alt`, meaningful filenames, responsive sizes, lazy below fold.
@@ -42,7 +44,7 @@ Validate with Google Rich Results Test before launch.
 ## Keyword & content strategy
 
 - **Product/collection pages** target transactional intent ("Assamese bridal jewellery online",
-  "Mekhela Sador online", "Kesaxun bridal set").
+  "Kesaxun bridal set", "Golpota necklace", "silver earcuffs").
 - **Blog** targets informational intent (styling guides, "how to choose a bridal set", care guides) linking to collections.
 - **Lookbook** targets brand/aspirational queries and social sharing.
 - One page per intent; no cannibalisation.
@@ -53,7 +55,14 @@ Validate with Google Rich Results Test before launch.
   Use the confirmed details: ONUSRI, Gogoi Market, Duliajan, Assam; phones 6002169326 / 7896779889;
   hours Mon–Sat 10:00–19:00 (`D-088`).
 - Set `areaServed` to Assam + the Northeast at launch (`D-086`).
-- Brand name "Onusri" in title templates: `{Page} | Onusri`.
+- Brand name "Onusri" (short name, `D-104`) in title templates: `{Page} | Onusri`.
+
+## Brand name in metadata (`D-104`)
+
+- SEO titles, OG/social cards, and the title template use the **short name ONUSRI**.
+- The full name **ONUSRI Axomiya Gohona** appears on legal pages, auth pages, the footer brand line,
+  and documentation; it does not replace the short name in titles (length + recognition).
+- Structured data brand name remains `Onusri`; legal-name fields, when added, use the full name.
 
 ## Off-page / launch
 

@@ -1,5 +1,5 @@
 export type AdminProductStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
-export type AdminProductType = "JEWELLERY" | "OUTFIT";
+export type AdminProductType = "JEWELLERY";
 
 export type AdminCategoryOption = {
   id: string;

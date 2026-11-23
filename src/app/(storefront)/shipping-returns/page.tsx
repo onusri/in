@@ -23,7 +23,7 @@ export default async function ShippingReturnsPage() {
       eyebrow="Shipping & returns"
       title="Delivery, COD, and returns"
       updated="22 November 2026"
-      intro="Delivery across Assam and the Northeast at launch. Every order is packed in Duliajan, Assam."
+      intro="Delivery across Assam and the Northeast at launch. Orders are dispatched from Assam."
     >
       <PolicySection title="Where we deliver">
         <p>

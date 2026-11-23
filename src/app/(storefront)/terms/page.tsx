@@ -15,13 +15,13 @@ export default function TermsPage() {
       eyebrow="Terms"
       title="Terms & conditions"
       updated="22 November 2026"
-      intro="These terms apply when you use the Onusri website or place an order with us. By ordering, you accept them."
+      intro="These terms apply when you use the ONUSRI Axomiya Gohona website or place an order with us. By ordering, you accept them."
     >
       <PolicySection title="Our pieces">
         <p>
-          Onusri pieces are handcrafted. Small variations in finish, stone placement, weave, and
-          colour are part of the craft and are not defects. Product pages describe the materials and
-          finish as accurately as we can.
+          ONUSRI Axomiya Gohona designs with Assamese karigars. Small variations in finish, stone
+          placement, and colour are part of the making and are not defects. Product pages describe
+          the materials and finish as accurately as we can.
         </p>
       </PolicySection>
 
@@ -65,15 +65,16 @@ export default function TermsPage() {
 
       <PolicySection title="Bespoke commissions">
         <p>
-          For custom pieces, design, price, and timeline are confirmed in writing before work begins.
-          A bespoke commission is made for you and is non-returnable.
+          For custom pieces, design, price, and timeline are confirmed in writing before work
+          begins. A bespoke commission is made for you and is non-returnable.
         </p>
       </PolicySection>
 
       <PolicySection title="Intellectual property">
         <p>
-          The Onusri name, wordmark, photography, designs, and site content belong to Onusri. You
-          may not copy or use them for commercial purposes without permission.
+          The ONUSRI Axomiya Gohona name, wordmark, photography, designs, and site content belong to
+          ONUSRI Axomiya Gohona. You may not copy or use them for commercial purposes without
+          permission.
         </p>
       </PolicySection>
 

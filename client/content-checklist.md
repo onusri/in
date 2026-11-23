@@ -8,7 +8,7 @@ checklist. A spreadsheet template can be provided for bulk entry.
 ## 1. Categories & collections
 
 - [ ] Confirm your **product types**: Necklaces (incl. Golpota), Earrings & earcuffs, Bridal sets
-      (Kesaxun, Dhulbiri, copper), Bangles & bracelets, Rings, Mekhela Sador, Bridal outfits
+      (Kesaxun, Dhulbiri, copper), Bangles & bracelets, Rings
 - [ ] Confirm your **collections**: Bridal, Festive, New Arrivals, Kesaxun, Dhulbiri, Golpota,
       Silver/earcuffs, Copper bridal sets
 - [ ] We are planning **30–60 products** at launch
@@ -23,7 +23,7 @@ checklist. A spreadsheet template can be provided for bulk entry.
 - [ ] **HSN / GST** category (or your CA can advise)
 - [ ] **Care instructions** (if specific)
 - [ ] **Photos** (see below)
-- [ ] **Size guide** (for Mekhela Sador) or **length details** (for jewellery)
+- [ ] **Size guide** (necklace length, bangle/ring sizes, adjustable notes)
 
 ## 3. Photography
 
@@ -34,13 +34,12 @@ Photography is **not ready yet** — we'll use placeholders until it is. When re
 - [ ] 1 **on-model or scale** shot
 - [ ] Consistent background and colour grading
 - [ ] High resolution (at least ~2000px on the long edge)
-- [ ] Reference images for the agreed style: on-model Mekhela Sador + jewellery, macro detail,
+- [ ] Reference images for the agreed style: on-model jewellery, macro detail,
       flat-lay bridal sets
 
 ## 4. Size guides
 
-- [ ] Mekhela Sador size chart (XS–XXL with bust/waist/hip in inches & cm)
-- [ ] Jewellery lengths (cm/inches), adjustable notes
+- [ ] Jewellery lengths (cm/inches), bangle/ring sizes, adjustable notes
 - [ ] How to measure guidance (we can draft copy for approval)
 
 ## 5. Policies & business info

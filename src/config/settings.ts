@@ -127,8 +127,7 @@ export const settingDefinitions = {
     key: "seo.defaultDescription",
     group: "seo",
     schema: z.string().min(1),
-    defaultValue:
-      "Traditional Assamese jewellery and Mekhela Sador, handcrafted in Duliajan, Assam.",
+    defaultValue: "Traditional Assamese jewellery, designed in Duliajan, Assam.",
     label: "Default SEO description",
     permission: "owner",
     isPublic: true,

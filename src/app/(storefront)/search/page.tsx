@@ -25,7 +25,7 @@ export async function generateMetadata({
 const suggestions = [
   { label: "Kesaxun", href: "/collections/kesaxun" },
   { label: "Necklaces", href: "/shop/necklaces" },
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
+  { label: "Bangles", href: "/shop/bangles-bracelets" },
   { label: "Bridal Sets", href: "/shop/bridal-sets" },
 ];
 
@@ -73,7 +73,7 @@ export default async function SearchPage({
         ) : (
           <EmptyState
             title="Search the collection"
-            description="Use the search bar in the header to find Kesaxun, Golpota, Mekhela Sador, and more."
+            description="Use the search bar in the header to find Kesaxun, Golpota, earcuffs, and more."
           />
         )}
       </div>

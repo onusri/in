@@ -58,18 +58,20 @@ Use these consistently at the top of any document:
 ## Current state of the project
 
 - Phase: **Phase 4 — Admin in progress** (`D-067`)
-- Brand: **ONUSRI** — Assamese jewellery (Axomiya gohona) + Mekhela Sador; Assam/Northeast launch
-  (`D-084`–`D-086`)
+- Brand: **ONUSRI** (full name **ONUSRI Axomiya Gohona**) — **Assamese jewellery only**; no Mekhela
+  Sador or outfits; Assam/Northeast launch; bridal is the lead jewellery edit (`D-084`–`D-090`,
+  `D-103`/`D-104`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); dev OTP scaffold; real MSG91/email OTP pending
-- Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; Assamese sample catalogue and taxonomy refreshed (`D-089`);
-  real SKU data/photography pending
-- Brand copy: **Assamese storefront copy + client hero** live (`D-089`); legal/client review pending
+- Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; **Assamese
+  jewellery-only** sample catalogue and taxonomy (`D-089`/`D-103`); real SKU data/photography pending
+- Brand copy: **Assamese jewellery storefront copy + client hero** live (`D-089`); full name
+  ONUSRI Axomiya Gohona, short ONUSRI (`D-104`); legal/client review pending
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
-- Admin: **orders + products/inventory built** — dashboard, orders, statuses, packing slip, product/variant/stock editor (`D-067`/`D-072`); categories/collections next
+- Admin: **orders + products/inventory + collections built** — dashboard, orders, statuses, packing slip, product/variant/stock editor, collection editor with hero/schedule/archive (`D-067`/`D-072`/`D-105`); categories and size guides next
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)
 - UI/UX: **workstream active** — design tokens, primitives, a11y nav, mobile filter sheet,

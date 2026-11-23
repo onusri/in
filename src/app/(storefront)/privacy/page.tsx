@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy policy"
       updated="22 November 2026"
-      intro="Onusri collects only the information we need to take your order, deliver it, and support you afterwards. This policy explains what we hold and how we use it."
+      intro="ONUSRI Axomiya Gohona collects only the information we need to take your order, deliver it, and support you afterwards. This policy explains what we hold and how we use it."
     >
       <PolicySection title="What we collect">
         <ul className="list-disc space-y-1 pl-5">
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
       <PolicySection title="Who we share it with">
         <p>
           We share only what is needed with our payment provider, delivery partner, SMS/email
-          providers, and hosting/database providers. We may also share information where required
-          by law.
+          providers, and hosting/database providers. We may also share information where required by
+          law.
         </p>
       </PolicySection>
 

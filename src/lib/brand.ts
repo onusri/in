@@ -1,8 +1,9 @@
 export const brand = {
   name: "Onusri",
   wordmark: "ONUSRI",
-  tagline: "Traditional Assamese jewellery, handcrafted in Duliajan.",
-  descriptor: "Axomiya gohona · Mekhela Sador",
+  fullName: "ONUSRI Axomiya Gohona",
+  tagline: "Traditional Assamese jewellery, from Duliajan, Assam.",
+  descriptor: "Axomiya gohona",
   location: "Duliajan, Assam",
   address: "Gogoi Market, Duliajan, Assam",
   hours: "Monday-Saturday, 10:00-19:00. Closed Sunday.",
@@ -14,14 +15,13 @@ export const brand = {
     label: "WhatsApp 6002169326",
     href: "https://wa.me/916002169326",
   },
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Gogoi+Market+Duliajan+Assam",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Gogoi+Market+Duliajan+Assam",
   facebookUrl: "https://www.facebook.com/search/top?q=Onusri%20Duliajan",
   launchShipping: "Assam and the Northeast",
 } as const;
 
 export const brandSeo = {
-  title: "Onusri | Assamese Bridal Jewellery & Mekhela Sador",
+  title: "ONUSRI | Assamese Jewellery",
   description:
-    "Traditional Assamese jewellery and Mekhela Sador, handcrafted in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and copper bridal sets.",
+    "Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and copper bridal sets.",
 } as const;

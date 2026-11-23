@@ -18,7 +18,7 @@ P2/P3 remain useful for later expansion, not for launch prioritisation.
 
 ## P2 — The Festive Gifter (secondary — Rohit, 35, tier-2)
 
-- **Context:** Buying jewellery/outfit for wife, mother, or sister around Diwali/wedding season. Short on time, may pay COD.
+- **Context:** Buying jewellery for wife, mother, or sister around Diwali/wedding season. Short on time, may pay COD.
 - **Needs:** Fast browsing, gift-friendly categories, clear prices, COD, reliable delivery, easy returns.
 - **Friction:** Hidden charges, complicated checkout, no COD.
 - **Wins with:** Filters by occasion/price, COD with pincode check, guest checkout, order tracking link.

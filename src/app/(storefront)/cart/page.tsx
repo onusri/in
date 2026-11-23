@@ -27,7 +27,7 @@ export default async function CartPage() {
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
         <h1 className="mt-3 font-display text-h1 text-ink">Your bag is empty</h1>
         <p className="mt-4 text-muted">
-          Pieces you add will stay here for 30 days. Start with the bridal edit.
+          Pieces you add will stay here for 30 days. Start with a piece you love.
         </p>
         <div className="mt-8 flex justify-center">
           <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
@@ -112,7 +112,7 @@ export default async function CartPage() {
           <div className="mt-6 grid gap-3 border-t border-border pt-5 text-xs text-muted">
             <div className="flex items-center gap-2">
               <BadgeCheck className="size-4 text-accent" />
-              Handcrafted in Duliajan
+              Designed in Duliajan
             </div>
             <div className="flex items-center gap-2">
               <Truck className="size-4 text-accent" />

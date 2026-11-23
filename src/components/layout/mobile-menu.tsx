@@ -13,15 +13,9 @@ const jewellery = [
   { label: "Rings", href: "/shop/rings" },
 ];
 
-const outfits = [
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
-  { label: "Bridal Outfits", href: "/shop/bridal-outfits" },
-];
-
 const collections = [
   { label: "Festive jewellery", href: "/collections/festive" },
   { label: "New arrivals", href: "/collections/new-arrivals" },
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
   { label: "Bridal", href: "/collections/bridal" },
   { label: "All collections", href: "/collections" },
 ];
@@ -134,7 +128,6 @@ export function MobileMenu() {
               <div className="flex-1 overflow-y-auto px-6 py-6">
                 <div className="space-y-7">
                   <MenuGroup title="Jewellery" links={jewellery} onNavigate={close} />
-                  <MenuGroup title="Outfits" links={outfits} onNavigate={close} />
                   <MenuGroup title="Collections" links={collections} onNavigate={close} />
 
                   <div className="grid gap-1 border-t border-border pt-6 text-sm">

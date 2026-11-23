@@ -1,7 +1,7 @@
 # Decision Log
 
 **Status:** LIVING — **append-only**
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 The authoritative record of every meaningful decision. **Never edit or delete history.** To reverse a
 decision, add a new entry that supersedes it and reference the old ID.
@@ -119,6 +119,9 @@ Source: link to the meeting note, ADR, or requirement that led to it.
 | D-100 | 2026-11-22 | **Product-title typography:** product names (PDP H1, product cards, cart lines) use **Inter medium**, not Cinzel. Cinzel stays for page/section headings, collection names and brand statements. Existing `text-h1/h3` sizes are kept; only the family/weight changes. | CONFIRMED | Bridge: the display serif on product names felt too fancy and slowed scanning; retail names read better in the UI face | - | `08-meetings/2026-11-22-product-title-type.md`; `03-design/ui-audit.md` UI-36 |
 | D-101 | 2026-11-22 | **Site-wide product-card quick actions:** add a floating wishlist heart and an always-visible quiet action rail (**Add to cart** for a single variant, **Choose options** for multi-variant) plus a **Quick view** trigger. One shared `ProductQuickView` native `<dialog>` (portalled, focus/scroll-locked) handles variant choice, add to cart, wishlist, and a full-details link. Card data now carries variants + short description; grids fetch wishlist state. Outline card CTA preserves red for primary actions. Fixes the nested-interactive card-link issue. | CONFIRMED | Bridge direction: quick add / wishlist / quick view without leaving the grid; keep touch-safe actions and the heirloom-modern system | - | `08-meetings/2026-11-22-product-card-quick-actions.md`; `03-design/ui-audit.md` UI-15/UI-37 |
 | D-102 | 2026-11-22 | **Global interactive cursor:** add a base rule so enabled `button`, `[role="button"]`, `a[href]`, and submit/reset/button inputs use `cursor: pointer`; disabled controls are excluded. Root cause: Tailwind v4 preflight leaves native buttons on the browser's default arrow. | CONFIRMED | Bridge bug report: quick view, wishlist, search, Shop nav and others showed the default cursor | - | `08-meetings/2026-11-22-pointer-cursors.md`; `03-design/ui-audit.md` UI-38 |
+| D-103 | 2026-11-23 | **ONUSRI is a jewellery-only house:** the range is **Assamese jewellery (Axomiya gohona) only**. Remove Mekhela Sador, Bridal Outfits, and every outfit/apparel category, product, collection link, size guide, and copy reference. Bridal remains a **jewellery edit** (Kesaxun-led), not an outfit line. Delete the seeded outfit products/categories/collections (approved by the bridge) and remove the `OUTFIT` product type from the schema/UI. Adjust the brand balance to jewellery across everyday, festive, and bridal edits (no percentage split). | CONFIRMED | Bridge: "Onusri is only for Assamese jewellery (Axomiya gohona)... no Mekhela Sador and any outfits"; delete the outfit data | `D-085` (outfit range), `D-090` (balance/tagline), `D-089` (hero copy) | `08-meetings/2026-11-23-jewellery-only-brand-name.md` |
+| D-104 | 2026-11-23 | **Brand name usage (corrects the spelling):** full name **ONUSRI Axomiya Gohona**; short name **ONUSRI**. Use the short name in the wordmark, header/nav, SEO titles, OG/social, product/collection chrome, and transactional UI. Use the full name in legal pages, auth (login/register), the footer brand line/copyright, client-facing documents, and internal documentation; on first mention in prose use the full name, then "Onusri". **Never use "ONUSREI".** | CONFIRMED | Bridge confirmed the full name is ONUSRI Axomiya Gohona (not ONUSREI) and wants the short name where it is most legible | `D-084` (short-name-only portion) | `08-meetings/2026-11-23-jewellery-only-brand-name.md` |
+| D-105 | 2026-11-23 | **Admin collections management built (first slice of `FR-ADM-05`):** `/admin/collections` list (search, current/archived/all), create/edit, hero image URL (local/ImageKit), visibility, IST start/end dates, archive (soft delete) + restore. Storefront collection list/detail/sitemap respect the active window; `/collections` uses the admin hero image with the existing artwork map as fallback and revalidates every 60s; new collections sort after the curated order. Product saves keep pre-existing links to archived collections, while newly added links must point to a live collection. Categories and size guides remain; no schema change. | CONFIRMED | The owner needs seasonal edits without code changes; docs named categories/collections next; collections are the smallest self-contained CRUD | - | `08-meetings/2026-11-23-admin-collections.md`; `FR-ADM-05` |
 
 ---
 
@@ -136,3 +139,9 @@ Tracked but not logged as decisions until resolved. Drive from `01-discovery/ope
 
 - One decision per row where possible; multi-part choices get sub-IDs (`D-010a`).
 - Log within the same session the decision is made — this is a non-negotiable.
+
+## Erratum
+
+- `D-089` is duplicated in the historical log (hero-headline rotation and brand-copy pass) due to a
+  numbering collision. Cite them as `D-089a` (hero rotation) and `D-089b` (brand copy pass). No
+  history was edited; new decisions continue sequentially from `D-105`.

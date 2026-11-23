@@ -11,13 +11,7 @@ const secondaryLinks = [
 const linkClassName =
   "h-full items-center whitespace-nowrap px-2 text-on-brand/80 hover:bg-brand-hover hover:text-on-brand active:bg-brand-hover";
 
-export function TopBar({
-  signedIn,
-  announcement,
-}: {
-  signedIn: boolean;
-  announcement?: string;
-}) {
+export function TopBar({ signedIn, announcement }: { signedIn: boolean; announcement?: string }) {
   return (
     <div className="bg-brand text-on-brand">
       <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-3 px-4 text-[11px] tracking-wide sm:px-6 lg:px-8">
@@ -30,8 +24,7 @@ export function TopBar({
         </nav>
 
         <p className="hidden max-w-md text-center text-on-brand/70 md:block">
-          {announcement ||
-            "Handcrafted in Duliajan, Assam. Delivery across Assam and the Northeast."}
+          {announcement || "Designed in Duliajan, Assam. Delivery across Assam and the Northeast."}
         </p>
 
         <nav aria-label="Account and support" className="flex h-full items-stretch gap-0">

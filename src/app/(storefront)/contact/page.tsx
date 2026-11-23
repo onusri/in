@@ -6,7 +6,7 @@ import { brand } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Onusri in Duliajan, Assam for orders, bridal styling, sizing, and bespoke jewellery. Call or WhatsApp 6002169326.",
+    "Contact ONUSRI Axomiya Gohona in Duliajan, Assam for orders, Assamese jewellery questions, sizing, and bespoke pieces. Call or WhatsApp 6002169326.",
   alternates: { canonical: "/contact" },
 };
 
@@ -23,17 +23,10 @@ export default function ContactPage() {
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <ContactCard
-          icon={<Phone className="size-5" aria-hidden="true" />}
-          title="Call us"
-        >
+        <ContactCard icon={<Phone className="size-5" aria-hidden="true" />} title="Call us">
           <div className="space-y-1">
             {brand.phones.map((phone) => (
-              <a
-                key={phone.href}
-                href={phone.href}
-                className="block text-ink hover:text-accent"
-              >
+              <a key={phone.href} href={phone.href} className="block text-ink hover:text-accent">
                 {phone.label}
               </a>
             ))}
@@ -72,10 +65,7 @@ export default function ContactPage() {
           </a>
         </ContactCard>
 
-        <ContactCard
-          icon={<Clock className="size-5" aria-hidden="true" />}
-          title="Hours"
-        >
+        <ContactCard icon={<Clock className="size-5" aria-hidden="true" />} title="Hours">
           <p className="text-ink">Monday-Saturday, 10:00-19:00</p>
           <p className="mt-1 text-sm text-muted">Closed Sunday.</p>
           <a
@@ -90,8 +80,8 @@ export default function ContactPage() {
       </div>
 
       <div className="mt-6 rounded-lg border border-border bg-brass-soft/20 p-6 text-sm text-muted">
-        For order support, keep your order number ready. For bridal and bespoke enquiries, tell us
-        the occasion, date, and budget so we can guide you properly.
+        For order support, keep your order number ready. For jewellery and bespoke enquiries, tell
+        us the occasion, date, and budget so we can guide you properly.
       </div>
     </div>
   );

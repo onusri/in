@@ -1,7 +1,7 @@
 # Client Brief — Onusri
 
-**Status:** CONFIRMED — brand profile updated 2026-11-22 (`D-084`–`D-086`); kickoff quotes retained.
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED — brand profile updated 2026-11-22/23 (`D-084`–`D-086`, `D-103`/`D-104`); kickoff quotes retained.
+**Last updated:** 2026-11-23
 **Source:** Agent–client kickoff discussion, 2026-11-20; brand confirmations 2026-11-22
 (`08-meetings/2026-11-22-brand-client-answers.md`)
 
@@ -9,11 +9,11 @@
 
 ## 1. The brand
 
-- **Name:** ONUSRI
-- **Category:** Assamese jewellery (**Axomiya gohona**) with **Mekhela Sador** outfits
+- **Name:** ONUSRI (full name: **ONUSRI Axomiya Gohona**)
+- **Category:** Assamese jewellery (**Axomiya gohona**) only — no outfits (`D-103`)
 - **What they do:** Design, make, and sell traditional Assamese bridal and festive jewellery
-  (Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets) and Mekhela Sador, from their
-  store in Duliajan, Assam (`D-084`/`D-085`).
+  (Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets), from their
+  store in Duliajan, Assam (`D-084`/`D-085`/`D-103`).
 - **Market:** Assam and the Northeast at launch (`D-086`).
 - **Business model:** Direct-to-consumer online store; also takes bespoke/custom design requests.
 
@@ -21,6 +21,8 @@
 
 > "Develop an e-commerce website for Onusri from scratch — a jewellery and traditional outfit
 > design and selling brand."
+
+_(Retained verbatim from kickoff. Range corrected to jewellery only on 2026-11-23, `D-103`.)_
 
 ## 3. Confirmed scope for v1 (from kickoff)
 
@@ -67,7 +69,7 @@ Still needed before launch:
 - GST/HSN rate table (`C-13`)
 - Product photography + references (`C-09`)
 - SKU-level product data for 30–60 products (`C-08`)
-- Mekhela Sador size charts (`C-10`)
+- Jewellery length/measurement specs (`C-10`)
 - Assam/Northeast pincode list (`C-14`)
 
 Tracking: `docs/06-project/client-dependencies.md`.

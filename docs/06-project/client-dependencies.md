@@ -1,7 +1,7 @@
 # Client Dependencies
 
 **Status:** OPEN — items must be supplied to hit the timeline
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-23
 
 Everything here is the **client's responsibility**. Each item unblocks a specific part of the build.
 Items marked **[BLOCKING]** stop progress or launch.
@@ -26,10 +26,10 @@ Items marked **[BLOCKING]** stop progress or launch.
 
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
-| C-07 | Product taxonomy — **decided** (`D-085`): Assamese jewellery + Mekhela Sador/bridal outfits; 30–60 SKUs; product types + 8 collections; SKU-level data still needed (C-08) | M1 | No |
+| C-07 | Product taxonomy — **decided** (`D-085`, refined by `D-103`): **Assamese jewellery only**; no Mekhela Sador/outfits; 30–60 SKUs; product types + 8 collections; SKU-level data still needed (C-08) | M1 | No |
 | C-08 | Product data for launch: names, descriptions, variants (size/metal/length/stone), prices, stock, HSN, lead time for made-to-order (`D-027`) - sample Assamese catalogue seeded (`D-089`); final data still needed | M2 | Yes |
 | C-09 | Product photography (hero, angles, macro, on-model/flat-lay) per brand spec - client editorial hero supplied; product photography still needed (`D-088`/`D-089`); placeholders meanwhile | M2 | Yes |
-| C-10 | Size charts (**Mekhela Sador**) and jewellery length specs | M2 | Yes |
+| C-10 | Jewellery size/length specs (necklace length, bangle/ring sizes, adjustable notes); no outfit size charts (`D-103`) | M2 | Yes |
 | C-11 | Blog/lookbook starter content (or approve drafted) | M5 | No |
 | C-12 | Care instructions, materials/authenticity copy | M5 | No |
 

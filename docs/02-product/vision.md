@@ -1,18 +1,17 @@
 # Product Vision — Onusri
 
-**Status:** CONFIRMED — brand profile and market update (`D-084`/`D-086`).
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED — brand profile and market update (`D-084`/`D-086`); jewellery-only range (`D-103`).
+**Last updated:** 2026-11-23
 
 ## Vision statement
 
 > For bridal customers in Assam and the Northeast, Onusri is a premium **Axomiya gohona** house
-> that makes heirloom-quality Assamese jewellery — and Mekhela Sador — **personal**, offering both
-> ready-to-ship pieces and bespoke creations through a storefront that feels as considered as the
-> products themselves.
+> that makes heirloom-quality Assamese jewellery **personal**, offering both ready-to-ship pieces
+> and bespoke creations through a storefront that feels as considered as the products themselves.
 
 ## The problem
 
-- Traditional jewellery and outfit buying online is **trust-poor**: buyers fear imitation,
+- Traditional jewellery buying online is **trust-poor**: buyers fear imitation,
   sizing mistakes, unclear returns, and hidden costs.
 - High-value purchases need **confidence signals**: real photography, metal/hallmark clarity,
   size guides, easy contact, and visible order tracking.
@@ -27,7 +26,7 @@
 
 ## Target market
 
-- Primary: **bridal customers in Assam and the Northeast**.
+- Primary: **Assamese jewellery customers in Assam and the Northeast**, with bridal as the lead edit (`D-090`/`D-103`).
 - Expansion to the rest of India (and the Assamese diaspora) is post-launch (`D-086`).
 - Secondary for later expansion: gifting buyers (family, groom’s side) and repeat/seasonal shoppers.
 - Tertiary: bespoke clients (bridal custom sets).

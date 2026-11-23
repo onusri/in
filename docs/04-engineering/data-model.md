@@ -1,7 +1,7 @@
 # Data Model
 
-**Status:** CONFIRMED — variant model (`D-040`), inventory (`D-041`), returns (`D-042`)
-**Last updated:** 2026-11-20
+**Status:** CONFIRMED — variant model (`D-040`), inventory (`D-041`), returns (`D-042`), jewellery-only product type (`D-103`)
+**Last updated:** 2026-11-23
 
 Relational model (PostgreSQL + Prisma). IDs are `cuid`/`uuid`. All tables have `createdAt`/`updatedAt`.
 Soft-delete (`deletedAt`) on catalog/content entities to protect order history references.
@@ -59,7 +59,7 @@ PaymentMethodConfig · MenuItem · Banner/HomeSection · EmailTemplate · Featur
 ### Product
 - id, title, slug (unique), description (rich), shortDescription
 - `categoryId` (FK), status (`DRAFT|PUBLISHED|ARCHIVED`)
-- `productType`: `JEWELLERY | OUTFIT`
+- `productType`: `JEWELLERY` (single value; outfit ranges are out of scope, `D-103`)
 - brand/material/occasion (enum set or tags)
 - seoTitle, seoDescription, ogImage
 - `isFeatured`, `isMadeToOrder`, `leadTimeDays`
@@ -192,7 +192,7 @@ Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `T
 - `PaymentMethod`: RAZORPAY, COD
 - `PaymentStatus`: CREATED, PAID, FAILED, REFUNDED
 - `ProductStatus`: DRAFT, PUBLISHED, ARCHIVED
-- `ProductType`: JEWELLERY, OUTFIT
+- `ProductType`: JEWELLERY
 - `AdminRole`: OWNER, STAFF
 - `ShipmentStatus`: PENDING, IN_TRANSIT, DELIVERED, RTO
 - `CouponType`: FLAT, PERCENT

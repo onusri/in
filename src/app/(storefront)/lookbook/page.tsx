@@ -4,7 +4,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "The Wedding Lookbook",
   description:
-    "A first look at the Onusri bride: layered Assamese gold, henna, Kesaxun bridal sets, Golpota, silver earcuffs, and polki bangles.",
+    "A first look at ONUSRI Axomiya Gohona: Assamese jewellery and the bridal edit - layered gold, henna, Golpota, silver earcuffs, and polki bangles.",
   alternates: { canonical: "/lookbook" },
 };
 
@@ -36,10 +36,10 @@ export default function LookbookPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-2">
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Lookbook</p>
-        <h1 className="font-display text-h1 text-ink">The wedding lookbook</h1>
+        <h1 className="font-display text-h1 text-ink">The Onusri lookbook</h1>
         <p className="text-muted">
-          A first look at the Kesaxun bride: layered gold, henna, and the quiet weight of Assamese
-          craft. Full editorial follows with the client&apos;s photography.
+          Assamese jewellery and the bridal edit: layered gold, henna, and the quiet weight of
+          Assamese craft. Full editorial follows with the client&apos;s photography.
         </p>
       </div>
 

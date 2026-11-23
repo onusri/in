@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED — implemented screens audited 2026-11-22 (`ui-audit.md`);
 remaining screens build as features land.
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 Each screen lists its purpose, key components, states, and acceptance notes. Component behaviour
 is specified in `theme-instructions.md`. Journey references point to `02-product/user-journeys.md`.
@@ -48,7 +48,7 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Home (composition approved — `D-039`)
 - **Purpose:** Brand impression + route to collections + bespoke funnel.
 - **Sections (in order):** announcement bar → hero (lookbook, with highlight ribbon) → featured collections → new arrivals → best sellers → brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
-- **Hero headline (`D-089`):** static “Assamese jewellery and Mekhela Sador, for ” + one rotating
+- **Hero headline (`D-089`, copy `D-103`):** static “Assamese jewellery, for ” + one rotating
   phrase at a time — “the festival.” / “the wedding.” / “the everyday.” — 3s loop, 200ms fade.
   Inline grid reserves the longest phrase (no layout shift); reduced motion shows the full static
   sentence. Desktop text block is wider (`max-w-4xl` hero, `max-w-2xl` subline): H1 ≤4 lines.
@@ -139,11 +139,17 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Inventory
 - Per-variant stock adjust, low-stock view.
 
-### Categories & Collections
-- CRUD, ordering, assign products.
+### Collections
+- **List:** search, current/archived/all view, state badges (live, scheduled, ended, hidden,
+  archived), linked product count. `D-105`.
+- **Create/Edit:** name, slug, description, hero image URL (local/ImageKit), visibility, IST
+  start/end dates, archive/restore. Hero image appears on `/collections`; the existing artwork map
+  is the fallback.
+- Products are assigned from the product editor. Manual ordering is not available yet: `/collections`
+  keeps a curated order and sorts new collections after it.
 
-### Size Guides
-- CRUD, attach to categories.
+### Categories & Size Guides
+- CRUD and product assignment pending (remainder of `FR-ADM-05`).
 
 ### Coupons
 - CRUD: code, type (flat/percent), value, min order, date window, usage limit.

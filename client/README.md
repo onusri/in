@@ -1,4 +1,4 @@
-# Onusri — Client Pack
+# ONUSRI Axomiya Gohona — Client Pack
 
 Welcome! This folder contains everything you need to review, approve, and supply content for your
 website. It is written for you (the client) — plain language, no jargon.

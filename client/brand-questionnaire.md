@@ -1,19 +1,19 @@
 # Brand Questionnaire
 
-**Status:** CONFIRMED — client answers recorded 22 November 2026.
+**Status:** CONFIRMED - client answers recorded 22 November 2026; **jewellery-only range and name usage confirmed 23 November 2026 (`D-103`/`D-104`)**.
 This captures the Onusri brand so the website feels like the store.
 
 ## Brand profile
 
-- **Brand name on the site:** **ONUSRI** (short name only; do not expand it in the wordmark)
+- **Names:** short name **ONUSRI**; full name **ONUSRI Axomiya Gohona**.
 - **What Onusri is:** a traditional Assamese jewellery brand and store in Duliajan, Assam,
-  specialising in handcrafted bridal and festive **Axomiya gohona** (Assamese ornaments), with
-  **Mekhela Sador** as the outfit line.
-- **Tagline:** “Traditional Assamese jewellery, handcrafted in Duliajan.”
-- **In three words:** Handcrafted · Assamese · Bridal
+  specialising in **Axomiya gohona** (Assamese jewellery), with a lead bridal edit. Pieces are
+  designed in Duliajan and made with Assamese karigars. We do not sell Mekhela Sador or outfits.
+- **Tagline:** "Traditional Assamese jewellery, from Duliajan, Assam."
+- **In three words:** Assamese · Jewellery · Bridal
 - **Voice:** Elegant & refined.
-- **Primary audience:** bridal customers in Assam and the Northeast.
-- **Price positioning:** premium bridal, led by Kesaxun.
+- **Primary audience:** Assamese jewellery customers in Assam and the Northeast; bridal is the lead edit.
+- **Price positioning:** premium Assamese jewellery, with Kesaxun as the lead bridal edit.
 - **Store:** Gogoi Market, Duliajan, Assam.
 - **Hours:** Monday–Saturday, 10:00–19:00. Closed Sunday.
 - **Specialities:** Kesaxun (24-karat multilayered gold foiling on a pure silver base), Dhulbiri
@@ -21,18 +21,18 @@ This captures the Onusri brand so the website feels like the store.
 
 ## 1. Identity
 
-- Brand name (as it should appear): **ONUSRI**
-- Tagline: **Traditional Assamese jewellery, handcrafted in Duliajan.**
-- Three words: **Handcrafted · Assamese · Bridal**
-- What makes Onusri different: handcrafted Axomiya gohona for bridal and festive wear — Kesaxun,
-  Dhulbiri sets, Golpota necklaces, silver earcuffs, and copper-based bridal sets.
+- Brand name (as it should appear): **ONUSRI** (short); **ONUSRI Axomiya Gohona** (full)
+- Tagline: **Traditional Assamese jewellery, from Duliajan, Assam.**
+- Three words: **Assamese · Jewellery · Bridal**
+- What makes Onusri different: Assamese jewellery, designed in Duliajan - Kesaxun, Dhulbiri sets,
+  Golpota necklaces, silver earcuffs, and copper-based bridal sets, with a lead bridal edit.
 
 ## 2. Catalogue
 
-- **Focus:** Assamese jewellery, with outfits limited to **Mekhela Sador** (including bridal
-  outfits). The site will **not** sell sarees, lehengas, kurta sets, or dupattas.
+- **Focus:** **Assamese jewellery only.** The site will not sell Mekhela Sador, outfits, sarees,
+  lehengas, kurta sets, or dupattas.
 - **Product types:** Necklaces (including Golpota), Earrings & earcuffs, Bridal sets (Kesaxun,
-  Dhulbiri, copper), Bangles & bracelets, Rings, Mekhela Sador, Bridal outfits.
+  Dhulbiri, copper), Bangles & bracelets, Rings.
 - **Launch collections:** Bridal, Festive, New arrivals, Kesaxun, Dhulbiri, Golpota,
   Silver / earcuffs, Copper bridal sets.
 - **Shop structure:** product types as the main menu, with the collections above.
@@ -54,8 +54,8 @@ This captures the Onusri brand so the website feels like the store.
 ## 5. Photography
 
 - **Ready today:** none yet — use placeholders until real photography is available.
-- **Style to plan for:** on-model Mekhela Sador with jewellery, macro jewellery detail, and flat-lay
-  bridal sets.
+- **Style to plan for:** macro jewellery detail, on-model jewellery, and flat-lay bridal sets.
+  No outfit photography.
 - The client will share reference images.
 
 ## 6. Voice & audience
@@ -90,8 +90,8 @@ This captures the Onusri brand so the website feels like the store.
 
 ---
 
-**Files to send:** product photos (when ready), photography references, size charts for Mekhela
-Sador, and SKU-level product data.
+**Files to send:** product photos (when ready), photography references, jewellery size/length
+charts, and SKU-level product data.
 
 ## Source notes
 

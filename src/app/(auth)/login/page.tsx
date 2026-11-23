@@ -43,6 +43,7 @@ export default function LoginPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6">
       <div className="space-y-2">
         <p className="font-display text-3xl tracking-[0.12em] text-brand">ONUSRI</p>
+        <p className="text-xs tracking-[0.18em] text-muted uppercase">ONUSRI Axomiya Gohona</p>
         <h1 className="text-2xl font-semibold text-ink">Sign in to Onusri</h1>
         <p className="text-sm text-muted">
           Enter your phone or email. We&apos;ll send a one-time code. New to Onusri? Your account is

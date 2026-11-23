@@ -9,7 +9,7 @@
 
 ## Context
 
-Onusri needs a custom e-commerce storefront (jewellery + traditional outfits, India) with SEO-critical
+Onusri needs a custom e-commerce storefront (Assamese jewellery, India) with SEO-critical
 product pages, Razorpay + COD checkout, customer accounts, and an admin back-office. Constraints:
 
 - Solo developer, SMB budget, no dedicated DevOps.

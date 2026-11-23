@@ -23,7 +23,7 @@ export const productInputSchema = z.object({
   description: z.string().trim().max(10_000).default(""),
   categoryId: z.string().trim().min(1).max(64),
   status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]),
-  productType: z.enum(["JEWELLERY", "OUTFIT"]),
+  productType: z.enum(["JEWELLERY"]),
   brand: z.string().trim().max(80).default(""),
   material: z.string().trim().max(80).default(""),
   occasion: z.string().trim().max(80).default(""),

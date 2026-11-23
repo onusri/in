@@ -19,8 +19,7 @@ const faqs = [
   },
   {
     question: "Is Cash on Delivery available?",
-    answer:
-      "Yes, up to ₹10,000. We verify COD orders with a one-time code on your phone.",
+    answer: "Yes, up to ₹10,000. We verify COD orders with a one-time code on your phone.",
   },
   {
     question: "How long does delivery take?",
@@ -34,14 +33,14 @@ const faqs = [
   },
   {
     id: "sizing",
-    question: "How do I choose a Mekhela Sador size?",
+    question: "How do I choose a size?",
     answer:
-      "Use the size guide on the product page. If you are between sizes, call or WhatsApp us before ordering.",
+      "Use the size or length guide on the product page. For bangles and rings, check the size chart; if you are between sizes, call or WhatsApp us before ordering.",
   },
   {
     question: "What materials do you use?",
     answer:
-      "Each product page lists the materials and finish. We use gold-tone, silver-tone, copper, Kundan-style stones, pearls, and woven textiles.",
+      "Each product page lists the materials and finish. We use gold-tone, silver-tone, copper, Kundan-style stones, and pearls.",
   },
   {
     question: "How should I care for my piece?",

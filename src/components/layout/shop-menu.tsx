@@ -14,15 +14,9 @@ const jewellery = [
   { label: "Rings", href: "/shop/rings" },
 ];
 
-const outfits = [
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
-  { label: "Bridal Outfits", href: "/shop/bridal-outfits" },
-];
-
 const collections = [
   { label: "Festive jewellery", href: "/collections/festive" },
   { label: "New arrivals", href: "/collections/new-arrivals" },
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
   { label: "Bridal", href: "/collections/bridal" },
   { label: "All collections", href: "/collections" },
 ];
@@ -77,11 +71,10 @@ export function ShopMenu() {
       {open ? (
         <div
           id={menuId}
-          className="absolute top-full left-0 z-50 mt-3 w-[32rem] rounded-lg border border-border bg-surface p-5 shadow-md"
+          className="absolute top-full left-0 z-50 mt-3 w-80 rounded-lg border border-border bg-surface p-5 shadow-md"
         >
-          <div className="grid grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 gap-5">
             <MenuColumn title="Jewellery" links={jewellery} onNavigate={() => setOpen(false)} />
-            <MenuColumn title="Outfits" links={outfits} onNavigate={() => setOpen(false)} />
             <MenuColumn title="Collections" links={collections} onNavigate={() => setOpen(false)} />
           </div>
         </div>

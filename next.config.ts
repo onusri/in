@@ -4,6 +4,23 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "ik.imagekit.io" }],
   },
+  async redirects() {
+    return [
+      { source: "/shop/mekhela-sador", destination: "/collections", permanent: true },
+      { source: "/shop/bridal-outfits", destination: "/collections/bridal", permanent: true },
+      {
+        source: "/product/ivory-gold-mekhela-sador",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
+      {
+        source: "/product/red-bridal-mekhela-sador",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
+      { source: "/product/bridal-ensemble", destination: "/collections/bridal", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

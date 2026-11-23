@@ -1,7 +1,7 @@
 # Design Language
 
 **Status:** CONFIRMED — direction `D-044`, type `D-045`/`D-056`, density `D-046`, palette `D-049`/`D-051`, logo `D-050`, token implementation `D-075`, brand profile/imagery `D-084`/`D-088`; remaining primitives swap when the brand kit arrives (`D-019`)
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 The **visual grammar** of Onusri. Exact brand values are provisional until the client brand kit; the
 *language* (mood, ratios, pairing, density) is locked. Everything is a **design token**, so the kit
@@ -11,7 +11,7 @@ swaps primitive values only — components don't change.
 
 ## 1. Mood — "Heirloom Modern"
 
-Heritage materials, contemporary restraint. Traditional jewellery/outfit character expressed through
+Heritage materials, contemporary restraint. Traditional jewellery character expressed through
 clean layouts, generous space, and warm neutrals. Premium, calm, never busy.
 
 ## 2. Colour
@@ -76,7 +76,8 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 ## 6. Imagery & art direction
 
 - Jewellery: **macro detail**, colour-accurate, consistent warm-neutral backgrounds.
-- **Mekhela Sador:** on-model + fabric/detail shots; bridal sets: flat-lay compositions (`D-088`).
+- **Jewellery:** macro detail and on-model/scale shots; bridal sets: flat-lay compositions
+  (`D-088`). No outfit photography (`D-103`).
 - Aspect ratios: product **4:5**, hero **16:9 / 3:2**; hover/pinch **zoom**.
 - Every image has meaningful **alt text**; add "screen colours may vary" disclaimer.
 

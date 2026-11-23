@@ -1,7 +1,7 @@
 # Brand Guidelines
 
-**Status:** CONFIRMED — brand profile/voice (`D-084`), colours + logo + font received (`D-049`/`D-050`/`D-056`), contact/media rules (`D-088`); designer vector, SVG lockup/icon-only, photography pending (`D-019`)
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED - brand profile/voice (`D-084`/`D-090`), **jewellery-only range and name usage (`D-103`/`D-104`)**, colours + logo + font received (`D-049`/`D-050`/`D-056`), contact/media rules (`D-088`); designer vector, SVG lockup/icon-only, photography pending (`D-019`)
+**Last updated:** 2026-11-23
 
 These guidelines define how Onusri presents itself. Values marked **[TBD]** are placeholders
 until the client supplies the remaining brand kit. Once finalised, this document is the authority
@@ -9,18 +9,28 @@ for all visual and verbal brand decisions.
 
 ---
 
-## 0. Brand profile (CONFIRMED — `D-084`)
+## 0. Brand profile (CONFIRMED - `D-084`; range/name `D-103`/`D-104`)
 
-- **Name on the site:** **ONUSRI** — use the short wordmark only; do not expand it in the logo.
-- **Descriptor:** traditional Assamese jewellery — **Axomiya gohona** — handcrafted in Duliajan,
-  Assam, with **Mekhela Sador** as the outfit line.
-- **Tagline:** “Traditional Assamese jewellery, handcrafted in Duliajan.”
-- **Three words:** Handcrafted · Assamese · Bridal.
+- **Name:** short name **ONUSRI**; full name **ONUSRI Axomiya Gohona**.
+- **Name usage:** use **ONUSRI** in the wordmark, header, SEO titles, OG/social, and transactional
+  UI. Use **ONUSRI Axomiya Gohona** on legal pages, auth (login/register), the footer brand
+  line/copyright, client documents, and internal docs. First mention in prose may use the full
+  name, then "Onusri". **Never use "ONUSREI".**
+- **Descriptor:** traditional Assamese jewellery - **Axomiya gohona** - designed in Duliajan, Assam.
+- **Tagline:** "Traditional Assamese jewellery, from Duliajan, Assam."
+- **Three words:** Assamese · Jewellery · Bridal.
+- **Editorial balance:** **Assamese jewellery** across everyday, festive, and bridal edits; bridal is
+  the lead edit, not the whole site. No outfit/apparel line (`D-103`).
+- **Craft wording:** say **"designed in Duliajan"** and **"made with Assamese karigars"**. Do **not**
+  claim every piece is handcrafted or made in Duliajan; making varies by piece. Product pages
+  describe materials and process.
 - **Voice:** Elegant & refined.
-- **Primary audience:** bridal customers in Assam and the Northeast.
-- **Positioning:** premium bridal, led by Kesaxun.
-- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets, Mekhela Sador.
-- **Not part of the range:** sarees, lehengas, kurta sets, dupattas (`D-085`).
+- **Primary audience:** Assamese jewellery customers in Assam and the Northeast; bridal is the lead
+  edit.
+- **Positioning:** premium Assamese jewellery, with Kesaxun as the lead bridal edit.
+- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets.
+- **Not part of the range:** Mekhela Sador, bridal outfits, sarees, lehengas, kurta sets, dupattas
+  (`D-103`).
 - **Rules:** follow the current brand kit; **no recolouring** of the wordmark or palette.
 
 ## 1. Brand essence
@@ -98,9 +108,10 @@ for all visual and verbal brand decisions.
 
 ## 5. Imagery & photography
 
-- High-resolution, natural light, warm neutral backgrounds; show **texture and detail** (metal, stones, weave).
-- **Mekhela Sador:** on-model and fabric/detail shots; **jewellery:** macro detail; bridal sets:
-  flat-lay compositions (`D-088`).
+- High-resolution, natural light, warm neutral backgrounds; show **texture and detail** (metal,
+  stones, finish).
+- **Jewellery:** macro detail and on-model/scale shots; bridal sets: flat-lay compositions
+  (`D-088`). No outfit photography (`D-103`).
 - Every product needs: hero, 3–5 angles, detail macro, on-model/scale shot, and a **colour-accurate** representation.
 - Aspect ratios: product 4:5 (primary), hero 16:9 / 3:2; preserve consistent crop behaviour.
 - Alt text required for every image (accessibility + SEO).
@@ -132,6 +143,6 @@ for all visual and verbal brand decisions.
 
 ## Sign-off
 
-Brand **profile and voice** are CONFIRMED (`D-084`). The **full visual kit** (final SVG lockup,
-icon-only mark, photography) is still pending (`D-019`/`D-088`); update this document when those
-assets arrive.
+Brand **profile and voice** are CONFIRMED (`D-084`); the **jewellery-only range and name usage** are
+CONFIRMED (`D-103`/`D-104`). The **full visual kit** (final SVG lockup, icon-only mark, photography)
+is still pending (`D-019`/`D-088`); update this document when those assets arrive.

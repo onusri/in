@@ -17,7 +17,6 @@ enum ProductStatus {
 
 enum ProductType {
   JEWELLERY
-  OUTFIT
 }
 
 enum ContentStatus {

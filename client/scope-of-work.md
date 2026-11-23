@@ -1,7 +1,7 @@
 # Scope of Work (SOW)
 
-**Project:** Onusri E-Commerce Website
-**Client:** Onusri
+**Project:** ONUSRI Axomiya Gohona E-Commerce Website
+**Client:** ONUSRI Axomiya Gohona
 **Developer:** [Developer name]
 **Date:** 2026-11-20
 **Reference:** Proposal dated 2026-11-20
@@ -10,8 +10,8 @@
 
 ## 1. Project summary
 
-Design and build a custom, mobile-first e-commerce website for ONUSRI to sell Assamese jewellery
-and Mekhela Sador in Assam and the Northeast at launch, including a customer storefront, Razorpay +
+Design and build a custom, mobile-first e-commerce website for ONUSRI Axomiya Gohona to sell
+Assamese jewellery in Assam and the Northeast at launch, including a customer storefront, Razorpay +
 COD checkout, customer accounts, and an admin back-office.
 
 ## 2. Deliverables

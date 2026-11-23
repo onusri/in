@@ -1,6 +1,7 @@
-# Onusri — Assamese Bridal Jewellery & Mekhela Sador
+# Onusri — Assamese Jewellery
 
-Custom e-commerce platform for **Onusri**, a house of Axomiya gohona and Mekhela Sador in Duliajan, Assam.
+Custom e-commerce platform for **Onusri** (**ONUSRI Axomiya Gohona**) — Assamese jewellery
+(Axomiya gohona) only — in Duliajan, Assam.
 
 > **Status: PHASE 4 - Assamese storefront, accounts, search, admin orders, and product management.**
 > The brand copy, Assamese sample catalogue, and client-supplied hero are live. Customers can sign in,
@@ -32,17 +33,17 @@ Use `-Port 3100` if 3000 is busy.
 
 ## Documentation map
 
-| Folder | Purpose |
-|---|---|
-| `docs/01-discovery/` | What the client wants; raw requirements and unknowns |
-| `docs/02-product/` | Vision, personas, journeys, scope, roadmap |
-| `docs/03-design/` | Brand rules, **theme/design-system instructions**, UI inventory, copy style |
+| Folder                 | Purpose                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `docs/01-discovery/`   | What the client wants; raw requirements and unknowns                             |
+| `docs/02-product/`     | Vision, personas, journeys, scope, roadmap                                       |
+| `docs/03-design/`      | Brand rules, **theme/design-system instructions**, UI inventory, copy style      |
 | `docs/04-engineering/` | Stack, architecture, data model, structure, standards, security, testing, deploy |
-| `docs/05-operations/` | Integrations, SEO, analytics, performance |
-| `docs/06-project/` | Timeline, estimate, risks, client dependencies, communication plan |
-| `docs/07-decisions/` | **Append-only decision log** + Architecture Decision Records (ADRs) |
-| `docs/08-meetings/` | Dated meeting notes (source-of-truth for discussions) |
-| `client/` | Polished, client-shareable documents only |
+| `docs/05-operations/`  | Integrations, SEO, analytics, performance                                        |
+| `docs/06-project/`     | Timeline, estimate, risks, client dependencies, communication plan               |
+| `docs/07-decisions/`   | **Append-only decision log** + Architecture Decision Records (ADRs)              |
+| `docs/08-meetings/`    | Dated meeting notes (source-of-truth for discussions)                            |
+| `client/`              | Polished, client-shareable documents only                                        |
 
 Start at **[`docs/README.md`](docs/README.md)** for how this documentation works.
 
@@ -52,7 +53,7 @@ Start at **[`docs/README.md`](docs/README.md)** for how this documentation works
 2. **Every meeting gets a dated note** in `docs/08-meetings/` the same day.
 3. **One source of truth per topic.** Link, don't duplicate.
 4. **`client/` contains only client-safe material.** Internal notes, estimates rationale, and risk registers stay in `docs/`.
-5. **No code without a signed-off decision log** for the items marked *blocking*.
+5. **No code without a signed-off decision log** for the items marked _blocking_.
 
 ## Client-facing entry point
 

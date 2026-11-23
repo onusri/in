@@ -8,7 +8,7 @@ import { brand } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Bespoke Assamese Jewellery",
   description:
-    "Commission a custom Assamese bridal set or Mekhela Sador with Onusri in Duliajan. Share your idea, occasion, and budget; we confirm design and timeline in writing.",
+    "Commission custom Assamese jewellery with ONUSRI Axomiya Gohona in Duliajan. Share your idea, occasion, and budget; we confirm design and timeline in writing.",
   alternates: { canonical: "/custom-design" },
 };
 
@@ -25,8 +25,8 @@ const steps = [
   },
   {
     icon: <Hammer className="size-5" aria-hidden="true" />,
-    title: "Made in Duliajan",
-    body: "Your piece is made by our karigars and packed for delivery across Assam and the Northeast.",
+    title: "Made with our karigars",
+    body: "Your piece is made with our Assamese karigars, then packed for delivery across Assam and the Northeast.",
   },
 ];
 
@@ -38,8 +38,8 @@ export default function CustomDesignPage() {
           <p className="text-xs tracking-[0.22em] text-muted uppercase">Bespoke</p>
           <h1 className="font-display text-h1 text-ink">A piece of your own.</h1>
           <p className="text-muted">
-            For brides who want something personal: a Kesaxun set reimagined, a family piece reset,
-            or a Mekhela Sador made for the day. We design with you, then make in Duliajan.
+            For a wedding, a festival, or a piece you have in mind: a Kesaxun set reimagined or a
+            family piece reset. We design with you, then work with our Assamese karigars.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <a
@@ -50,10 +50,7 @@ export default function CustomDesignPage() {
             >
               Start on WhatsApp
             </a>
-            <a
-              href={brand.phones[0].href}
-              className={buttonVariants({ variant: "secondary" })}
-            >
+            <a href={brand.phones[0].href} className={buttonVariants({ variant: "secondary" })}>
               Call {brand.phones[0].label}
             </a>
           </div>

@@ -15,7 +15,7 @@ describe("admin product input", () => {
   it("normalises product slugs", () => {
     expect(slugifyProduct("Kundan Jhumka Earrings")).toBe("kundan-jhumka-earrings");
     expect(slugifyProduct("  Red & Gold  ")).toBe("red-gold");
-    expect(slugifyProduct("Women's Lehenga")).toBe("womens-lehenga");
+    expect(slugifyProduct("Kesaxun Necklace")).toBe("kesaxun-necklace");
   });
 
   it("parses rupee inputs into paise", () => {
@@ -50,9 +50,9 @@ describe("admin product input", () => {
   });
 
   it("generates and validates SKUs", () => {
-    expect(buildSku("red-lehenga", "M", 0)).toBe("ONU-RED-LEHENGA-M");
-    expect(buildSku("red lehenga", "Gold / Tone", 0)).toBe("ONU-RED-LEHENGA-GOLD-TONE");
-    expect(isValidSku("ONU-RED-LEHENGA-M")).toBe(true);
+    expect(buildSku("kesaxun-necklace", "M", 0)).toBe("ONU-KESAXUN-NECKLACE-M");
+    expect(buildSku("kesaxun necklace", "Gold / Tone", 0)).toBe("ONU-KESAXUN-NECKLACE-GOLD-TONE");
+    expect(isValidSku("ONU-KESAXUN-NECKLACE-M")).toBe(true);
     expect(isValidSku("bad sku")).toBe(false);
     expect(isValidSku("-LEADING")).toBe(false);
   });

@@ -9,9 +9,10 @@ Here is exactly what happens next, and who does what.
 
 ## Confirmed so far
 
-- **Brand:** ONUSRI — traditional Assamese jewellery (**Axomiya gohona**) + **Mekhela Sador**.
-- **Catalogue:** Assamese jewellery and Mekhela Sador/bridal outfits; no sarees, lehengas, kurta
-  sets, or dupattas.
+- **Brand:** **ONUSRI Axomiya Gohona** (short name **ONUSRI**) — traditional Assamese jewellery
+  (**Axomiya gohona**) only.
+- **Catalogue:** Assamese jewellery; no Mekhela Sador, outfits, sarees, lehengas, kurta sets, or
+  dupattas.
 - **Shipping:** Assam and the Northeast at launch.
 - **Language:** English.
 - **Contact:** both phones, WhatsApp, Duliajan address, store hours, Facebook; no public email.
@@ -22,7 +23,7 @@ Here is exactly what happens next, and who does what.
 | # | Action | Why | When |
 |---|---|---|---|
 | 1 | Send **photography references** and final photos when ready | We are using placeholders until then | Before launch |
-| 2 | Send **size charts** for Mekhela Sador and jewellery length details | Size guides need real measurements | Before launch |
+| 2 | Send **jewellery size/length charts** (necklace, bangle, ring) | Size guides need real measurements | Before launch |
 | 3 | Send **product data** for 30–60 products (names, prices, variants, stock, HSN, lead times) | Populates the catalogue | Before launch |
 | 4 | Confirm the **Assam/Northeast pincode list** for shipping and COD | Checkout serviceability | Before launch |
 | 5 | Confirm **GST/HSN rates** with your CA | Correct invoices and totals | Before launch |
@@ -37,7 +38,7 @@ Here is exactly what happens next, and who does what.
 | 1 | Full project documentation set | Done |
 | 2 | Storefront catalogue, cart, COD checkout, accounts, search | Built |
 | 3 | Admin orders and product/inventory management | Built |
-| 4 | Update categories, collections, navigation and seed data to the Assamese range | In progress |
+| 4 | Categories, collections, navigation and seed data updated to the **jewellery-only** Assamese range | Done |
 | 5 | Restrict shipping/COD to Assam + Northeast; add the launch promotion | In progress |
 | 6 | Remaining admin sections, Razorpay, content pages, launch hardening | Next |
 

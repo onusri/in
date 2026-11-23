@@ -1,15 +1,16 @@
 # Feature Scope (MoSCoW)
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-23
 
 Scope is sliced into **v1 (launch)** and **post-launch**. Anything not listed is out of scope
 unless added via a logged change request (`docs/06-project/communication-plan.md`).
 Requirement IDs link to `docs/01-discovery/requirements.md`.
 
-**Launch profile (`D-084`–`D-088`):** ONUSRI; Assamese jewellery + Mekhela Sador; bridal customers
-in Assam/Northeast; shipping restricted to Assam + Northeast; 30–60 SKUs; launch promotion 10% off
-selected bridal pieces through 27 Nov 2026.
+**Launch profile (`D-084`–`D-088`, `D-103`):** ONUSRI (full name ONUSRI Axomiya Gohona);
+**Assamese jewellery only** — no Mekhela Sador or outfits; bridal customers in Assam/Northeast;
+shipping restricted to Assam + Northeast; 30–60 SKUs; launch promotion 10% off selected bridal
+pieces through 27 Nov 2026.
 
 ---
 

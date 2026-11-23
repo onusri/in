@@ -9,7 +9,7 @@ const shopLinks = [
   { label: "Necklaces", href: "/shop/necklaces" },
   { label: "Earrings & Earcuffs", href: "/shop/earrings" },
   { label: "Bridal Sets", href: "/shop/bridal-sets" },
-  { label: "Mekhela Sador", href: "/shop/mekhela-sador" },
+  { label: "Bangles & Bracelets", href: "/shop/bangles-bracelets" },
   { label: "Collections", href: "/collections" },
 ];
 
@@ -48,8 +48,9 @@ export function SiteFooter() {
             className="h-7 w-auto"
           />
           <p className="max-w-sm text-sm text-on-brand/75">
-            Traditional Assamese jewellery and Mekhela Sador, designed in Duliajan, Assam. Ready
-            to ship and made to order for weddings and celebrations across Assam and the Northeast.
+            ONUSRI Axomiya Gohona. Traditional Assamese jewellery, designed in Duliajan, Assam.
+            Ready to ship and made to order for weddings and celebrations across Assam and the
+            Northeast.
           </p>
 
           <div className="max-w-sm space-y-2 border-t border-on-brand/10 pt-5">
@@ -68,14 +69,14 @@ export function SiteFooter() {
       <div className="border-t border-on-brand/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between sm:flex-row sm:px-6 lg:px-8">
           <p className="px-4 py-3 text-center text-xs text-on-brand/60 sm:px-0 sm:text-left">
-            © {new Date().getFullYear()} Onusri. Designed in Duliajan, Assam.
+            © {new Date().getFullYear()} ONUSRI Axomiya Gohona. Designed in Duliajan, Assam.
           </p>
           <nav aria-label="Legal" className="flex items-center gap-4 text-xs">
             {legalLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 items-center text-on-brand/70 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+                className="inline-flex min-h-11 items-center text-on-brand/70 transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
               >
                 {link.label}
               </Link>
@@ -92,7 +93,7 @@ function FooterContact() {
     <div>
       <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">Contact</p>
 
-      <address className="mt-3 space-y-3 text-sm not-italic text-on-brand/75">
+      <address className="mt-3 space-y-3 text-sm text-on-brand/75 not-italic">
         <p className="flex gap-2.5">
           <MapPin className="mt-0.5 size-4 shrink-0 text-brass-soft" aria-hidden="true" />
           <span>{brand.address}</span>
@@ -107,7 +108,7 @@ function FooterContact() {
             <a
               key={phone.href}
               href={phone.href}
-              className="inline-flex min-h-11 items-center transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
             >
               {phone.label}
             </a>
@@ -120,7 +121,7 @@ function FooterContact() {
           href={brand.whatsapp.href}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
         >
           <MessageCircle className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
           WhatsApp
@@ -129,7 +130,7 @@ function FooterContact() {
           href={brand.facebookUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
         >
           <ExternalLink className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
           Facebook
@@ -138,7 +139,7 @@ function FooterContact() {
           href={brand.mapUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft"
+          className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
         >
           <MapPin className="size-4 shrink-0 text-brass-soft" aria-hidden="true" />
           Find us

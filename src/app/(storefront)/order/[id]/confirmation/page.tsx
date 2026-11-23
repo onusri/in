@@ -52,7 +52,8 @@ export default async function OrderConfirmationPage({
           Order <span className="font-medium text-ink">{order.orderNumber}</span> · {placedAt}
         </p>
         <p className="text-sm text-muted">
-          Your order is confirmed. We will pack it in Duliajan and share tracking when it ships. Save this page or WhatsApp us with your order number.
+          Your order is confirmed. We will pack it and share tracking when it ships. Save this page
+          or WhatsApp us with your order number.
         </p>
       </div>
 

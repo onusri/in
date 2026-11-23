@@ -8,7 +8,7 @@ import { brand } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Onusri makes traditional Assamese jewellery and Mekhela Sador in Duliajan, Assam. Learn about our craft, Kesaxun-led bridal work, and bespoke commissions.",
+    "ONUSRI Axomiya Gohona designs traditional Assamese jewellery in Duliajan, Assam, with Assamese karigars. Learn about our jewellery, bridal work, and bespoke commissions.",
   alternates: { canonical: "/about" },
 };
 
@@ -18,20 +18,18 @@ export default function AboutPage() {
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <div className="space-y-5">
           <p className="text-xs tracking-[0.22em] text-muted uppercase">Our story</p>
-          <h1 className="font-display text-h1 text-ink">Made in Duliajan. Made to be kept.</h1>
+          <h1 className="font-display text-h1 text-ink">Designed in Duliajan. Made to be kept.</h1>
           <p className="text-muted">
-            Onusri is a house of Axomiya gohona — traditional Assamese jewellery — and Mekhela
-            Sador, made with karigars in Duliajan, Assam. Our work is led by Kesaxun bridal sets,
-            with Dhulbiri, Golpota, silver earcuffs, and copper bridal pieces alongside.
+            ONUSRI Axomiya Gohona is a house of traditional Assamese jewellery. We design in
+            Duliajan and work with Assamese karigars to make each piece.
           </p>
           <p className="text-muted">
-            We make for the wedding day and the years after: pieces that hold their shape, sit
-            well, and can be passed on. Some are ready to ship. Some are made to order. All are
-            finished by hand in Duliajan.
+            Our work spans everyday jewellery, festive pieces, and Kesaxun-led bridal sets. Some are
+            ready to ship; some are made to order. Product pages describe the materials and making.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/collections/bridal" className={buttonVariants({ variant: "primary" })}>
-              Explore the bridal edit
+            <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
+              Explore the collections
             </Link>
             <Link href="/custom-design" className={buttonVariants({ variant: "secondary" })}>
               Custom design
@@ -52,16 +50,16 @@ export default function AboutPage() {
       <div className="mt-16 grid gap-6 border-t border-border pt-10 sm:grid-cols-3">
         {[
           {
-            title: "Craft",
-            text: "Hand-set stones, woven textiles, and finishes chosen to last.",
+            title: "Jewellery",
+            text: "Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.",
           },
           {
             title: "Bridal",
-            text: "Kesaxun-led sets for the wedding, with Mekhela Sador to complete the look.",
+            text: "Kesaxun-led bridal sets for the wedding day.",
           },
           {
-            title: "Personal",
-            text: "Ready-to-ship pieces and bespoke commissions, made around you.",
+            title: "Bespoke",
+            text: "Family pieces reset and new commissions, designed with you.",
           },
         ].map((value) => (
           <div key={value.title} className="space-y-2">
