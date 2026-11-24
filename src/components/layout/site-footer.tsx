@@ -29,7 +29,11 @@ const footerLinkClassName =
   "inline-flex min-h-11 items-center text-on-brand/80 transition-colors pointer-fine:min-h-9 hover:text-accent-soft focus-visible:outline-brass-soft";
 
 export function SiteFooter({ categories }: { categories: NavLink[] }) {
-  const shopLinks = [...categories, { label: "Collections", href: "/collections" }];
+  const shopLinks = [
+    { label: "Shop all", href: "/shop" },
+    ...categories,
+    { label: "Collections", href: "/collections" },
+  ];
 
   return (
     <footer className="relative isolate mt-12 overflow-hidden border-t border-brass-soft/30 bg-brand text-on-brand">

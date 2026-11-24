@@ -131,3 +131,61 @@
     }
   }
 }
+
+@layer components {
+  .shop-range {
+    pointer-events: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  .shop-range:focus-visible {
+    outline: none;
+  }
+
+  .shop-range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: transparent;
+  }
+
+  .shop-range::-webkit-slider-thumb {
+    pointer-events: auto;
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: -0.5rem;
+    border: 2px solid var(--color-bg);
+    border-radius: 999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 1px var(--color-brand);
+    cursor: grab;
+  }
+
+  .shop-range::-moz-range-track {
+    height: 2px;
+    background: transparent;
+  }
+
+  .shop-range::-moz-range-thumb {
+    pointer-events: auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--color-bg);
+    border-radius: 999px;
+    background: var(--color-brand);
+    box-shadow: 0 0 0 1px var(--color-brand);
+    cursor: grab;
+  }
+
+  .shop-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 4px var(--color-focus);
+  }
+
+  .shop-range:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 4px var(--color-focus);
+  }
+}

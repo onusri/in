@@ -32,6 +32,7 @@ export function MobileMenu({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const collectionLinks = [...collections, { label: "All collections", href: "/collections" }];
+  const jewelleryLinks = [{ label: "Shop all jewellery", href: "/shop" }, ...categories];
 
   useEffect(() => {
     if (!open) return;
@@ -121,8 +122,8 @@ export function MobileMenu({
 
               <div className="flex-1 overflow-y-auto px-6 py-6">
                 <div className="space-y-7">
-                  {categories.length > 0 ? (
-                    <MenuGroup title="Jewellery" links={categories} onNavigate={close} />
+                  {jewelleryLinks.length > 0 ? (
+                    <MenuGroup title="Jewellery" links={jewelleryLinks} onNavigate={close} />
                   ) : null}
                   <MenuGroup title="Collections" links={collectionLinks} onNavigate={close} />
 

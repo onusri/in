@@ -1,7 +1,7 @@
 # SEO Plan
 
 **Status:** CONFIRMED — technical foundations built (`D-073`); content/GSC pending
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-24
 
 SEO is a primary acquisition channel. Next.js gives SSR/ISR; the plan below ensures products and
 content are fully indexable.
@@ -13,11 +13,12 @@ content are fully indexable.
 - **Rendering:** PLP/PDP/blog server-rendered (ISR) — content in HTML, not client-only.
 - **Metadata API:** unique `title`, `description`, `canonical`, Open Graph + Twitter cards per page.
   Category pages use `seoTitle`/`seoDescription` when set, falling back to the category
-  name/description; the title template appends ` | ONUSRI` (`D-107`).
+  name/description; the title template appends ` | ONUSRI` (`D-107`). `/shop` is the
+  all-products catalog with its own title/description (`D-122`).
 - **Sitemap:** generated `sitemap.xml` (products, categories, collections, static) via Next `sitemap.ts`; hourly revalidation and product-save invalidation (`D-073`).
 - **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/order/`, `/search`, `/api/` (`D-073`).
 - **Search pages** are `noindex, follow` to avoid thin/duplicate results.
-- **Canonicals:** self-referencing; filters/sorts canonicalise to base category URL to avoid duplicate content.
+- **Canonicals:** self-referencing; `/shop` is the all-products catalog canonical, while filtered/sorted catalog URLs canonicalise to their base page (category, collection or `/shop`) to avoid duplicate content.
 - **Noindex:** auth, account, cart, checkout, order confirmation, search, and coming-soon placeholders; only indexable storefront pages enter the sitemap.
 - **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
 - **Removed URLs:** the retired outfit routes (`/shop/mekhela-sador`, `/shop/bridal-outfits`, and

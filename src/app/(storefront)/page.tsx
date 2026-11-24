@@ -5,6 +5,7 @@ import { ArrowRight, Gem, MapPin, RotateCcw, Truck, type LucideIcon } from "luci
 
 import { buttonVariants } from "@/components/ui/button";
 import { ChapterLabel } from "@/components/common/chapter-label";
+import { LookbookCarousel, type LookbookImage } from "@/components/common/lookbook-carousel";
 import { RotatingPhrase } from "@/components/common/rotating-phrase";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
@@ -30,6 +31,39 @@ export const metadata: Metadata = {
     images: ["/images/lookbook/hero-assamese-bridal-v2.webp"],
   },
 };
+
+const lookbookImages: LookbookImage[] = [
+  {
+    src: "/images/lookbook/hero-assamese-bridal-v2.webp",
+    alt: "Woman in white and gold wearing green and pink Assamese jewellery, lit by candles",
+    caption: "The white and gold edit",
+  },
+  {
+    src: "/images/lookbook/hero-assamese-bridal.jpg",
+    alt: "Bride wearing layered Assamese gold jewellery, bangles, and henna",
+    caption: "The Onusri bride",
+  },
+  {
+    src: "/images/lookbook/bridal-hero.jpg",
+    alt: "Red bridal textile with gold and Kundan detail",
+    caption: "The Kesaxun bride",
+  },
+  {
+    src: "/images/products/bridal-red-detail.jpg",
+    alt: "Layered bridal necklaces with gold and red detail",
+    caption: "Layered gold",
+  },
+  {
+    src: "/images/products/earrings-kundan-jhumka.jpg",
+    alt: "Kundan jhumka earrings with pearl drops",
+    caption: "Jhumkas, up close",
+  },
+  {
+    src: "/images/products/bangles-polki-set.jpg",
+    alt: "Stack of polki bangles in a warm gold-tone finish",
+    caption: "Polki bangles",
+  },
+];
 
 export default async function HomePage() {
   const [newArrivals, featured, announcement, announcementEndsAt, freeShippingPaise] =
@@ -238,31 +272,8 @@ export default async function HomePage() {
           href="/lookbook"
           linkLabel="View the lookbook"
         />
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          {[
-            {
-              src: "/images/lookbook/hero-assamese-bridal.jpg",
-              alt: "Bride wearing layered Assamese gold jewellery and henna",
-            },
-            {
-              src: "/images/products/earrings-kundan-jhumka.jpg",
-              alt: "Kundan jhumka earrings with pearl drops",
-            },
-            {
-              src: "/images/products/bangles-polki-set.jpg",
-              alt: "Stack of polki bangles in a warm gold-tone finish",
-            },
-          ].map((image) => (
-            <div key={image.src} className="relative aspect-[4/5] overflow-hidden rounded-lg">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(min-width: 640px) 33vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
+        <div className="mt-6">
+          <LookbookCarousel images={lookbookImages} />
         </div>
       </section>
 

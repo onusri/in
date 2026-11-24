@@ -66,6 +66,15 @@ export function ShopMenu({
           id={menuId}
           className="absolute top-full left-0 z-50 mt-3 w-80 rounded-lg border border-border bg-surface p-5 shadow-md"
         >
+          <Link
+            href="/shop"
+            onClick={() => setOpen(false)}
+            className="mb-4 flex min-h-11 items-center justify-between gap-3 border-b border-border pb-3 text-sm font-medium text-ink hover:text-accent"
+          >
+            Shop all jewellery
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <div className={cn("grid gap-5", categories.length > 0 ? "grid-cols-2" : "grid-cols-1")}>
             {categories.length > 0 ? (
               <MenuColumn title="Jewellery" links={categories} onNavigate={() => setOpen(false)} />

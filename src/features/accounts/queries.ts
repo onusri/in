@@ -1,7 +1,7 @@
 import {
-  productCardInclude,
-  toProductCardData,
-  type ProductCardData,
+  shopProductInclude,
+  toShopProductData,
+  type ShopProduct,
 } from "@/features/catalog/queries";
 import { getDb } from "@/lib/db";
 
@@ -77,14 +77,14 @@ export async function getWishlistProductIds(
   return new Set(rows.map((row) => row.productId));
 }
 
-export async function getWishlistProducts(customerId: string): Promise<ProductCardData[]> {
+export async function getWishlistProducts(customerId: string): Promise<ShopProduct[]> {
   const items = await getDb().wishlistItem.findMany({
     where: { customerId },
     orderBy: { createdAt: "desc" },
-    include: { product: { include: productCardInclude } },
+    include: { product: { include: shopProductInclude } },
   });
 
   return items
     .filter((item) => item.product.status === "PUBLISHED" && !item.product.deletedAt)
-    .map((item) => toProductCardData(item.product));
+    .map((item) => toShopProductData(item.product));
 }

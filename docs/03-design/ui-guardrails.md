@@ -97,7 +97,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 |---|---|---|
 | Desktop Shop dropdown | `components/layout/shop-menu.tsx` (button, ESC, outside-close) | bare `<details>`/hover CSS menu |
 | Mobile navigation | `components/layout/mobile-menu.tsx` (dialog, focus trap, scroll lock) | plain fixed `<div>` with links |
-| PLP filter/sort | `features/catalog/components/catalog-filters.tsx` (dialog sheet) | inline-only mobile filters |
+| Catalog filters (all listing routes) | `features/catalog/components/shop/*` (shared Refine header, sort, dual price slider + inputs, availability/categories/collections/occasion checkboxes with counts, chips, full-height mobile drawer; context facets hidden on locked category/collection pages; `D-123`/`D-124`) | single-select link rows, price buckets, hidden counts, route-specific filter skins, or a filter sheet without live results/Clear/Apply |
 | PDP buy box | `features/catalog/components/variant-selector.tsx` (sticky mobile CTA) | desktop-only add-to-cart |
 | Header utility bar | `components/layout/top-bar.tsx` (32px, square full-height hover, `D-078`) | adding utility links back into the main nav |
 | Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |
@@ -108,6 +108,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Product card states | `features/catalog/components/product-card.tsx` (1:1 image; one-line truncated name with full title in quick view/PDP; 36px visual wishlist in 44px target; solid olive primary CTA + outlined quick view; refined sale/new/made badges; `D-101`/`D-117`/`D-118`) | interactive buttons nested inside the card anchor, hover-only actions on touch, or a second quick-view implementation |
 | Product quick view | `features/catalog/components/product-quick-view.tsx` (one shared native `<dialog>` portalled to body; variant choice, add to cart, wishlist, full-details link; `D-101`) | a quick view without focus trap/scroll lock, a per-card dialog copy, or guessing a variant |
 | Collection cards | `app/(storefront)/page.tsx` `CategoryCard` (equal two-column heights, 1.03 image zoom, bottom gradient, serif title, arrow CTA, one card link; `D-119`) | nested links inside the card, underlined plain-text CTAs, or a second collection-card variant |
+| Lookbook carousel | `components/common/lookbook-carousel.tsx` (native snap track 3/2/1, arrow paging + progress, image lightbox with keyboard/focus/scroll handling; `D-120`) | autoplay, another carousel library, nested slide links, or a lightbox without focus/ESC handling |
 | Breadcrumbs | `components/common/breadcrumbs.tsx` | duplicated inline nav |
 | Empty states | `components/ui/empty-state.tsx` | bespoke empty `<div>` per page |
 | Loading | route `loading.tsx` + `components/ui/skeleton.tsx` | blank screen / layout shift |

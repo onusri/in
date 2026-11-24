@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { ChapterLabel } from "@/components/common/chapter-label";
-import { ProductGrid } from "@/features/catalog/components/product-grid";
+import { ShopCatalogPage } from "@/features/catalog/components/shop/shop-catalog-page";
+import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
 import { getCollectionBySlug } from "@/features/catalog/queries";
 
 export const revalidate = 60;
@@ -28,8 +28,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CollectionPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<ShopFilterQuery>;
+}) {
   const { slug } = await params;
+  const query = await searchParams;
   const data = await getCollectionBySlug(slug);
   if (!data) notFound();
 
@@ -44,17 +51,15 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           { label: collection.name },
         ]}
       />
-
-      <div className="mt-5 max-w-2xl space-y-3">
-        <ChapterLabel label="Collection" />
-        <h1 className="font-display text-h1 text-ink">{collection.name}</h1>
-        {collection.description ? <p className="text-muted">{collection.description}</p> : null}
-        <p className="text-xs tracking-wide text-muted uppercase">{products.length} pieces</p>
-      </div>
-
-      <div className="mt-6">
-        <ProductGrid products={products} />
-      </div>
+      <ShopCatalogPage
+        key={collection.slug}
+        products={products}
+        initialQuery={query}
+        basePath={`/collections/${collection.slug}`}
+        title={collection.name}
+        label="Collection"
+        hiddenGroups={["collections"]}
+      />
     </div>
   );
 }

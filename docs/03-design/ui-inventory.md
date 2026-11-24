@@ -20,9 +20,10 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   (`brand-hover`) sitting adjacent with no added gap; no radius, no vertical padding/margin
   (`D-078`, 44px exception).
 - **Main nav:** Shop dropdown, Collections, Custom Design, Lookbook; `text-base` (16px) medium,
-  20px gaps. At `lg+` the row is a 3-column grid (logo → nav → icons) so the nav is exactly
-  centred; below `lg` it flexes logo left / icons right (`D-095`). The Shop dropdown categories and
-  the Collections column read active categories and live collections from the DB (`D-107`).
+  20px gaps. At `lg+` the row is a 3-column grid (logo  nav  icons) so the nav is exactly
+  centred; below `lg` it flexes logo left / icons right (`D-095`). The Shop dropdown starts with
+  **Shop all jewellery** (`/shop`, `D-122`), then live categories and collections from the DB
+  (`D-107`).
 - **Search:** click the header search icon → the **main row becomes one contained search field**
   (`D-080`/`D-083`): leading icon submits, in-field `X` clears, outside back-arrow closes; no text
   button. Autofocus, ESC/outside/back-arrow close, `GET /search`, prefilled from `q` on results.
@@ -46,9 +47,9 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   quietly shared. No noise.”, email field + Subscribe, privacy consent note). Posts to the real
   subscriber backend (`D-097`/`D-098`); no WhatsApp substitute and no fake success.
 - **Columns:** brand blurb; icon-led Contact column (address, hours, phones, WhatsApp, Facebook,
-  map); Shop / Help / About link columns. The Shop column reads active categories + Collections
-  from the DB (`D-107`). Link rows are 44px on coarse pointers and 36px on fine pointers; hover
-  uses `accent-soft` (accessible red on olive).
+  map); Shop / Help / About link columns. The Shop column starts with **Shop all** (`/shop`,
+  `D-122`) and reads active categories + Collections from the DB (`D-107`). Link rows are 44px on
+  coarse pointers and 36px on fine pointers; hover uses `accent-soft` (accessible red on olive).
 - **Bottom bar:** copyright + Privacy / Terms legal links. Dark-surface focus rings use
   `brass-soft` for contrast. No public email/Instagram (`D-088`).
 
@@ -72,6 +73,10 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   zoom, bottom gradient, serif title, 10px tracked label, sans description with a 44px reserve,
   and a text CTA with a nudging arrow. The whole card is one link with a visible focus ring; mobile
   stacks the cards.
+- **Lookbook carousel (`D-120`):** native snap track showing three images at `lg`, two at `sm` and
+  one with a next-image preview on mobile; arrow paging, a thin progress bar and `01 / 02` counter;
+  no autoplay. Images are lazy with a 1.03 hover zoom. Clicking opens a full-screen native-dialog
+  lightbox with previous/next, close, arrow keys, body lock and focus return.
 - **Hero highlight ribbon (`D-092`/`D-093`/`D-094`):** single-line olive strip attached to the hero's
   bottom edge with a lucide icon per highlight; shows the live free-shipping threshold
   (`commerce.freeShippingThresholdPaise`), pan-India delivery (`D-110`), the 7-day
@@ -84,13 +89,31 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - **Purpose:** Find products by keyword across titles, descriptions, materials, occasions, and categories.
 - **Entry:** click the **header search icon** to morph the header row into a single contained field
   (`D-080`/`D-083`); the page has no separate search form. Reopening on results prefills `q`.
-- **Components:** result count, product grid, empty state with category suggestions (active
-  categories from the DB, `D-107`).
+- **Components:** compact label/title + result count, shared `ShopCatalog` filter rail
+  (Sort, Price, Availability, Categories, Collections, Occasion; `D-123`/`D-124`), product grid,
+  and category suggestions for no-query/zero-result searches. Filter changes preserve `q`. Mobile
+  uses the full-height filter drawer.
 - **SEO:** `noindex, follow`.
 
-### Product Listing (PLP) — `/shop/[category]`, `/collections/[slug]`
-- **Purpose:** Browse + filter + sort.
-- **Components:** breadcrumb, title/description, filter drawer (price, occasion, metal, availability), sort, product grid, pagination/load-more, empty state.
+### Product Listing (PLP) — `/shop`, `/shop/[category]`, `/collections/[slug]`, `/search`
+- **Purpose:** Browse + filter + sort. `/shop` lists the full published range; category/collection
+  pages are focused subsets; search lists matching results (`D-122`/`D-124`).
+- **Header (`D-121`):** compact `ChapterLabel` + `text-h2` title + piece count only; no large
+  description/info block above the catalog. Titles are context-specific (Shop all, category,
+  collection, search query).
+- **Layout (`D-121`/`D-122`/`D-124`):** every catalog route uses the shared client filter system
+  (`ShopCatalog`) with a sticky left sidebar at `lg` and a **Filters** button on mobile. The
+  category page hides the Categories group; the collection page hides Collections; search keeps
+  both and preserves `q`. Only categories/collections with matching products are listed.
+- **Shared filter rail (`D-123`/`D-124`):** compact **Refine your selection** header, active count
+  and Clear all; sort (Featured, Newest Arrivals, price low/high, Bestselling); dual-handle INR
+  price slider with formatted min/max inputs and data-derived bounds; multi-select Availability,
+  Categories, Collections and Occasion (OR within a group, AND across groups) with live counts;
+  chevron accordions with selected-count badges; removable active chips above the grid. URL query
+  state and browser history are preserved. Mobile is a full-height drawer with a sticky live count,
+  Clear all and Apply. The no-query / zero-result search states keep their suggestions instead of
+  an empty filter shell. Material/Style are not shown until structured data exists; Pre-order is
+  unsupported; Made to Order remains a valid option.
 - **Product card (`D-101`/`D-117`/`D-118`):** 1:1 image with refined sale/new/made-to-order/sold-out
   badges and a 36px visual wishlist circle in a 44px target; 10px tracked muted category; one-line
   16px Inter-medium name (full name in quick view/PDP); prominent price immediately under the title
@@ -98,7 +121,8 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   (full remaining width) + **outlined 44px Quick view** square, both `h-11 rounded-md`. Actions are
   always visible (touch-safe), not hover-only.
 - **States:** loading skeletons, empty results, filtered; card actions cover pending, added, sold out, and error.
-- **Mobile:** filters in drawer; 2-col grid.
+- **Mobile:** sidebar hidden behind the Filters button; every catalog route opens the full-height
+  filter drawer; 2-col grid.
 
 ### Product Detail (PDP) — `/product/[slug]`
 - **Purpose:** Convert.
@@ -122,7 +146,9 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Account
 - **`/account`** dashboard: recent orders, quick links.
 - **`/account/orders`** list + **`/account/orders/[id]`** detail with status timeline + tracking + invoice.
-- **`/account/wishlist`** grid of product cards (heart/add/quick view); removing the heart updates the saved state.
+- **`/account/wishlist`** uses the shared `ShopCatalog` filter/sort UI (h2 heading in the account
+  layout) for non-empty lists; removing a heart updates the saved state. Empty wishlist keeps the
+  dedicated empty state.
 - **`/account/addresses`** CRUD.
 - **`/account/profile`** contact details.
 

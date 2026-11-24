@@ -28,6 +28,16 @@ export type ProductVariantData = {
   inStock: boolean;
 };
 
+export type ShopProduct = ProductCardData & {
+  categorySlug: string;
+  categorySortOrder: number;
+  collections: { name: string; slug: string }[];
+  occasion: string | null;
+  isFeatured: boolean;
+  createdAt: string;
+  salesCount: number;
+};
+
 export type ProductDetailData = {
   id: string;
   title: string;
@@ -67,7 +77,22 @@ export const productCardInclude = {
   category: true,
 } satisfies Prisma.ProductInclude;
 
+const soldOrderStatuses = ["CONFIRMED", "PACKED", "SHIPPED", "DELIVERED"] as const;
+
+export const shopProductInclude = {
+  ...productCardInclude,
+  collections: {
+    where: { collection: { isActive: true, deletedAt: null } },
+    include: { collection: { select: { name: true, slug: true } } },
+  },
+  orderItems: {
+    where: { order: { status: { in: [...soldOrderStatuses] } } },
+    select: { quantity: true },
+  },
+} satisfies Prisma.ProductInclude;
+
 type ProductCardRecord = Prisma.ProductGetPayload<{ include: typeof productCardInclude }>;
+type ShopProductRecord = Prisma.ProductGetPayload<{ include: typeof shopProductInclude }>;
 
 const NEW_ARRIVAL_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -122,6 +147,22 @@ export function toProductCardData(product: ProductCardRecord): ProductCardData {
   };
 }
 
+export function toShopProductData(product: ShopProductRecord): ShopProduct {
+  return {
+    ...toProductCardData(product),
+    categorySlug: product.category.slug,
+    categorySortOrder: product.category.sortOrder,
+    collections: product.collections.map((entry) => ({
+      name: entry.collection.name,
+      slug: entry.collection.slug,
+    })),
+    occasion: product.occasion,
+    isFeatured: product.isFeatured,
+    createdAt: product.createdAt.toISOString(),
+    salesCount: product.orderItems.reduce((total, item) => total + item.quantity, 0),
+  };
+}
+
 export async function getCategoriesWithCounts() {
   return getDb().category.findMany({
     where: { isActive: true, deletedAt: null },
@@ -160,7 +201,7 @@ export async function getCollectionBySlug(slug: string) {
     include: {
       products: {
         where: { product: { status: "PUBLISHED", deletedAt: null } },
-        include: { product: { include: productCardInclude } },
+        include: { product: { include: shopProductInclude } },
       },
     },
   });
@@ -169,8 +210,52 @@ export async function getCollectionBySlug(slug: string) {
 
   return {
     collection,
-    products: collection.products.map((entry) => toProductCardData(entry.product)),
+    products: collection.products.map((entry) => toShopProductData(entry.product)),
   };
+}
+
+export async function getAllProducts(): Promise<ShopProduct[]> {
+  const products = await getDb().product.findMany({
+    where: {
+      status: "PUBLISHED",
+      deletedAt: null,
+      category: { isActive: true, deletedAt: null },
+      variants: { some: { isActive: true } },
+    },
+    include: shopProductInclude,
+    orderBy: { createdAt: "desc" },
+  });
+
+  return products.map(toShopProductData);
+}
+
+export async function getShopProductsByCategory(slug: string) {
+  const db = getDb();
+  const category = await db.category.findFirst({
+    where: { slug, isActive: true, deletedAt: null },
+    include: {
+      _count: {
+        select: {
+          products: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
+    },
+  });
+
+  if (!category) return null;
+
+  const products = await db.product.findMany({
+    where: {
+      categoryId: category.id,
+      status: "PUBLISHED",
+      deletedAt: null,
+      variants: { some: { isActive: true } },
+    },
+    include: shopProductInclude,
+    orderBy: { createdAt: "desc" },
+  });
+
+  return { category, products: products.map(toShopProductData) };
 }
 
 export async function getProductsByCategory(
@@ -245,7 +330,7 @@ export async function getNewArrivals(limit = 4) {
   return products.map(toProductCardData);
 }
 
-export async function searchProducts(query: string, limit = 48): Promise<ProductCardData[]> {
+export async function searchProducts(query: string, limit = 48): Promise<ShopProduct[]> {
   const term = normalizeSearchTerm(query);
   if (term.length < 2) return [];
 
@@ -262,12 +347,12 @@ export async function searchProducts(query: string, limit = 48): Promise<Product
         { category: { name: { contains: term, mode: "insensitive" } } },
       ],
     },
-    include: productCardInclude,
+    include: shopProductInclude,
     orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
     take: limit,
   });
 
-  return products.map(toProductCardData);
+  return products.map(toShopProductData);
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductDetailData | null> {
