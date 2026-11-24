@@ -17,7 +17,7 @@ update this deck in the same session.
   line/copyright, client documents, and internal docs (`D-104`). Never "ONUSREI".
 - Use **Onusri** in running text after the first mention. Say **Axomiya gohona** alongside
   "Assamese jewellery" - it is the brand's own term.
-- Use **Kesaxun**, **Dhulbiri**, **Golpota**, and **silver earcuffs**
+- Use **Dhulbiri**, **Golpota**, and **silver earcuffs**
   consistently.
 - Never use Mekhela Sador, outfit, saree, lehenga, kurta set, or dupatta (`D-103`).
 - Lead with **Assamese jewellery**, then the bridal edit. Say **"designed in Duliajan"**; do not claim every piece is made there.
@@ -55,7 +55,7 @@ update this deck in the same session.
 - Shop dropdown:
   - **Jewellery:** Necklaces & Golpota; Earrings & Earcuffs; Bridal Sets; Bangles & Bracelets; Rings.
   - **Collections:** Festive jewellery; New arrivals; Bridal; all collections.
-- Search placeholder: `Search Kesaxun, Golpota, earcuffs...`
+- Search placeholder: `Search Dhulbiri, Golpota, earcuffs...`
 - Account / wishlist / cart labels use standard accessible names.
 - Product card actions: `Add to cart` (single variant), `Choose options` (multi-variant), `Quick view`, `Save to wishlist` / `Saved to wishlist`, `Added`. Quick view: `Choose an option`, `Add to cart`, `View full details`.
 
@@ -73,7 +73,7 @@ update this deck in the same session.
 
 - Hero eyebrow: `Axomiya gohona · Duliajan, Assam`
 - H1: `Assamese jewellery, for the festival, the wedding, and the everyday.`
-- Hero body: `Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and Kesaxun bridal sets - designed in Duliajan with Assamese karigars.`
+- Hero body: `Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and the bridal edit - designed in Duliajan with Assamese karigars.`
 - Primary CTA: `Shop jewellery` (festive jewellery)
 - Secondary CTA: `Explore bridal`
 - Hero note: `Ready to ship and made to order · Delivery across India.`
@@ -81,10 +81,10 @@ update this deck in the same session.
 - Promo band: `The wedding edit - 10% off selected bridal pieces through 27 November 2026.` CTA `Explore bridal`.
 - Category cards (2-up):
   - `Jewellery` - `Assamese jewellery` - `Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.` CTA `Shop jewellery`.
-  - `Bridal` - `The bridal edit` - `Kesaxun and Dhulbiri bridal sets in warm gold tones for the wedding day.` CTA `Shop bridal`.
+  - `Bridal` - `The bridal edit` - `The bridal edit in warm gold tones for the wedding day.` CTA `Shop bridal`.
 - New arrivals: eyebrow `Just in`, title `New pieces`, link `View new arrivals`.
 - Bestsellers: eyebrow `Most loved`, title `Pieces to live in`, link `Shop jewellery`.
-- Story: eyebrow `The house`, title `Designed in Duliajan. Made to be kept.` Body: `Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona. Kesaxun bridal sets sit alongside Dhulbiri, Golpota, and silver earcuffs.` CTA `Our story`.
+- Story: eyebrow `The house`, title `Designed in Duliajan. Made to be kept.` Body: `Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona. Dhulbiri, Golpota, and silver earcuffs sit alongside the bridal edit.` CTA `Our story`.
 - Bespoke: eyebrow `Bespoke`, title `A piece of your own.` Body: `Have a family piece or a reference in mind? Share it with us. We will guide the design, materials, and timeline with you.` CTA `Start a bespoke conversation`.
 - Lookbook: eyebrow `Lookbook`, title `The Onusri lookbook`, link `View the lookbook`.
 - Newsletter: eyebrow `Stay close`, title `New pieces, quietly shared.` Body: `Join our WhatsApp list for new arrivals, jewellery previews, and bespoke updates. No noise.` CTA `Message us on WhatsApp`.
@@ -94,8 +94,8 @@ update this deck in the same session.
 - Eyebrow: `Our story`
 - H1: `Designed in Duliajan. Made to be kept.`
 - Body: `ONUSRI Axomiya Gohona is a house of traditional Assamese jewellery. We design in Duliajan and work with Assamese karigars to make each piece.`
-- Second paragraph: `Our work spans everyday jewellery, festive pieces, and Kesaxun-led bridal sets. Some are ready to ship; some are made to order. Product pages describe the materials and making.`
-- Values: `Jewellery` - `Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.`; `Bridal` - `Kesaxun-led bridal sets for the wedding day.`; `Bespoke` - `Family pieces reset and new commissions, designed with you.`
+- Second paragraph: `Our work spans everyday jewellery, festive pieces, and the bridal edit. Some are ready to ship; some are made to order. Product pages describe the materials and making.`
+- Values: `Jewellery` - `Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.`; `Bridal` - `The bridal edit for the wedding day.`; `Bespoke` - `Family pieces reset and new commissions, designed with you.`
 - CTA: `Explore the collections`.
 - Contact strip: `Visit us at Gogoi Market, Duliajan, Assam. Monday to Saturday, 10:00-19:00.`
 
@@ -112,7 +112,7 @@ update this deck in the same session.
 
 - Eyebrow: `Bespoke`
 - H1: `A piece of your own.`
-- Body: `For a wedding, a festival, or a piece you have in mind: a Kesaxun set reimagined or a family piece reset. We design with you, then work with our Assamese karigars.`
+- Body: `For a wedding, a festival, or a piece you have in mind: a bridal piece reimagined or a family piece reset. We design with you, then work with our Assamese karigars.`
 - Steps:
   1. `Share the idea` - `Send a reference, the occasion and date, your budget range, and any family pieces.`
   2. `We design together` - `We confirm materials, proportions, and a written timeline before work begins.`
@@ -125,7 +125,7 @@ update this deck in the same session.
 - Eyebrow: `Lookbook`
 - H1: `The Onusri lookbook`
 - Body: `Assamese jewellery and the bridal edit: layered gold, henna, and the quiet weight of Assamese craft. Full editorial follows with the client's photography.`
-- Captions: `The Kesaxun bride`, `Layered gold`, `Jhumkas, up close`, `Polki bangles`.
+- Captions: `The Onusri bride`, `Layered gold`, `Jhumkas, up close`, `Polki bangles`.
 - Note: `Screen colours may vary slightly from the actual product.`
 
 ## 9. FAQ
@@ -176,7 +176,7 @@ update this deck in the same session.
 
 ## 13. Transactional pages
 
-- Search: `Search the house`, placeholder `Kesaxun, Golpota, earcuffs...`, empty `No pieces found. Try a different word or explore a collection.`
+- Search: `Search the house`, placeholder `Dhulbiri, Golpota, earcuffs...`, empty `No pieces found. Try a different word or explore a collection.`
 - PLP: price bands `Under ₹10,000`, `₹10,000-₹25,000`, `₹25,000-₹50,000`, `Above ₹50,000`.
 - PDP trust strip: `Designed in Duliajan` · `Delivery across India` · `Secure online payment` · `7-day returns & size exchange`.
 - PDP care: `Store in the pouch provided, away from moisture and perfume. Wipe gently with a soft cloth after wearing.`
@@ -190,7 +190,7 @@ update this deck in the same session.
 ## 14. SEO titles / descriptions
 
 - Home title: `ONUSRI | Assamese Jewellery`
-- Home description: `Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and bridal jewellery.`
+- Home description: `Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Dhulbiri, Golpota, silver earcuffs, and the bridal edit.`
 - About title: `Our Story | Onusri`
 - Contact title: `Contact | Onusri`
 - Custom design title: `Bespoke Assamese Jewellery | Onusri`

@@ -14,7 +14,9 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
     getCategoriesWithCounts(),
     getCollections(),
   ]);
-  const categoryLinks = toCategoryNavLinks(categories);
+  const categoryLinks = toCategoryNavLinks(
+    categories.filter((category) => category._count.products > 0),
+  );
   const collectionLinks = pickCollectionNavLinks(collections);
 
   const organizationJsonLd = {

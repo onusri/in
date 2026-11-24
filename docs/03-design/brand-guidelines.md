@@ -27,8 +27,9 @@ for all visual and verbal brand decisions.
 - **Voice:** Elegant & refined.
 - **Primary audience:** Assamese jewellery customers in Assam and the Northeast; bridal is the lead
   edit.
-- **Positioning:** premium Assamese jewellery, with Kesaxun as the lead bridal edit.
-- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, bridal sets.
+- **Positioning:** premium Assamese jewellery, with the bridal edit at the centre.
+- **Range terms:** Dhulbiri, Golpota, silver earcuffs, bridal sets.
+- **Kesahun:** means pure/old in Assamese; it is never a product or collection name (`D-121`).
 - **Metal palette:** gold and silver tones only (`D-120`).
 - **Not part of the range:** Mekhela Sador, bridal outfits, sarees, lehengas, kurta sets, dupattas
   (`D-103`), and copper products (`D-120`).

@@ -18,7 +18,7 @@ describe("catalogue nav links", () => {
   it("prefers festive, new arrivals, then bridal", () => {
     const collections = [
       { name: "Bridal", slug: "bridal" },
-      { name: "Kesaxun", slug: "kesaxun" },
+      { name: "Golpota", slug: "golpota" },
       { name: "Festive", slug: "festive" },
       { name: "New Arrivals", slug: "new-arrivals" },
     ];
@@ -34,7 +34,6 @@ describe("catalogue nav links", () => {
     const collections = [
       { name: "Bridal", slug: "bridal" },
       { name: "Golpota", slug: "golpota" },
-      { name: "Kesaxun", slug: "kesaxun" },
     ];
 
     expect(pickCollectionNavLinks(collections, 2)).toEqual([

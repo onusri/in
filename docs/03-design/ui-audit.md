@@ -58,7 +58,7 @@
 | UI-14 | P1 | Admin | Nav had no active state; dashboard stats inert; table headers not scoped | `admin/layout.tsx`, `admin/page.tsx` | DONE |
 | UI-15 | P2 | Product card | No SOLD OUT overlay; no wishlist toggle; price not 18–20px | `product-card.tsx` | DONE — sold-out + price + wishlist toggle + quick actions/quick view (`D-101`) |
 | UI-16 | P2 | Breadcrumbs | Duplicated markup in PLP/PDP; no shared component | `shop/[category]/page.tsx`, `product/[slug]/page.tsx` | DONE |
-| UI-17 | P2 | Home | “New arrivals” view-all pointed to `/shop/necklaces` | `app/(storefront)/page.tsx` | DONE — `/collections/kesaxun` |
+| UI-17 | P2 | Home | “New arrivals” view-all pointed to `/shop/necklaces` | `app/(storefront)/page.tsx` | DONE — `/collections/new-arrivals` |
 | UI-18 | P2 | Account | “Account” stat showed role (`CUSTOMER`) as a value | `account/page.tsx` | DONE — removed |
 | UI-19 | P2 | Tooling | lucide default 2px stroke vs 1.5px spec; prices not `tabular-nums` | global icon usage, price displays | DONE — global 1.5px rule; tabular prices |
 | UI-20 | P2 | System | No `not-found.tsx`, `error.tsx`, or `loading.tsx` states | `src/app/**` | DONE |
@@ -111,8 +111,8 @@ feature-building session; the UI session only prepares layout space where nothin
 - `npm run lint` — pass.
 - `npm test` — 47/47 pass.
 - `npm run build` — pass (33 routes).
-- Runtime smoke: `/`, `/shop/necklaces`, `/product/kesaxun-bridal-set`,
-  `/collections/kesaxun`, `/cart`, `/search?q=kesaxun`, `/login` → 200; unknown URL → 404.
+- Runtime smoke: `/`, `/shop/necklaces`, `/product/dhulbiri-gold-necklace`,
+  `/collections/dhulbiri`, `/cart`, `/search?q=dhulbiri`, `/login` → 200; unknown URL → 404.
 - Menu bugfix re-verified via CDP at 320/360/390/768/1024/1280: mobile menu is full-viewport,
   closes and restores scroll/focus, Shop opens and outside-click closes, no horizontal overflow.
 - Browser sign-off by the bridge person still required for visual feel.

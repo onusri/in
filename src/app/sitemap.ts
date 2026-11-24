@@ -30,7 +30,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true },
       }),
       db.category.findMany({
-        where: { isActive: true, deletedAt: null },
+        where: {
+          isActive: true,
+          deletedAt: null,
+          products: { some: { status: "PUBLISHED", deletedAt: null } },
+        },
         select: { slug: true, updatedAt: true },
       }),
       db.collection.findMany({

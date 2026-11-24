@@ -13,28 +13,26 @@ This captures the Onusri brand so the website feels like the store.
 - **In three words:** Assamese · Jewellery · Bridal
 - **Voice:** Elegant & refined.
 - **Primary audience:** Assamese jewellery customers in Assam and the Northeast; bridal is the lead edit.
-- **Price positioning:** premium Assamese jewellery, with Kesaxun as the lead bridal edit.
+- **Price positioning:** premium Assamese jewellery, with the bridal edit at the centre.
 - **Store:** Gogoi Market, Duliajan, Assam.
 - **Hours:** Monday–Saturday, 10:00–19:00. Closed Sunday.
-- **Specialities:** Kesaxun (24-karat multilayered gold foiling on a pure silver base), Dhulbiri
-  sets, Golpota necklaces, and silver earcuffs.
+- **Specialities:** Dhulbiri and Golpota necklaces, silver earcuffs, and gold-tone bridal pieces.
 
 ## 1. Identity
 
 - Brand name (as it should appear): **ONUSRI** (short); **ONUSRI Axomiya Gohona** (full)
 - Tagline: **Traditional Assamese jewellery, from Duliajan, Assam.**
 - Three words: **Assamese · Jewellery · Bridal**
-- What makes Onusri different: Assamese jewellery, designed in Duliajan - Kesaxun, Dhulbiri sets,
-  Golpota necklaces, and silver earcuffs, with a lead bridal edit.
+- What makes Onusri different: Assamese jewellery, designed in Duliajan - Dhulbiri and Golpota
+  necklaces, silver earcuffs, and gold-tone bridal pieces, with a lead bridal edit.
 
 ## 2. Catalogue
 
 - **Focus:** **Assamese jewellery only.** The site will not sell Mekhela Sador, outfits, sarees,
   lehengas, kurta sets, or dupattas.
-- **Product types:** Necklaces (including Golpota), Earrings & earcuffs, Bridal sets (Kesaxun,
-  Dhulbiri), Bangles & bracelets, Rings.
-- **Launch collections:** Bridal, Festive, New arrivals, Kesaxun, Dhulbiri, Golpota,
-  Silver / earcuffs.
+- **Product types:** Necklaces (including Golpota), Earrings & earcuffs, Bridal sets,
+  Bangles & bracelets, Rings.
+- **Launch collections:** Bridal, Festive, New arrivals, Dhulbiri, Golpota, Silver / earcuffs.
 - **Shop structure:** product types as the main menu, with the collections above.
 - **Launch size:** 30–60 products.
 - **Price bands for filters:** Under ₹10,000 · ₹10,000–₹25,000 · ₹25,000–₹50,000 · ₹50,000+

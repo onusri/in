@@ -140,6 +140,8 @@ Source: link to the meeting note, ADR, or requirement that led to it.
 
 | D-120 | 2026-11-23 | **Metal range is gold and silver only; copper removed.** Remove the seeded `Copper Bridal Set` product and `Copper Bridal Sets` collection, update the Bridal Sets description/SEO/home/FAQ/collections copy, and delete the copper rows from the database (no orders/wishlist/cart references at removal). Add permanent redirects for the old copper product/collection to `/collections/bridal`. Keep historical decisions/meeting notes; do not add a negative "no copper" storefront statement. The range copy stays premium and positive. | CONFIRMED | Client: no copper products; gold and silver only; remove copper wherever added; keep branding premium | - | `08-meetings/2026-11-23-metal-palette-gold-silver.md` |
 
+| D-121 | 2026-11-23 | **Kesahun is a descriptor, not a product.** In Assamese it means pure/old. Remove the `Kesaxun` collection and `Kesaxun Bridal Set` product from seed/DB/nav; rewrite current copy around the bridal edit, Dhulbiri, Golpota, and silver earcuffs; no replacement product name is invented. Old URLs redirect to `/collections/bridal`. Empty categories (no published products) are hidden from nav/search/sitemap and show the not-found page on PLP until a product is added (the streamed response may keep a 200 status). Historical decisions/meeting notes remain; the Kesaxun-led naming in D-084/D-085/D-103 is superseded. | CONFIRMED | Client correction: Kesahun means pure/old, not a product; bridge chose removal | `D-084` (Kesaxun-led positioning), `D-085` (Kesaxun collection/product), `D-103` (Kesaxun-led phrase) | `08-meetings/2026-11-23-kesahun-meaning.md` |
+
 ---
 
 ## Pending decisions (not yet made)

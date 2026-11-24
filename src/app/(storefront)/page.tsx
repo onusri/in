@@ -76,7 +76,7 @@ export default async function HomePage() {
               />
             </h1>
             <p className="max-w-xl text-on-brand/85">
-              Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and Kesaxun bridal sets —
+              Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and the bridal edit —
               designed in Duliajan with Assamese karigars.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -137,7 +137,7 @@ export default async function HomePage() {
             imageAlt="Layered bridal necklaces with gold and red detail"
             eyebrow="Bridal"
             title="The bridal edit"
-            body="Kesaxun and Dhulbiri bridal sets in warm gold tones for the wedding day."
+            body="The bridal edit in warm gold tones for the wedding day."
             cta="Shop bridal"
             imageSizes="(min-width: 1024px) 50vw, 100vw"
           />
@@ -204,7 +204,7 @@ export default async function HomePage() {
               <h2 className="font-display text-h2">Designed in Duliajan. Made to be kept.</h2>
               <p className="max-w-lg text-on-brand/80">
                 Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona.
-                Kesaxun bridal sets sit alongside Dhulbiri, Golpota, and silver earcuffs.
+                Dhulbiri, Golpota, and silver earcuffs sit alongside the bridal edit.
               </p>
               <Link href="/about" className={buttonVariants({ variant: "secondary" })}>
                 Our story

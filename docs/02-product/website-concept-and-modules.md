@@ -29,7 +29,7 @@ lives in the linked docs, which remain the source of truth.
 ```
 Shop ▾
   ├─ Jewellery  (Necklaces incl. Golpota, Earrings & earcuffs, Bridal sets, Bangles & bracelets, Rings)
-  └─ Collections (Bridal, Festive, New Arrivals, Kesaxun, Dhulbiri, Golpota, Silver/Earcuffs)
+  └─ Collections (Bridal, Festive, New Arrivals, Dhulbiri, Golpota, Silver/Earcuffs)
 Custom Design
 Lookbook
 Blog

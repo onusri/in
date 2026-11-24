@@ -14,7 +14,7 @@ const images = [
   {
     src: "/images/lookbook/bridal-hero.jpg",
     alt: "Red bridal textile with gold and Kundan detail",
-    caption: "The Kesaxun bride",
+    caption: "The Onusri bride",
   },
   {
     src: "/images/products/bridal-red-detail.jpg",

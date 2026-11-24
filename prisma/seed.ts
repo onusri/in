@@ -34,7 +34,7 @@ const categories = [
     name: "Necklaces & Golpota",
     slug: "necklaces",
     sortOrder: 1,
-    description: "Kesaxun, Dhulbiri, Golpota, and layered gold-tone neckpieces.",
+    description: "Dhulbiri, Golpota, and layered gold-tone neckpieces.",
   },
   {
     name: "Earrings & Earcuffs",
@@ -46,7 +46,7 @@ const categories = [
     name: "Bridal Sets",
     slug: "bridal-sets",
     sortOrder: 3,
-    description: "Kesaxun and Dhulbiri bridal sets in warm gold tones.",
+    description: "Bridal sets in warm gold tones.",
   },
   {
     name: "Bangles & Bracelets",
@@ -66,7 +66,7 @@ const collections = [
   {
     name: "Bridal",
     slug: "bridal",
-    description: "Kesaxun-led bridal jewellery for the wedding.",
+    description: "Bridal jewellery for the wedding.",
     isFeatured: true,
   },
   {
@@ -80,12 +80,6 @@ const collections = [
     slug: "new-arrivals",
     description: "The latest additions to the house.",
     isFeatured: false,
-  },
-  {
-    name: "Kesaxun",
-    slug: "kesaxun",
-    description: "Our signature bridal set - the heart of the Onusri wedding edit.",
-    isFeatured: true,
   },
   {
     name: "Dhulbiri",
@@ -119,35 +113,6 @@ const legacyProductSlugs = [
 ];
 
 const products: SeedProduct[] = [
-  {
-    slug: "kesaxun-bridal-set",
-    title: "Kesaxun Bridal Set",
-    shortDescription: "The signature Kesaxun bridal set, made to order with our Assamese karigars.",
-    description:
-      "The Kesaxun bridal set is the heart of the Onusri wedding edit: a layered necklace, matching earrings, and a maang tikka in a warm gold-tone finish with Kundan-style stones and pearls. Made to order for the wedding day.",
-    categorySlug: "bridal-sets",
-    productType: ProductType.JEWELLERY,
-    material: "Gold-tone finish, Kundan-style stones, pearls",
-    occasion: "Bridal",
-    pricePaise: 8990000,
-    compareAtPricePaise: 9990000,
-    featured: true,
-    madeToOrder: true,
-    leadTimeDays: 28,
-    optionName: "Set",
-    optionValues: ["Necklace, earrings & tikka"],
-    images: [
-      {
-        url: "/images/lookbook/hero-assamese-bridal.jpg",
-        alt: "Kesaxun bridal set worn with layered gold Assamese jewellery",
-      },
-      {
-        url: "/images/products/earrings-kundan-jhumka.jpg",
-        alt: "Kundan jhumka earrings with pearl drops",
-      },
-    ],
-    collections: ["bridal", "kesaxun"],
-  },
   {
     slug: "dhulbiri-gold-necklace",
     title: "Dhulbiri Gold Necklace",
@@ -423,12 +388,19 @@ async function main() {
     data: { isActive: false },
   });
 
+  const removedProductSlugs = ["copper-bridal-set", "kesaxun-bridal-set"];
+  const removedCollectionSlugs = ["copper-bridal-sets", "kesaxun"];
+
+  await prisma.cartItem.deleteMany({
+    where: { variant: { product: { slug: { in: removedProductSlugs } } } },
+  });
+
   await prisma.product.deleteMany({
-    where: { slug: "copper-bridal-set" },
+    where: { slug: { in: removedProductSlugs } },
   });
 
   await prisma.collection.deleteMany({
-    where: { slug: "copper-bridal-sets" },
+    where: { slug: { in: removedCollectionSlugs } },
   });
 
   for (const category of categories) {

@@ -25,8 +25,8 @@ export default function AboutPage() {
             Duliajan and work with Assamese karigars to make each piece.
           </p>
           <p className="text-muted">
-            Our work spans everyday jewellery, festive pieces, and Kesaxun-led bridal sets. Some are
-            ready to ship; some are made to order. Product pages describe the materials and making.
+            Our work spans everyday jewellery, festive pieces, and the bridal edit. Some are ready
+            to ship; some are made to order. Product pages describe the materials and making.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             },
             {
               title: "Bridal",
-              text: "Kesaxun-led bridal sets for the wedding day.",
+              text: "The bridal edit for the wedding day.",
             },
             {
               title: "Bespoke",

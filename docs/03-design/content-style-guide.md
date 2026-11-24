@@ -34,9 +34,10 @@ write consistent copy without asking.
 
 ## 4. Product naming
 
-- Pattern: `[Craft/Material] [Item] [Distinguishing detail]` e.g. "Kesaxun Bridal Set with Pearl Drop".
-- Use the Assamese terms with consistent spelling: **Kesaxun**, **Dhulbiri**, **Golpota**,
-  **Axomiya gohona**.
+- Pattern: `[Craft/Material] [Item] [Distinguishing detail]` e.g. "Dhulbiri Gold Necklace".
+- Use the Assamese terms with consistent spelling: **Dhulbiri**, **Golpota**, **Axomiya gohona**.
+- **Kesahun** is an Assamese descriptor meaning pure/old; never use it as a product or collection
+  name (`D-121`).
 - Never use Mekhela Sador, outfit, bridal outfit, saree, lehenga, kurta set, or dupatta — they are
   not part of the range (`D-103`).
 - No ALL CAPS, no keyword stuffing. Keep under ~60 chars for SEO titles.

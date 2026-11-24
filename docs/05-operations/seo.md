@@ -46,7 +46,7 @@ Validate with Google Rich Results Test before launch.
 ## Keyword & content strategy
 
 - **Product/collection pages** target transactional intent ("Assamese bridal jewellery online",
-  "Kesaxun bridal set", "Golpota necklace", "silver earcuffs").
+  "Dhulbiri gold necklace", "Golpota necklace", "silver earcuffs").
 - **Blog** targets informational intent (styling guides, "how to choose a bridal set", care guides) linking to collections.
 - **Lookbook** targets brand/aspirational queries and social sharing.
 - One page per intent; no cannibalisation.

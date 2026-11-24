@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
         destination: "/collections/bridal",
         permanent: true,
       },
+      {
+        source: "/product/kesaxun-bridal-set",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
+      {
+        source: "/collections/kesaxun",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

@@ -39,7 +39,7 @@ export default function CustomDesignPage() {
           <ChapterLabel label="Bespoke" />
           <h1 className="font-display text-h1 text-ink">A piece of your own.</h1>
           <p className="text-muted">
-            For a wedding, a festival, or a piece you have in mind: a Kesaxun set reimagined or a
+            For a wedding, a festival, or a piece you have in mind: a bridal piece reimagined or a
             family piece reset. We design with you, then work with our Assamese karigars.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">

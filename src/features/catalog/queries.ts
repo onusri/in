@@ -126,7 +126,13 @@ export async function getCategoriesWithCounts() {
   return getDb().category.findMany({
     where: { isActive: true, deletedAt: null },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    include: { _count: { select: { products: true } } },
+    include: {
+      _count: {
+        select: {
+          products: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
+    },
   });
 }
 
@@ -174,6 +180,13 @@ export async function getProductsByCategory(
   const db = getDb();
   const category = await db.category.findFirst({
     where: { slug, isActive: true, deletedAt: null },
+    include: {
+      _count: {
+        select: {
+          products: { where: { status: "PUBLISHED", deletedAt: null } },
+        },
+      },
+    },
   });
 
   if (!category) return null;

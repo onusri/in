@@ -15,7 +15,7 @@ customer-facing "no copper" statement, and to keep the brand feeling premium.
 - Remove the seeded `Copper Bridal Set` product and `Copper Bridal Sets` collection.
 - Remove copper from current copy: home bridal/story lines, collections metadata, FAQ materials,
   brand SEO, seed category description, client questionnaires/checklists, and brand range terms.
-- Keep the language positive and premium: reference Kesaxun, Dhulbiri, Golpota, silver earcuffs, and
+- Keep the language positive and premium: reference Dhulbiri, Golpota, silver earcuffs, and
   gold-tone bridal sets; do not write "we do not sell copper" on the storefront.
 - Delete the copper rows in the database (no order, cart, or wishlist references existed) and let
   the seed clean up the same slugs on future runs.

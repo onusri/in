@@ -34,10 +34,12 @@ export default async function SearchPage({
     searchProducts(query),
     getCategoriesWithCounts(),
   ]);
-  const suggestions = categories.map((category) => ({
-    label: category.name,
-    href: `/shop/${category.slug}`,
-  }));
+  const suggestions = categories
+    .filter((category) => category._count.products > 0)
+    .map((category) => ({
+      label: category.name,
+      href: `/shop/${category.slug}`,
+    }));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -74,7 +76,7 @@ export default async function SearchPage({
         ) : (
           <EmptyState
             title="Search the collection"
-            description="Use the search bar in the header to find Kesaxun, Golpota, earcuffs, and more."
+            description="Use the search bar in the header to find Dhulbiri, Golpota, earcuffs, and more."
           />
         )}
       </div>

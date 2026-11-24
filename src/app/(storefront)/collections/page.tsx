@@ -7,7 +7,6 @@ import { ChapterLabel } from "@/components/common/chapter-label";
 
 const collectionImages: Record<string, string> = {
   bridal: "/images/lookbook/hero-assamese-bridal.jpg",
-  kesaxun: "/images/lookbook/hero-assamese-bridal.jpg",
   festive: "/images/products/bangles-polki-set.jpg",
   "new-arrivals": "/images/products/earrings-kundan-jhumka.jpg",
   dhulbiri: "/images/lookbook/hero-assamese-bridal.jpg",
@@ -18,7 +17,7 @@ const collectionImages: Record<string, string> = {
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Explore ONUSRI Axomiya Gohona: Assamese jewellery and bridal pieces, including Kesaxun, Dhulbiri, Golpota, silver earcuffs, and bridal jewellery.",
+    "Explore ONUSRI Axomiya Gohona: Assamese jewellery and bridal pieces, including Dhulbiri, Golpota, silver earcuffs, and the bridal edit.",
   alternates: { canonical: "/collections" },
 };
 
@@ -26,15 +25,7 @@ export const revalidate = 60;
 
 export default async function CollectionsPage() {
   const collections = await getCollections();
-  const order = [
-    "festive",
-    "dhulbiri",
-    "golpota",
-    "silver-earcuffs",
-    "new-arrivals",
-    "bridal",
-    "kesaxun",
-  ];
+  const order = ["festive", "dhulbiri", "golpota", "silver-earcuffs", "new-arrivals", "bridal"];
   const rank = (slug: string) => {
     const index = order.indexOf(slug);
     return index === -1 ? order.length : index;

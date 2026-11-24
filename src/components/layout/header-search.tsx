@@ -133,7 +133,7 @@ function HeaderSearchForm({
           type="search"
           value={value}
           onChange={(event) => setValue(event.target.value)}
-          placeholder="Search Kesaxun, Golpota, earcuffs..."
+          placeholder="Search Dhulbiri, Golpota, earcuffs..."
           aria-label="Search products"
           autoComplete="off"
           enterKeyHint="search"

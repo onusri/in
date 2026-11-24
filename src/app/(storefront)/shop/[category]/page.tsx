@@ -33,7 +33,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   const data = await getProductsByCategory(category);
-  if (!data) return { title: "Shop" };
+  if (!data || data.category._count.products === 0) notFound();
   const title = data.category.seoTitle || data.category.name;
   const description =
     data.category.seoDescription ||
@@ -65,7 +65,7 @@ export default async function CategoryPage({
   const { minPaise, maxPaise } = priceRange(price);
 
   const data = await getProductsByCategory(slug, { sort, minPaise, maxPaise });
-  if (!data) notFound();
+  if (!data || data.category._count.products === 0) notFound();
 
   const { category, products } = data;
 
