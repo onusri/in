@@ -59,8 +59,8 @@ Use these consistently at the top of any document:
 
 - Phase: **Phase 4 — Admin in progress** (`D-067`)
 - Brand: **ONUSRI** (full name **ONUSRI Axomiya Gohona**) — **Assamese jewellery only**; no Mekhela
-  Sador or outfits; brand audience is bridal-led Assam/Northeast; **delivery across India**
-  (`D-084`–`D-090`, `D-103`/`D-104`, `D-110`)
+  Sador or outfits; brand audience is bridal-led Assam/Northeast; **delivery across India**; metal
+  palette is **gold and silver tones** (`D-084`–`D-090`, `D-103`/`D-104`, `D-110`/`D-120`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)

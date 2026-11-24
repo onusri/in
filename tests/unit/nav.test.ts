@@ -18,7 +18,7 @@ describe("catalogue nav links", () => {
   it("prefers festive, new arrivals, then bridal", () => {
     const collections = [
       { name: "Bridal", slug: "bridal" },
-      { name: "Copper Bridal Sets", slug: "copper-bridal-sets" },
+      { name: "Kesaxun", slug: "kesaxun" },
       { name: "Festive", slug: "festive" },
       { name: "New Arrivals", slug: "new-arrivals" },
     ];
@@ -33,13 +33,13 @@ describe("catalogue nav links", () => {
   it("fills from the remaining live collections and respects the limit", () => {
     const collections = [
       { name: "Bridal", slug: "bridal" },
-      { name: "Copper Bridal Sets", slug: "copper-bridal-sets" },
+      { name: "Golpota", slug: "golpota" },
       { name: "Kesaxun", slug: "kesaxun" },
     ];
 
     expect(pickCollectionNavLinks(collections, 2)).toEqual([
       { label: "Bridal", href: "/collections/bridal" },
-      { label: "Copper Bridal Sets", href: "/collections/copper-bridal-sets" },
+      { label: "Golpota", href: "/collections/golpota" },
     ]);
   });
 

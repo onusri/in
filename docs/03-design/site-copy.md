@@ -17,7 +17,7 @@ update this deck in the same session.
   line/copyright, client documents, and internal docs (`D-104`). Never "ONUSREI".
 - Use **Onusri** in running text after the first mention. Say **Axomiya gohona** alongside
   "Assamese jewellery" - it is the brand's own term.
-- Use **Kesaxun**, **Dhulbiri**, **Golpota**, **silver earcuffs**, **copper bridal sets**
+- Use **Kesaxun**, **Dhulbiri**, **Golpota**, and **silver earcuffs**
   consistently.
 - Never use Mekhela Sador, outfit, saree, lehenga, kurta set, or dupatta (`D-103`).
 - Lead with **Assamese jewellery**, then the bridal edit. Say **"designed in Duliajan"**; do not claim every piece is made there.
@@ -81,10 +81,10 @@ update this deck in the same session.
 - Promo band: `The wedding edit - 10% off selected bridal pieces through 27 November 2026.` CTA `Explore bridal`.
 - Category cards (2-up):
   - `Jewellery` - `Assamese jewellery` - `Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.` CTA `Shop jewellery`.
-  - `Bridal` - `The bridal edit` - `Kesaxun and copper bridal sets for the wedding day.` CTA `Shop bridal`.
+  - `Bridal` - `The bridal edit` - `Kesaxun and Dhulbiri bridal sets in warm gold tones for the wedding day.` CTA `Shop bridal`.
 - New arrivals: eyebrow `Just in`, title `New pieces`, link `View new arrivals`.
 - Bestsellers: eyebrow `Most loved`, title `Pieces to live in`, link `Shop jewellery`.
-- Story: eyebrow `The house`, title `Designed in Duliajan. Made to be kept.` Body: `Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona. Kesaxun bridal sets sit alongside Dhulbiri, Golpota, silver earcuffs, and copper pieces.` CTA `Our story`.
+- Story: eyebrow `The house`, title `Designed in Duliajan. Made to be kept.` Body: `Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona. Kesaxun bridal sets sit alongside Dhulbiri, Golpota, and silver earcuffs.` CTA `Our story`.
 - Bespoke: eyebrow `Bespoke`, title `A piece of your own.` Body: `Have a family piece or a reference in mind? Share it with us. We will guide the design, materials, and timeline with you.` CTA `Start a bespoke conversation`.
 - Lookbook: eyebrow `Lookbook`, title `The Onusri lookbook`, link `View the lookbook`.
 - Newsletter: eyebrow `Stay close`, title `New pieces, quietly shared.` Body: `Join our WhatsApp list for new arrivals, jewellery previews, and bespoke updates. No noise.` CTA `Message us on WhatsApp`.
@@ -137,7 +137,7 @@ update this deck in the same session.
   - `How long does delivery take?` - `Ready-to-ship pieces dispatch in 3-5 business days. Made-to-order pieces show their lead time on the product page.`
   - `Can I return or exchange?` - `Unworn ready-to-ship pieces can be returned within 7 days. Size exchanges are available. Custom and bespoke pieces are non-returnable.`
   - `How do I choose a size?` - `Use the size or length guide on the product page. For bangles and rings, check the size chart; if you are between sizes, call or WhatsApp us before ordering.`
-  - `What materials do you use?` - `Each product page lists the materials and finish. We use gold-tone, silver-tone, copper, Kundan-style stones, and pearls.`
+  - `What materials do you use?` - `Each product page lists the materials and finish. We use gold-tone and silver-tone finishes, Kundan-style stones, and pearls.`
   - `How should I care for my piece?` - `Store it in the pouch provided, away from moisture and perfume. Wipe with a soft cloth after wearing.`
   - `Can I order a custom piece?` - `Yes. Start on WhatsApp or call us. We confirm design, price, and timeline in writing.`
   - `How do I contact you?` - phones, WhatsApp, hours, address.
@@ -190,7 +190,7 @@ update this deck in the same session.
 ## 14. SEO titles / descriptions
 
 - Home title: `ONUSRI | Assamese Jewellery`
-- Home description: `Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets, and bridal jewellery.`
+- Home description: `Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and bridal jewellery.`
 - About title: `Our Story | Onusri`
 - Contact title: `Contact | Onusri`
 - Custom design title: `Bespoke Assamese Jewellery | Onusri`

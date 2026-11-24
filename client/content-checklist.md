@@ -8,9 +8,9 @@ checklist. A spreadsheet template can be provided for bulk entry.
 ## 1. Categories & collections
 
 - [ ] Confirm your **product types**: Necklaces (incl. Golpota), Earrings & earcuffs, Bridal sets
-      (Kesaxun, Dhulbiri, copper), Bangles & bracelets, Rings
+      (Kesaxun, Dhulbiri), Bangles & bracelets, Rings
 - [ ] Confirm your **collections**: Bridal, Festive, New Arrivals, Kesaxun, Dhulbiri, Golpota,
-      Silver/earcuffs, Copper bridal sets
+      Silver/earcuffs
 - [ ] We are planning **30–60 products** at launch
 
 ## 2. For each product

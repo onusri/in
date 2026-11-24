@@ -18,7 +18,21 @@ const nextConfig: NextConfig = {
         destination: "/collections/bridal",
         permanent: true,
       },
-      { source: "/product/bridal-ensemble", destination: "/collections/bridal", permanent: true },
+      {
+        source: "/product/bridal-ensemble",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
+      {
+        source: "/product/copper-bridal-set",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
+      {
+        source: "/collections/copper-bridal-sets",
+        destination: "/collections/bridal",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

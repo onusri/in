@@ -23,5 +23,5 @@ export const brand = {
 export const brandSeo = {
   title: "ONUSRI | Assamese Jewellery",
   description:
-    "Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and copper bridal sets.",
+    "Traditional Assamese jewellery, designed in Duliajan, Assam. Explore Kesaxun, Dhulbiri, Golpota, silver earcuffs, and bridal jewellery.",
 } as const;

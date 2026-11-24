@@ -17,7 +17,7 @@ This captures the Onusri brand so the website feels like the store.
 - **Store:** Gogoi Market, Duliajan, Assam.
 - **Hours:** Monday–Saturday, 10:00–19:00. Closed Sunday.
 - **Specialities:** Kesaxun (24-karat multilayered gold foiling on a pure silver base), Dhulbiri
-  sets, Golpota necklaces, silver earcuffs, and copper-based bridal sets.
+  sets, Golpota necklaces, and silver earcuffs.
 
 ## 1. Identity
 
@@ -25,16 +25,16 @@ This captures the Onusri brand so the website feels like the store.
 - Tagline: **Traditional Assamese jewellery, from Duliajan, Assam.**
 - Three words: **Assamese · Jewellery · Bridal**
 - What makes Onusri different: Assamese jewellery, designed in Duliajan - Kesaxun, Dhulbiri sets,
-  Golpota necklaces, silver earcuffs, and copper-based bridal sets, with a lead bridal edit.
+  Golpota necklaces, and silver earcuffs, with a lead bridal edit.
 
 ## 2. Catalogue
 
 - **Focus:** **Assamese jewellery only.** The site will not sell Mekhela Sador, outfits, sarees,
   lehengas, kurta sets, or dupattas.
 - **Product types:** Necklaces (including Golpota), Earrings & earcuffs, Bridal sets (Kesaxun,
-  Dhulbiri, copper), Bangles & bracelets, Rings.
+  Dhulbiri), Bangles & bracelets, Rings.
 - **Launch collections:** Bridal, Festive, New arrivals, Kesaxun, Dhulbiri, Golpota,
-  Silver / earcuffs, Copper bridal sets.
+  Silver / earcuffs.
 - **Shop structure:** product types as the main menu, with the collections above.
 - **Launch size:** 30–60 products.
 - **Price bands for filters:** Under ₹10,000 · ₹10,000–₹25,000 · ₹25,000–₹50,000 · ₹50,000+

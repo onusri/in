@@ -12,7 +12,7 @@
 - **Name:** ONUSRI (full name: **ONUSRI Axomiya Gohona**)
 - **Category:** Assamese jewellery (**Axomiya gohona**) only — no outfits (`D-103`)
 - **What they do:** Design, make, and sell traditional Assamese bridal and festive jewellery
-  (Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets), from their
+  (Kesaxun, Dhulbiri, Golpota, and silver earcuffs), from their
   store in Duliajan, Assam (`D-084`/`D-085`/`D-103`).
 - **Market:** India-wide delivery (`D-110`); the brand audience is bridal customers in Assam and
   the Northeast (`D-084`).

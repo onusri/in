@@ -46,7 +46,7 @@ const categories = [
     name: "Bridal Sets",
     slug: "bridal-sets",
     sortOrder: 3,
-    description: "Kesaxun, Dhulbiri, and copper bridal sets.",
+    description: "Kesaxun and Dhulbiri bridal sets in warm gold tones.",
   },
   {
     name: "Bangles & Bracelets",
@@ -103,12 +103,6 @@ const collections = [
     name: "Silver & Earcuffs",
     slug: "silver-earcuffs",
     description: "Silver-toned earcuffs and everyday Assamese accents.",
-    isFeatured: false,
-  },
-  {
-    name: "Copper Bridal Sets",
-    slug: "copper-bridal-sets",
-    description: "Copper-based bridal sets with a warm, traditional finish.",
     isFeatured: false,
   },
 ];
@@ -226,31 +220,6 @@ const products: SeedProduct[] = [
       },
     ],
     collections: ["festive", "new-arrivals", "silver-earcuffs"],
-  },
-  {
-    slug: "copper-bridal-set",
-    title: "Copper Bridal Set",
-    shortDescription: "A copper-based bridal set with a warm, traditional finish.",
-    description:
-      "A copper bridal set with a deep, warm finish and hand-set stone detail. The necklace and earrings are made to sit together for the wedding, and separately for the days after. A softer alternative to bright gold-tone.",
-    categorySlug: "bridal-sets",
-    productType: ProductType.JEWELLERY,
-    material: "Copper, stone detail",
-    occasion: "Bridal",
-    pricePaise: 5990000,
-    compareAtPricePaise: 6690000,
-    featured: false,
-    madeToOrder: true,
-    leadTimeDays: 21,
-    optionName: "Set",
-    optionValues: ["Necklace & earrings"],
-    images: [
-      {
-        url: "/images/products/bridal-red-detail.jpg",
-        alt: "Copper and red bridal jewellery detail with henna",
-      },
-    ],
-    collections: ["bridal", "copper-bridal-sets"],
   },
   {
     slug: "temple-gold-bangle",
@@ -452,6 +421,14 @@ async function main() {
   await prisma.category.updateMany({
     where: { slug: { in: legacyCategorySlugs } },
     data: { isActive: false },
+  });
+
+  await prisma.product.deleteMany({
+    where: { slug: "copper-bridal-set" },
+  });
+
+  await prisma.collection.deleteMany({
+    where: { slug: "copper-bridal-sets" },
   });
 
   for (const category of categories) {

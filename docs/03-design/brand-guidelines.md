@@ -28,9 +28,10 @@ for all visual and verbal brand decisions.
 - **Primary audience:** Assamese jewellery customers in Assam and the Northeast; bridal is the lead
   edit.
 - **Positioning:** premium Assamese jewellery, with Kesaxun as the lead bridal edit.
-- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets.
+- **Range terms:** Kesaxun, Dhulbiri, Golpota, silver earcuffs, bridal sets.
+- **Metal palette:** gold and silver tones only (`D-120`).
 - **Not part of the range:** Mekhela Sador, bridal outfits, sarees, lehengas, kurta sets, dupattas
-  (`D-103`).
+  (`D-103`), and copper products (`D-120`).
 - **Rules:** follow the current brand kit; **no recolouring** of the wordmark or palette.
 
 ## 1. Brand essence

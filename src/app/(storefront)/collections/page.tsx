@@ -13,13 +13,12 @@ const collectionImages: Record<string, string> = {
   dhulbiri: "/images/lookbook/hero-assamese-bridal.jpg",
   golpota: "/images/products/bridal-red-detail.jpg",
   "silver-earcuffs": "/images/products/earrings-kundan-jhumka.jpg",
-  "copper-bridal-sets": "/images/products/bridal-red-detail.jpg",
 };
 
 export const metadata: Metadata = {
   title: "Collections",
   description:
-    "Explore ONUSRI Axomiya Gohona: Assamese jewellery and bridal pieces, including Kesaxun, Dhulbiri, Golpota, silver earcuffs, and copper bridal sets.",
+    "Explore ONUSRI Axomiya Gohona: Assamese jewellery and bridal pieces, including Kesaxun, Dhulbiri, Golpota, silver earcuffs, and bridal jewellery.",
   alternates: { canonical: "/collections" },
 };
 
@@ -35,7 +34,6 @@ export default async function CollectionsPage() {
     "new-arrivals",
     "bridal",
     "kesaxun",
-    "copper-bridal-sets",
   ];
   const rank = (slug: string) => {
     const index = order.indexOf(slug);

@@ -15,8 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     question: "Where do you deliver?",
-    answer:
-      "Across India. Enter your pincode at checkout to confirm serviceability.",
+    answer: "Across India. Enter your pincode at checkout to confirm serviceability.",
   },
   {
     question: "How can I pay?",
@@ -42,7 +41,7 @@ const faqs = [
   {
     question: "What materials do you use?",
     answer:
-      "Each product page lists the materials and finish. We use gold-tone, silver-tone, copper, Kundan-style stones, and pearls.",
+      "Each product page lists the materials and finish. We use gold-tone and silver-tone finishes, Kundan-style stones, and pearls.",
   },
   {
     question: "How should I care for my piece?",
