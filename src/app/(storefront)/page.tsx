@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Banknote, MapPin, RotateCcw, Truck, type LucideIcon } from "lucide-react";
+import { ArrowRight, Gem, MapPin, RotateCcw, Truck, type LucideIcon } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { RotatingPhrase } from "@/components/common/rotating-phrase";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
@@ -20,52 +21,49 @@ export const metadata: Metadata = {
     title: brandSeo.title,
     description: brandSeo.description,
     url: "/",
-    images: ["/images/lookbook/hero-assamese-bridal.jpg"],
+    images: ["/images/lookbook/hero-assamese-bridal-v2.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: brandSeo.title,
     description: brandSeo.description,
-    images: ["/images/lookbook/hero-assamese-bridal.jpg"],
+    images: ["/images/lookbook/hero-assamese-bridal-v2.webp"],
   },
 };
 
 export default async function HomePage() {
-  const [newArrivals, featured, announcement, announcementEndsAt, freeShippingPaise, codEnabled] =
+  const [newArrivals, featured, announcement, announcementEndsAt, freeShippingPaise] =
     await Promise.all([
       getNewArrivals(4),
       getFeaturedProducts(4),
       getSetting("system.announcement"),
       getSetting("system.announcementEndsAt"),
       getSetting("commerce.freeShippingThresholdPaise"),
-      getSetting("cod.enabled"),
     ]);
 
   const liveAnnouncement = isAnnouncementLive(announcement, announcementEndsAt) ? announcement : "";
 
   const highlights: HeroHighlight[] = [
     { icon: Truck, label: `Free shipping above ${formatInr(freeShippingPaise)}` },
-    ...(codEnabled
-      ? [{ icon: Banknote, label: "COD available across Assam & the Northeast" }]
-      : []),
+    { icon: MapPin, label: "Delivery across India" },
     { icon: RotateCcw, label: "7-day returns on ready-to-ship pieces" },
-    { icon: MapPin, label: "Designed in Duliajan, Assam" },
+    { icon: Gem, label: "Designed in Duliajan, Assam" },
   ];
 
   return (
-    <div className="space-y-20 pb-20">
-      <section className="relative isolate flex min-h-[68vh] items-end overflow-hidden">
+    <div className="space-y-14 pb-16">
+      <section className="relative isolate flex min-h-[68vh] items-end overflow-hidden bg-brand text-on-brand lg:min-h-[calc(100svh-6rem)] lg:items-center">
         <Image
-          src="/images/lookbook/hero-assamese-bridal.jpg"
-          alt="Bride wearing layered Assamese gold jewellery, bangles, and henna"
+          src="/images/lookbook/hero-assamese-bridal-v2.webp"
+          alt="Woman in a white and gold Mekhela Sador wearing green and pink Assamese jewellery, lit by candles"
           fill
           priority
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand/90 via-brand/50 to-brand/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand/85 via-brand/45 to-brand/10" />
         <div className="relative mx-auto w-full max-w-7xl min-w-0 px-4 pt-24 pb-24 sm:px-6 lg:px-8">
-          <div className="w-full max-w-full min-w-0 space-y-5 text-on-brand sm:max-w-2xl lg:max-w-4xl">
+          <div className="w-full max-w-full min-w-0 space-y-5 text-on-brand sm:max-w-2xl">
             <p className="text-xs tracking-[0.22em] uppercase">Axomiya gohona · Duliajan, Assam</p>
             <h1 className="max-w-full font-display text-display break-words">
               Assamese jewellery, for{" "}
@@ -77,7 +75,7 @@ export default async function HomePage() {
                 className="motion-reduce:hidden"
               />
             </h1>
-            <p className="max-w-xl text-on-brand/85 lg:max-w-2xl">
+            <p className="max-w-xl text-on-brand/85">
               Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and Kesaxun bridal sets —
               designed in Duliajan with Assamese karigars.
             </p>
@@ -90,7 +88,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <p className="text-xs text-on-brand/70">
-              Ready to ship and made to order · Delivery across Assam and the Northeast.
+              Ready to ship and made to order · Delivery across India.
             </p>
           </div>
         </div>
@@ -116,12 +114,13 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          index="01"
           eyebrow="Shop the house"
           title="Jewellery and the bridal edit."
           href="/collections"
           linkLabel="View all collections"
         />
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <CategoryCard
             href="/collections/festive"
             imageUrl="/images/products/bangles-polki-set.jpg"
@@ -147,57 +146,79 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          index="02"
           eyebrow="Just in"
           title="New pieces"
           href="/collections/new-arrivals"
           linkLabel="View new arrivals"
         />
-        <div className="mt-8">
+        <div className="mt-6">
           <ProductGrid products={newArrivals} />
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          index="03"
           eyebrow="Most loved"
           title="Pieces to live in"
           href="/collections/festive"
           linkLabel="Shop jewellery"
         />
-        <div className="mt-8">
+        <div className="mt-6">
           <ProductGrid products={featured} />
         </div>
       </section>
 
-      <section className="bg-brand py-16 text-on-brand">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+      <section
+        id="story"
+        className="relative isolate scroll-mt-28 overflow-hidden border-y border-brass-soft/20 bg-brand text-on-brand"
+      >
+        <div className="mx-auto grid max-w-7xl items-stretch gap-0 px-4 sm:px-6 lg:grid-cols-[5fr_7fr] lg:px-8">
+          <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto">
             <Image
               src="/images/products/earrings-kundan-jhumka.jpg"
               alt="Kundan jhumka earrings with pearl drops"
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
           </div>
-          <div className="space-y-5">
-            <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">The house</p>
-            <h2 className="font-display text-h2">Designed in Duliajan. Made to be kept.</h2>
-            <p className="max-w-lg text-on-brand/80">
-              Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona. Kesaxun
-              bridal sets sit alongside Dhulbiri, Golpota, silver earcuffs, and copper pieces.
-            </p>
-            <Link href="/about" className={buttonVariants({ variant: "secondary" })}>
-              Our story
-            </Link>
+          <div className="relative flex flex-col justify-center overflow-hidden px-2 py-14 sm:px-8 lg:px-14 lg:py-16">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-2 right-2 font-display text-[7rem] leading-none text-brass-soft/15 select-none lg:text-[11rem]"
+            >
+              04
+            </span>
+            <Image
+              src="/brand/onusri-monogram.png"
+              alt=""
+              aria-hidden="true"
+              width={238}
+              height={200}
+              className="pointer-events-none absolute top-1/2 right-0 w-64 -translate-y-1/2 select-none opacity-[0.04] lg:w-80"
+            />
+            <div className="relative z-10 max-w-xl space-y-5">
+              <ChapterLabel index="04" label="The house" tone="dark" />
+              <h2 className="font-display text-h2">Designed in Duliajan. Made to be kept.</h2>
+              <p className="max-w-lg text-on-brand/80">
+                Onusri designs in Duliajan and works with Assamese karigars on Axomiya gohona.
+                Kesaxun bridal sets sit alongside Dhulbiri, Golpota, silver earcuffs, and copper
+                pieces.
+              </p>
+              <Link href="/about" className={buttonVariants({ variant: "secondary" })}>
+                Our story
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 rounded-lg border border-border bg-surface p-8 lg:grid-cols-[1fr_auto]">
+        <ChapterLabel index="05" label="Bespoke" />
+        <div className="mt-4 grid items-center gap-8 lg:grid-cols-[1fr_auto]">
           <div className="space-y-3">
-            <p className="text-xs tracking-[0.22em] text-muted uppercase">Bespoke</p>
             <h2 className="font-display text-h2 text-ink">A piece of your own.</h2>
             <p className="max-w-2xl text-muted">
               Have a family piece or a reference in mind? Share it with us. We will guide the
@@ -212,12 +233,13 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          index="06"
           eyebrow="Lookbook"
           title="The Onusri lookbook"
           href="/lookbook"
           linkLabel="View the lookbook"
         />
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {[
             {
               src: "/images/lookbook/hero-assamese-bridal.jpg",
@@ -246,21 +268,23 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Stay close</p>
-        <h2 className="mt-3 font-display text-h2 text-ink">New pieces, quietly shared.</h2>
-        <p className="mt-3 text-muted">
-          Join our WhatsApp list for new arrivals, jewellery previews, and bespoke updates. No
-          noise.
-        </p>
-        <div className="mt-6 flex justify-center">
-          <a
-            href={brand.whatsapp.href}
-            target="_blank"
-            rel="noreferrer"
-            className={buttonVariants({ variant: "primary" })}
-          >
-            Message us on WhatsApp
-          </a>
+        <div>
+          <p className="text-xs tracking-[0.22em] text-muted uppercase">Stay close</p>
+          <h2 className="mt-3 font-display text-h2 text-ink">New pieces, quietly shared.</h2>
+          <p className="mt-3 text-muted">
+            Join our WhatsApp list for new arrivals, jewellery previews, and bespoke updates. No
+            noise.
+          </p>
+          <div className="mt-6 flex justify-center">
+            <a
+              href={brand.whatsapp.href}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonVariants({ variant: "primary" })}
+            >
+              Message us on WhatsApp
+            </a>
+          </div>
         </div>
       </section>
     </div>
@@ -327,48 +351,58 @@ function CategoryCard({
   return (
     <Link
       href={href}
-      className="group relative flex min-h-[320px] overflow-hidden rounded-lg bg-brand text-on-brand lg:min-h-[440px]"
+      className="group relative flex h-full min-h-80 overflow-hidden rounded-lg bg-brand text-on-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:min-h-96 lg:min-h-110"
     >
       <Image
         src={imageUrl}
         alt={imageAlt}
         fill
         sizes={imageSizes}
-        className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+        className="object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand/90 via-brand/35 to-brand/5" />
-      <div className="relative mt-auto w-full p-5">
-        <p className="text-xs tracking-[0.22em] text-on-brand/70 uppercase">{eyebrow}</p>
-        <h3 className="mt-2 font-display text-h3">{title}</h3>
-        <p className="mt-2 max-w-sm text-sm text-on-brand/80">{body}</p>
-        <p className="mt-4 text-sm font-medium underline">{cta}</p>
+      <div className="absolute inset-0 bg-gradient-to-t from-brand/85 via-brand/30 to-transparent" />
+      <div className="relative mt-auto w-full p-5 sm:p-6">
+        <p className="text-[10px] tracking-[0.2em] text-on-brand/70 uppercase">{eyebrow}</p>
+        <h3 className="mt-2 font-display text-h3 text-on-brand">{title}</h3>
+        <p className="mt-2 max-w-sm text-sm text-on-brand/85 sm:min-h-11">{body}</p>
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-on-brand">
+          {cta}
+          <ArrowRight
+            className="size-4 motion-safe:transition-transform motion-safe:duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
       </div>
     </Link>
   );
 }
 
 function SectionHeading({
+  index,
   eyebrow,
   title,
   href,
   linkLabel = "View all",
 }: {
+  index: string;
   eyebrow: string;
   title: string;
   href?: string;
   linkLabel?: string;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">{eyebrow}</p>
-        <h2 className="mt-2 font-display text-h2 text-ink">{title}</h2>
+    <div>
+      <div className="flex items-center gap-4">
+        <div className="min-w-0 flex-1">
+          <ChapterLabel index={index} label={eyebrow} />
+        </div>
+        {href ? (
+          <Link href={href} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            {linkLabel}
+          </Link>
+        ) : null}
       </div>
-      {href ? (
-        <Link href={href} className={buttonVariants({ variant: "ghost", size: "sm" })}>
-          {linkLabel}
-        </Link>
-      ) : null}
+      <h2 className="mt-3 font-display text-h2 text-ink">{title}</h2>
     </div>
   );
 }

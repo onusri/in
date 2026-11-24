@@ -11,14 +11,14 @@ lives in the linked docs, which remain the source of truth.
 ## 1. Website concept
 
 - **What:** a direct-to-consumer (D2C) **website + web application** for Onusri — Assamese
-  jewellery (**Axomiya gohona**) in Assam and the Northeast — built as one full-stack Next.js
-  application.
+  jewellery (**Axomiya gohona**) — built as one full-stack Next.js application; delivery is
+  pan-India (`D-110`).
 - **Who:** bridal customers in Assam and the Northeast; see `personas.md`.
 - **Promise:** heirloom-quality Assamese craft made personal — ready-to-ship and bespoke — with a
   storefront that feels trustworthy and considered.
 - **Format:** responsive, **mobile-first** website. No native mobile app in v1. See `glossary.md`.
 - **Core loop:** discover (collections/lookbook) → trust (detail, sizes, delivery) → buy
-  (Razorpay/COD) → track → repeat; plus a **custom-design** bespoke funnel.
+  (Razorpay) → track → repeat; plus a **custom-design** bespoke funnel.
 - **Success:** live store, ≥1.5% conversion, ≥20% repeat, owner-operable without a developer.
 - Full detail: `vision.md`.
 
@@ -77,13 +77,13 @@ brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp �
 | **Catalog** | Browse & understand products | Categories, collections, filters, PDP, variants, size guides, search | `/shop`, `/collections`, `/product` | Product, Variant, Category, Collection, SizeGuide | 2 |
 | **Cart** | Hold selections | Persistent cart, quantities, coupons | `/cart`, drawer | Cart | 3 |
 | **Checkout** | Convert to an order | Address, pincode, shipping, GST, payment method | `/checkout` | Order, Address, TaxRate, ShippingZone | 3 |
-| **Payments** | Take money safely | Razorpay, COD, webhooks, refunds | server/internal | Payment | 3 |
+| **Payments** | Take money safely | Razorpay, webhooks, refunds | server/internal | Payment | 3 |
 | **Orders** | Fulfil & track | Status machine, tracking, invoices, returns | account + admin | Order, OrderEvent, Shipment, Invoice | 3–4 |
 | **Accounts** | Customer self-service | OTP auth, profile, addresses, history, wishlist | `/login`, `/account/*` | Customer, Address, WishlistItem | 4 |
 | **Content** | Brand & marketing | Blog, lookbook, pages/legal | `/blog`, `/lookbook`, legal | BlogPost, LookbookItem, Page | 5 |
 | **Design requests** | Bespoke funnel | Form + upload, admin inbox + notification | `/custom-design`, admin | DesignRequest | 5 |
 | **Admin** | Run the business | Products, inventory, orders, content, settings, roles | `/admin/*` | all | 4 |
-| **Config** | No hardcoded settings | Registry + DB overrides, audit | admin settings | Setting, TaxRate, ShippingZone, CodRule, etc. | 1/4 |
+| **Config** | No hardcoded settings | Registry + DB overrides, audit | admin settings | Setting, TaxRate, ShippingZone, PaymentMethodConfig, etc. | 1/4 |
 | **Shared/UI** | Consistency | Design system, layout, SEO, money/date helpers | — | — | 1 |
 
 > Boundaries and cross-module calls: `04-engineering/architecture.md`. Data model:
@@ -92,7 +92,7 @@ brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp �
 ## 4. Feature summary (v1)
 
 - **Must (launch):** catalogue with variants + size guides; cart; GST/shipping-aware checkout;
-  Razorpay + COD (OTP, ₹10k cap); order confirmation + invoice; accounts, tracking, wishlist;
+  Razorpay only (checkout paused until live); order confirmation + invoice; accounts, tracking, wishlist;
   admin products/inventory/orders; design-request inbox; blog; settings hub + audit; OTP auth.
 - **Should:** filters/sort, search, reviews, coupons, guest checkout, saved addresses, invoice
   download, lookbook.
@@ -112,7 +112,7 @@ Full list with requirement IDs: `feature-scope.md` and `01-discovery/requirement
 | **Design system** | Token-based (colour/type/spacing/radius/elevation), documented component states | `theme-instructions.md` |
 | **Accessibility** | WCAG 2.1 AA, keyboard operability, focus visibility, reduced motion | `theme-instructions.md` |
 | **Performance** | LCP < 2.5s, CLS < 0.1, INP < 200ms; image/JS budgets | `05-operations/performance.md` |
-| **Trust & clarity** | Show GST, delivery estimate, COD availability, returns, authenticity near the buy CTA | `content-style-guide.md` |
+| **Trust & clarity** | Show GST, delivery estimate, secure-payment signals, returns, authenticity near the buy CTA | `content-style-guide.md` |
 | **Imagery** | High-res, colour-accurate, zoom; consistent backgrounds; alt text required | `brand-guidelines.md` |
 | **Content voice** | Elegant & refined, warm and precise on facts; Indian English; ₹ Indian grouping | `content-style-guide.md` |
 | **Editability** | Config-first: admin edits values/content, not logic; no page builder | `configuration.md` |
@@ -129,5 +129,5 @@ international shipping/currency.
 - **IA / navigation** — approved (`D-038`); outfit column removed for the jewellery-only range (`D-103`).
 - **Homepage composition** — approved (`D-039`); launch offer slot added (`D-087`).
 - **Brand profile/voice** — confirmed (`D-084`).
-- **Shipping** — Assam + Northeast at launch (`D-086`).
+- **Shipping** — **pan-India** (`D-110`); COD removed (`D-109`).
 - **Contact & media** — confirmed (`D-088`).

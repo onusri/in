@@ -1,6 +1,6 @@
 ---
 name: onusri-project
-description: Use for ANY work on the Onusri e-commerce project (repo F:\Onusri) — Assamese jewellery (Axomiya gohona) store in Duliajan, Assam; full name ONUSRI Axomiya Gohona, short name ONUSRI; jewellery only (no Mekhela Sador or outfits). Trigger on Onusri, planning, docs, decision log, design system, UI/UX, UI audit, UI guardrails, accessibility, design tokens, Next.js, Prisma, Razorpay, COD, checkout, admin, testing, client deliverables, estimates. Defines the agent's role as the full delivery team, the documentation discipline, decision-log rules, the UI consistency gate, and quality gates.
+description: Use for ANY work on the Onusri e-commerce project (repo F:\Onusri) — Assamese jewellery (Axomiya gohona) store in Duliajan, Assam; full name ONUSRI Axomiya Gohona, short name ONUSRI; jewellery only (no Mekhela Sador or outfits). Trigger on Onusri, planning, docs, decision log, design system, UI/UX, UI audit, UI guardrails, accessibility, design tokens, Next.js, Prisma, Razorpay, checkout, admin, testing, client deliverables, estimates. Defines the agent's role as the full delivery team, the documentation discipline, decision-log rules, the UI consistency gate, and quality gates.
 ---
 
 # Onusri — Project Operating Manual
@@ -16,14 +16,15 @@ conflict and log the change.
 - **Name rule (`D-104`):** short **ONUSRI** for wordmark/header/SEO/OG/transactional UI; full
   **ONUSRI Axomiya Gohona** for legal pages, auth, footer brand line, client docs, and internal
   docs. Never "ONUSREI".
-- **Product:** Custom D2C e-commerce site (storefront + admin), Razorpay/UPI + COD, accounts,
-  wishlist, tracking, blog/lookbook, bespoke custom-design funnel. Launch ships to Assam + Northeast;
-  primary audience is bridal jewellery customers (`D-084`–`D-086`, `D-103`).
+- **Product:** Custom D2C e-commerce site (storefront + admin), Razorpay/UPI only, accounts,
+  wishlist, tracking, blog/lookbook, bespoke custom-design funnel. **Checkout is paused until
+  Razorpay; COD is removed** (`D-109`). Delivery is **pan-India** (`D-110`); primary audience is
+  bridal jewellery customers (`D-084`–`D-086`, `D-103`).
 - **Stack (confirmed):** Next.js (App Router) + TypeScript + Tailwind + PostgreSQL/Prisma,
   Auth.js (phone/email OTP), Razorpay, ImageKit, ZeptoMail, Vercel + Neon.
 - **Repo:** `F:\Onusri`. Docs live in `docs/`; client-safe material in `client/`.
 - **Phase:** Active build — feature and UI/UX workstreams run in parallel (`D-058`, `D-074`).
-  Storefront catalogue/cart/COD checkout/accounts/search and admin orders/products/collections/categories/size
+  Storefront catalogue/cart/accounts/search and admin orders/products/collections/categories/size
   guides/settings are built; the UI audit is current (`03-design/ui-audit.md`).
 - **Source of truth:** `docs/07-decisions/decision-log.md` beats every other doc.
 
@@ -188,24 +189,25 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 
 ## 10. Current snapshot (verify against the decision log — it may have moved)
 
-- Decisions logged: `D-001`…`D-108`; ADR-0001 accepted (Next.js full-stack).
+- Decisions logged: `D-001`…`D-110`; ADR-0001 accepted (Next.js full-stack).
 - **Workstreams:** feature build and UI/UX polish run in parallel (`D-074`); UI rules are binding
   on both (`D-076`).
-- **Built:** storefront catalogue/PLP/PDP, guest cart, COD checkout with OTP, OTP accounts,
+- **Built:** storefront catalogue/PLP/PDP, guest cart, checkout paused for Razorpay, OTP accounts,
   orders/tracking, wishlist, addresses, search, admin orders and product/inventory CRUD, admin
   collections (hero/schedule/archive), admin categories (SEO/sort/archive guard), admin size guides
   (grid editor), settings hub with audit/restore and announcement expiry, DB-driven
   category/collection navigation, newsletter capture/admin list, SEO foundations; seeded Assamese
   jewellery catalogue with placeholder imagery.
 - **Brand/catalogue:** **jewellery only** — Mekhela Sador/outfits removed from docs, code, seed, and
-  database (`D-103`). Full name ONUSRI Axomiya Gohona, short ONUSRI (`D-104`). Shipping restricted
-  to Assam + Northeast (`D-086`); launch promo 10% off selected bridal pieces through 27 Nov 2026
-  (`D-087`); contact details confirmed (`D-088`).
+  database (`D-103`). Full name ONUSRI Axomiya Gohona, short ONUSRI (`D-104`). **COD removed and
+  checkout paused until Razorpay** (`D-109`); **pan-India shipping** (`D-110`); launch promo 10% off
+  selected bridal pieces through 27 Nov 2026 (`D-087`); contact details confirmed (`D-088`).
 - **UI state:** audit Waves A–D executed (`D-075`); tokens, primitives, a11y nav, filter sheet,
   sticky PDP CTA, product-card quick actions, footer/newsletter, system states done. Open: gallery
   lightbox, availability filter, coupons, pagination, newsletter campaign sending (`UI-24`/`UI-35`).
-- **Next milestones:** Razorpay after KYC; remaining admin sections (coupons, content/blog/lookbook,
-  design requests); data-driven home collection cards; client photography/SKU/GST/domain for launch.
+- **Next milestones:** Razorpay integration (checkout stays paused); remaining admin sections
+  (coupons, content/blog/lookbook, design requests); data-driven home collection cards; client
+  photography/SKU/GST/domain for launch.
 - Blocking client items: see `docs/README.md` “Current state” and `06-project/client-dependencies.md`.
 
 ## 11. UI/UX workstream rules (`D-074`/`D-076`)

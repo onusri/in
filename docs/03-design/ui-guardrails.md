@@ -76,7 +76,14 @@ the decision log, the decision log wins — flag the conflict and update this fi
 ### Responsive & media
 - Verify 360 / 768 / 1280; no horizontal overflow; PLP grid 2 → 3 → 4.
 - `next/image` with `sizes`/dimensions and meaningful `alt`; `priority` only for the LCP image.
-- Product imagery 4:5; show the screen-colour note on PDP.
+- Product imagery: **1:1 on cards**, **4:5 on PDP/gallery**; show the screen-colour note on PDP.
+
+### Commerce density (`D-115`)
+- No dead space: after the hero, the first product/collection chapter must be within one small scroll.
+- Desktop section rhythm 48–64px, not 80px+. Tighten story/bespoke padding and section gaps before
+  adding more empty space.
+- Full-bleed imagery is content and is allowed; blank bands, oversized paddings, and decorative
+  spacers are defects.
 
 ### Content & commerce
 - Copy follows `content-style-guide.md`; prices state “incl. GST” where shown.
@@ -95,10 +102,12 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Header utility bar | `components/layout/top-bar.tsx` (32px, square full-height hover, `D-078`) | adding utility links back into the main nav |
 | Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |
 | Rotating hero phrase | `components/common/rotating-phrase.tsx` (one phrase visible, reserved width, static reduced-motion fallback; `D-089`) | layout-shifting text swaps, multiple phrases visible, or animation without a reduced-motion path |
-| Hero highlight ribbon | `app/(storefront)/page.tsx` `HeroRibbon` (single-line olive band at the hero's bottom edge, settings-driven, icon per highlight, slow marquee; `D-092`–`D-094`) | wrapping/multi-line strips, white/brass-tinted fills, invented shipping/COD values, a second hardcoded source, or animation without hover/focus pause and a reduced-motion fallback |
+| Hero highlight ribbon | `app/(storefront)/page.tsx` `HeroRibbon` (single-line olive band at the hero's bottom edge, settings-driven, icon per highlight, slow marquee; `D-092`–`D-094`) | wrapping/multi-line strips, white/brass-tinted fills, invented shipping values, a second hardcoded source, or animation without hover/focus pause and a reduced-motion fallback |
 | Footer | `components/layout/site-footer.tsx` (compact email newsletter form, icon contact/social links, legal + copyright bar; `D-096`–`D-098`) | fake success, WhatsApp in place of the email form, collecting email without a consent/privacy note, or legal links outside the footer bar |
-| Product card states | `features/catalog/components/product-card.tsx` (image link + title link as siblings; wishlist heart; quiet action rail; sold out / sale / made-to-order; `D-101`) | interactive buttons nested inside the card anchor, hover-only actions on touch, or a second quick-view implementation |
+| Chapter labels | `components/common/chapter-label.tsx` (trailing brass rule + tracked uppercase label on one line; optional Home index; light/dark tone; `D-116`) | one-off eyebrow markup, numbers on every page/section, or oversized decorative labels |
+| Product card states | `features/catalog/components/product-card.tsx` (1:1 image; one-line truncated name with full title in quick view/PDP; 36px visual wishlist in 44px target; solid olive primary CTA + outlined quick view; refined sale/new/made badges; `D-101`/`D-117`/`D-118`) | interactive buttons nested inside the card anchor, hover-only actions on touch, or a second quick-view implementation |
 | Product quick view | `features/catalog/components/product-quick-view.tsx` (one shared native `<dialog>` portalled to body; variant choice, add to cart, wishlist, full-details link; `D-101`) | a quick view without focus trap/scroll lock, a per-card dialog copy, or guessing a variant |
+| Collection cards | `app/(storefront)/page.tsx` `CategoryCard` (equal two-column heights, 1.03 image zoom, bottom gradient, serif title, arrow CTA, one card link; `D-119`) | nested links inside the card, underlined plain-text CTAs, or a second collection-card variant |
 | Breadcrumbs | `components/common/breadcrumbs.tsx` | duplicated inline nav |
 | Empty states | `components/ui/empty-state.tsx` | bespoke empty `<div>` per page |
 | Loading | route `loading.tsx` + `components/ui/skeleton.tsx` | blank screen / layout shift |

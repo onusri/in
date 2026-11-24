@@ -9,8 +9,8 @@ Requirement IDs link to `docs/01-discovery/requirements.md`.
 
 **Launch profile (`D-084`–`D-088`, `D-103`):** ONUSRI (full name ONUSRI Axomiya Gohona);
 **Assamese jewellery only** — no Mekhela Sador or outfits; bridal customers in Assam/Northeast;
-shipping restricted to Assam + Northeast; 30–60 SKUs; launch promotion 10% off selected bridal
-pieces through 27 Nov 2026.
+**pan-India shipping** (`D-110`); no COD — Razorpay only (`D-109`); 30–60 SKUs; launch promotion 10%
+off selected bridal pieces through 27 Nov 2026.
 
 ---
 
@@ -19,7 +19,7 @@ pieces through 27 Nov 2026.
 | Area | Features |
 |---|---|
 | Catalogue | Category/collection listing (FR-CAT-01) using the confirmed Assamese taxonomy (`D-085`), PDP with gallery/zoom (FR-CAT-05), variants (FR-CAT-06), per-variant stock (FR-CAT-07), size guides (FR-CAT-08) |
-| Cart & checkout | Cart persistence (FR-CHK-01), GST + shipping breakdown (FR-CHK-02), address + pincode with **Assam/Northeast serviceability** (`D-086`, FR-CHK-05), Razorpay (FR-CHK-06), COD (FR-CHK-07), confirmation + email (FR-CHK-08), GST invoice (FR-CHK-09) |
+| Cart & checkout | Cart persistence (FR-CHK-01), GST + shipping breakdown (FR-CHK-02), address + pincode (**pan-India**, FR-CHK-05), Razorpay (FR-CHK-06), confirmation + email (FR-CHK-08), GST invoice (FR-CHK-09). COD is dropped (`D-109`). |
 | Accounts | Order history (FR-ACC-02), tracking (FR-ACC-03), wishlist (FR-ACC-04) |
 | Admin | Products/variants (FR-ADM-01), inventory (FR-ADM-02), orders (FR-ADM-03), categories/collections/size guides (FR-ADM-05), design requests (FR-ADM-07), **settings/config hub** (FR-ADM-10), **audit log** (FR-ADM-11), roles (FR-ADM-08) |
 | Content | Blog (FR-CNT-01), custom-design form + upload (FR-CNT-03), admin notification (FR-CNT-04), **launch promotion banner** (`D-087`) |

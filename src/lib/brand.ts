@@ -17,7 +17,7 @@ export const brand = {
   },
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Gogoi+Market+Duliajan+Assam",
   facebookUrl: "https://www.facebook.com/search/top?q=Onusri%20Duliajan",
-  launchShipping: "Assam and the Northeast",
+  launchShipping: "India",
 } as const;
 
 export const brandSeo = {

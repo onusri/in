@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { requireCustomer } from "@/features/accounts/auth";
 import { getWishlistProducts } from "@/features/accounts/queries";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
@@ -14,7 +15,7 @@ export default async function AccountWishlistPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-widest text-muted uppercase">Saved</p>
+        <ChapterLabel label="Saved" />
         <h2 className="font-display text-2xl text-ink">Wishlist</h2>
         <p className="text-sm text-muted">{products.length} saved piece(s)</p>
       </div>

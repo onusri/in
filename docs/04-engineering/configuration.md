@@ -50,7 +50,7 @@ storefront layout and affected pages (`D-108`); no deploy is required.
 - Adding a setting = one registry entry + default; it becomes editable with no new UI code.
 
 ### 4.2 Structured config entities (admin CRUD)
-`TaxRate` · `ShippingZone` + `ShippingRate` · `CodRule` · `PaymentMethodConfig` · `MenuItem` ·
+`TaxRate` · `ShippingZone` + `ShippingRate` · `PaymentMethodConfig` · `MenuItem` ·
 `Banner`/`HomeSection` · `Page`/`LegalPage` · `EmailTemplate` · `FeatureFlag` · `SizeGuide` · `Coupon`.
 
 Each supports ordering, activation/deactivation, validation, and audit.
@@ -66,8 +66,7 @@ functional out of the box. Changing a default is a code change; the client's ove
 | Store | Name, logo, contact, address, hours, socials, currency | Owner |
 | Tax | GSTIN, per-category rate + HSN, tax-inclusive flag | Owner |
 | Shipping | Zones, pincodes, rates, free-shipping threshold, SLA | Owner |
-| COD | Enabled, pincodes, fee, ₹10,000 cap, OTP on/off | Owner |
-| Payments | Razorpay on/off, COD on/off, method labels | Owner |
+| Payments | Razorpay on/off, method labels | Owner |
 | Catalogue | Categories, collections, size guides, variant defaults, lead times | Owner/Staff |
 | Commerce | Returns window, cancellation policy, low-stock threshold, invoice prefix/numbering | Owner |
 | Content | Homepage sections, banners, menus, pages/legal, blog, lookbook | Owner/Staff |
@@ -82,7 +81,7 @@ functional out of the box. Changing a default is a code change; the client's ove
   shown. Paise-backed values use rupee inputs.
 - **Roles:** `OWNER` edits every visible setting; `STAFF` edits only `system.announcement` and its
   end date; owner-only changes are rejected **server-side**.
-- **Validation:** registry Zod schemas; inline errors + summary; COD-disable confirmation; no-op
+- **Validation:** registry Zod schemas; inline errors + summary; no-op
   saves report "No changes".
 - **Danger guards:** cannot disable all payment methods, set an invalid tax rate, or delete a
   category that has products.

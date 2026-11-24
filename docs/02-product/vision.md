@@ -19,14 +19,14 @@
 
 ## Value proposition
 
-1. **Confidence** — clear product detail, genuine size guides, transparent GST/shipping, COD option.
+1. **Confidence** — clear product detail, genuine size guides, transparent GST/shipping, secure online payment.
 2. **Personalisation** — structured custom-design requests with reference images and admin follow-up.
 3. **Curated discovery** — collections and lookbooks, not an endless undifferentiated grid.
 4. **Premium feel on mobile** — the primary device for Indian shoppers.
 
 ## Target market
 
-- Primary: **Assamese jewellery customers in Assam and the Northeast**, with bridal as the lead edit (`D-090`/`D-103`).
+- Primary: **Assamese jewellery customers**, with bridal as the lead edit (`D-090`/`D-103`); delivery is pan-India (`D-110`).
 - Expansion to the rest of India (and the Assamese diaspora) is post-launch (`D-086`).
 - Secondary for later expansion: gifting buyers (family, groom’s side) and repeat/seasonal shoppers.
 - Tertiary: bespoke clients (bridal custom sets).
@@ -59,5 +59,5 @@
 
 ## Success definition for the engagement
 
-The client has a live, fast, SEO-ready store they can operate alone, accept Razorpay and COD
+The client has a live, fast, SEO-ready store they can operate alone, accept Razorpay
 orders, manage inventory and requests, and extend later without a rebuild.

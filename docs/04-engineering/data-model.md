@@ -43,7 +43,7 @@ Payment 1─* PaymentWebhookEvent
 Customer 1─* WishlistItem *─1 Product
 
 BlogPost · LookbookItem · Page · DesignRequest
-Setting · SettingAudit · TaxRate · ShippingZone/ShippingRate · CodRule
+Setting · SettingAudit · TaxRate · ShippingZone/ShippingRate
 PaymentMethodConfig · MenuItem · Banner/HomeSection · EmailTemplate · FeatureFlag
 ```
 
@@ -111,7 +111,7 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 
 ### Order
 - id, `orderNumber` (unique), `checkoutKey` (nullable, unique — checkout idempotency), customerId (nullable = guest), status, paymentMethod
-- amounts (paise): subtotal, discount, shipping, `codFee`, tax (included), total; currency (INR)
+- amounts (paise): subtotal, discount, shipping, tax (included), total; currency (INR)
 - couponId (nullable)
 - **shipping/billing address snapshots** (JSON, immutable)
 - `reservationExpiresAt` (nullable, stock hold), notes, placedAt, cancelledAt, deletedAt (admin archive)
@@ -134,11 +134,6 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 ### PaymentWebhookEvent (idempotency)
 - id, provider, `providerEventId` (unique), type, payload (JSON), processedAt, createdAt.
 - Dedupes retries; authoritative fallback for payment status.
-
-### CodOtp (COD verification)
-- id, phone, `cartHash`, `codeHash`, `salt`, expiresAt, attempts, verifiedAt, usedAt, createdAt.
-- Code is salted+hashed; bound to phone + cart token; single-use; retained 24h for abuse review,
-  then opportunistically deleted. No plaintext OTP or cart token stored.
 
 ### Shipment
 - id, orderId (1–1), courier, awb, trackingUrl, status (`PENDING|IN_TRANSIT|DELIVERED|RTO`),
@@ -183,7 +178,7 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 ## Configuration & settings (`D-031`)
 
 Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `TaxRate`,
-`ShippingZone`/`ShippingRate`, `CodRule`, `PaymentMethodConfig`, `MenuItem`, `Banner`/`HomeSection`,
+`ShippingZone`/`ShippingRate`, `PaymentMethodConfig`, `MenuItem`, `Banner`/`HomeSection`,
 `Page`, `EmailTemplate`, `FeatureFlag`, `SettingAudit`. See `configuration.md`. Secrets never stored here.
 
 ---
@@ -191,7 +186,7 @@ Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `T
 ## Enums (canonical)
 
 - `OrderStatus`: PENDING, CONFIRMED, PACKED, SHIPPED, DELIVERED, CANCELLED, RETURNED, REFUNDED
-- `PaymentMethod`: RAZORPAY, COD
+- `PaymentMethod`: RAZORPAY
 - `PaymentStatus`: CREATED, PAID, FAILED, REFUNDED
 - `ProductStatus`: DRAFT, PUBLISHED, ARCHIVED
 - `ProductType`: JEWELLERY
@@ -214,7 +209,7 @@ Typed `Setting` (key/value JSONB) with code defaults, plus structured config: `T
 
 - Money in integer paise; format INR at the UI edge.
 - Snapshots immutable after placement.
-- Stock decrement/reservation inside the order transaction; COD policy per `D-024`.
+- Stock decrement/reservation inside the order transaction; Razorpay-only payments (`D-109`).
 - Webhooks idempotent via `PaymentWebhookEvent`.
 - Every order status change writes an `OrderEvent`.
 - No secrets in any config table.

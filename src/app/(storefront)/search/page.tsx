@@ -3,6 +3,7 @@ import { SearchX } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { normalizeSearchTerm } from "@/features/catalog/lib/search";
@@ -41,7 +42,7 @@ export default async function SearchPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="max-w-2xl space-y-4">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Search</p>
+        <ChapterLabel label="Search" />
         <h1 className="font-display text-h1 text-ink">
           {query ? `Results for "${query}"` : "Search the house"}
         </h1>
@@ -49,7 +50,7 @@ export default async function SearchPage({
         {query ? <p className="text-sm text-muted">{products.length} piece(s) found</p> : null}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         {query.length >= 2 ? (
           products.length > 0 ? (
             <ProductGrid products={products} />

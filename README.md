@@ -3,10 +3,10 @@
 Custom e-commerce platform for **Onusri** (**ONUSRI Axomiya Gohona**) — Assamese jewellery
 (Axomiya gohona) only — in Duliajan, Assam.
 
-> **Status: PHASE 4 - Assamese storefront, accounts, search, admin orders, and product management.**
+> **Status: PHASE 4 - Assamese storefront, accounts, search, admin, and product management.**
 > The brand copy, Assamese sample catalogue, and client-supplied hero are live. Customers can sign in,
 > search, track orders, and save addresses/wishlist; the admin can add products, manage stock, and fulfil orders.
-> COD is OTP-verified locally (real MSG91 SMS pending). SEO foundations are live. Razorpay remains next after KYC.
+> Checkout is paused until Razorpay is integrated; COD is removed. Shipping is pan-India. SEO foundations are live.
 > Product photography and final SKU data are placeholders until the client supplies them.
 
 ---
@@ -16,7 +16,7 @@ Custom e-commerce platform for **Onusri** (**ONUSRI Axomiya Gohona**) — Assame
 A direct-to-consumer storefront for Onusri (India) covering:
 
 - Catalogue and product pages with **variants** (size / length / metal / stone) and size guides
-- Cart and checkout with **Razorpay (UPI/cards/netbanking) + Cash on Delivery**
+- Cart and checkout with **Razorpay (UPI/cards/netbanking)** — checkout paused until Razorpay is live
 - Customer accounts, wishlist, and order tracking
 - An **admin back-office** for products, orders, inventory, and coupons
 - Content: blog / lookbook and a **bespoke custom-design request** funnel

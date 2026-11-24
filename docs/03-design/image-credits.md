@@ -23,6 +23,7 @@ storefront visually before the client's photography arrives. Replace them before
 | `products/bridal-red-detail.jpg` | pd.w.org — https://pd.w.org/2022/11/68063876939131634.69290872-2048x1365.jpg | CC0 |
 | `lookbook/bridal-hero.jpg` | Crop of `bridal-red-detail` source above | CC0 |
 | `lookbook/hero-assamese-bridal.jpg` | Client-supplied (Gemini-generated), 2026-11-22; resized/JPEG in-repo | Client asset |
+| `lookbook/hero-assamese-bridal-v2.webp` | Client-supplied white/gold festive hero (Gemini-generated), 2400×1018 WebP, 2026-11-23; used in the home hero and OG/Twitter (`D-113`) | Client asset |
 | `lookbook/earrings-market.jpg` | pd.w.org — https://pd.w.org/2025/10/71468eb73fe3b7a59.80745187-1536x2048.jpg | CC0 |
 | `lookbook/lehenga-blue.jpg` | Crop of `lehenga-blue-embroidered` source above | PDM |
 | `placeholder.svg` | Generated in-repo | — |

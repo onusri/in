@@ -87,10 +87,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                 <dd>{order.shippingPaise === 0 ? "Free" : formatInr(order.shippingPaise)}</dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-muted">COD fee</dt>
-                <dd>{formatInr(order.codFeePaise)}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
                 <dt className="text-muted">GST included</dt>
                 <dd>{formatInr(order.taxPaise)}</dd>
               </div>

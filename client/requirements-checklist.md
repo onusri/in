@@ -22,7 +22,6 @@ website must do. If unsure, just write a note — we'll discuss.
 - [ ] **GST** shown clearly and included in totals
 - [ ] **Shipping cost** calculated and shown before payment
 - [ ] Pay by **Razorpay (UPI/cards/netbanking)**
-- [ ] Pay by **Cash on Delivery** (selected pincodes)
 - [ ] Order **confirmation email** and **GST invoice**
 
 ## Customer account

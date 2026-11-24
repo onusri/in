@@ -12,13 +12,13 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-001 | What is the exact product taxonomy (categories, collections) and approximate SKU count at launch? | Client | Catalogue, data model, filters | ANSWERED (refined by `D-085`) |
 | Q-002 | Domestic India only, or international shipping too? Which currencies? | Client | Checkout, pricing, tax | ANSWERED |
 | Q-003 | GST rates per product category (jewellery vs apparel; HSN codes)? | Client / CA | Invoicing, checkout totals | ANSWERED (approach); rate table TBD |
-| Q-004 | Shipping rates, zones, delivery SLAs, and COD serviceable pincodes? | Client | Checkout, fulfilment | ANSWERED |
+| Q-004 | Shipping rates, zones, delivery SLAs, and COD serviceable pincodes? | Client | Checkout, fulfilment | ANSWERED (COD dropped, pan-India `D-109`/`D-110`) |
 | Q-005 | English-only v1, or is Hindi/regional needed? | Client | i18n architecture | ANSWERED |
 | Q-006 | Are brand logo, palette, typography, and product photography ready? If not, when? | Client | Design system, launch | ANSWERED |
 | Q-007 | Who owns/creates hosting, DB, ImageKit, Razorpay, email accounts? | Client | Deployment, go-live | ANSWERED |
 | Q-008 | Is there an existing domain and existing site/content to migrate? | Client | DNS, redirects, SEO | ANSWERED |
 | Q-009 | Returns/exchange policy and who manages returns operationally? | Client | Policy pages, order flow | ANSWERED |
-| Q-010 | COD fraud policy: OTP confirmation? Order value cap? Advance payment for high-value items? | Client | Checkout rules | ANSWERED |
+| Q-010 | COD fraud policy: OTP confirmation? Order value cap? Advance payment for high-value items? | Client | Checkout rules | ANSWERED (COD dropped `D-109`) |
 | Q-011 | Which shipping/courier integration (Delhivery, Shiprocket, Bluedart) or manual? | Client | Integrations | ANSWERED |
 | Q-012 | Phone OTP provider preference (MSG91, Twilio, other)? | Client/Dev | Auth, SMS cost | ANSWERED |
 | Q-013 | Do products need made-to-order / lead-time handling (bespoke + ready-to-ship)? | Client | Inventory model | ANSWERED |
@@ -30,6 +30,9 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 ---
 
 ## Notes
+
+> The resolutions below are historical; the **Corrections — 2026-11-23** block at the end supersedes
+> the shipping and COD items.
 
 - **Resolved — round 1, 2026-11-20** (`08-meetings/2026-11-20-discovery-answers.md`):
   - `Q-001` → initially two product types (**Jewellery** + **Outfits**), 30–60 SKUs; **refined
@@ -61,5 +64,8 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 - **Corrections — 2026-11-23** (`08-meetings/2026-11-23-jewellery-only-brand-name.md`):
   - Range is **jewellery only**; Mekhela Sador/bridal outfits removed (`D-103`).
   - Full name is **ONUSRI Axomiya Gohona**, short name **ONUSRI**; no "ONUSREI" (`D-104`).
+- **Commerce corrections — 2026-11-23** (`08-meetings/2026-11-23-cod-removal-pan-india.md`):
+  - **COD is removed entirely**; Razorpay-only, checkout paused until Razorpay (`D-109`).
+  - Shipping is **pan-India**, not Assam/Northeast-only (`D-110`).
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

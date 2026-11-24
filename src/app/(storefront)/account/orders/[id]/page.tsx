@@ -98,10 +98,6 @@ export default async function AccountOrderPage({
                 <dt className="text-muted">Shipping</dt>
                 <dd>{order.shippingPaise === 0 ? "Free" : formatInr(order.shippingPaise)}</dd>
               </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">COD fee</dt>
-                <dd>{formatInr(order.codFeePaise)}</dd>
-              </div>
               <div className="flex justify-between gap-4 border-t border-border pt-2 text-base font-semibold">
                 <dt>Total</dt>
                 <dd>{formatInr(order.totalPaise)}</dd>

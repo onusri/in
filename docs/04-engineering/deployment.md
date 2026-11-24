@@ -97,7 +97,7 @@ Vercel Pro, Neon usage, ImageKit, ZeptoMail, SMS/OTP — review monthly; alert o
 
 - [ ] All blocking questions answered
 - [ ] Real catalogue + images loaded & proofread
-- [ ] GST/shipping/COD configured and tested
+- [ ] GST/shipping/payments configured and tested (checkout stays paused until Razorpay)
 - [ ] Razorpay live keys + webhook verified end-to-end with a real ₹1 order
 - [ ] Legal pages published
 - [ ] SEO: metadata, sitemap, robots, structured data, redirects

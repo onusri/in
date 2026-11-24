@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Gem, Hammer, MessageCircle } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -26,16 +27,16 @@ const steps = [
   {
     icon: <Hammer className="size-5" aria-hidden="true" />,
     title: "Made with our karigars",
-    body: "Your piece is made with our Assamese karigars, then packed for delivery across Assam and the Northeast.",
+    body: "Your piece is made with our Assamese karigars, then packed for delivery across India.",
   },
 ];
 
 export default function CustomDesignPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className="grid items-center gap-8 lg:grid-cols-2">
         <div className="space-y-5">
-          <p className="text-xs tracking-[0.22em] text-muted uppercase">Bespoke</p>
+          <ChapterLabel label="Bespoke" />
           <h1 className="font-display text-h1 text-ink">A piece of your own.</h1>
           <p className="text-muted">
             For a wedding, a festival, or a piece you have in mind: a Kesaxun set reimagined or a
@@ -69,20 +70,23 @@ export default function CustomDesignPage() {
         </div>
       </div>
 
-      <div className="mt-14 grid gap-6 border-t border-border pt-10 sm:grid-cols-3">
-        {steps.map((step, index) => (
-          <div key={step.title} className="space-y-3">
-            <p className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
-              <span className="text-accent">{step.icon}</span>
-              Step {index + 1}
-            </p>
-            <p className="font-display text-h3 text-ink">{step.title}</p>
-            <p className="text-sm text-muted">{step.body}</p>
-          </div>
-        ))}
+      <div className="mt-10">
+        <ChapterLabel label="The process" />
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {steps.map((step, index) => (
+            <div key={step.title} className="space-y-3">
+              <p className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+                <span className="text-accent">{step.icon}</span>
+                Step {index + 1}
+              </p>
+              <p className="font-display text-h3 text-ink">{step.title}</p>
+              <p className="text-sm text-muted">{step.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-10 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div className="mt-8 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">What to send</p>
           <p className="mt-2 text-ink">

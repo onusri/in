@@ -13,6 +13,9 @@ export const badgeVariants = cva(
         warning: "bg-warning/10 text-warning",
         danger: "bg-danger/10 text-danger",
         highlight: "bg-highlight text-on-accent",
+        sale: "bg-accent/10 text-accent",
+        new: "bg-brand/10 text-brand",
+        made: "border border-brass-soft/70 bg-surface/90 text-ink backdrop-blur",
       },
     },
     defaultVariants: {

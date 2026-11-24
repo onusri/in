@@ -539,19 +539,6 @@ async function main() {
     });
   }
 
-  const existingCod = await prisma.codRule.findFirst({ where: { name: "Default COD" } });
-  if (!existingCod) {
-    await prisma.codRule.create({
-      data: {
-        name: "Default COD",
-        pincodes: [],
-        feePaise: 4900,
-        capPaise: 1000000,
-        otpRequired: true,
-      },
-    });
-  }
-
   console.log("Seed complete.");
 }
 

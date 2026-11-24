@@ -101,7 +101,7 @@ Rules:
 | File | Purpose |
 |---|---|
 | `config/site.ts` | Brand name, contact, socials, currency default |
-| `config/shipping.ts` | Zones, rates, COD pincodes (client-supplied) |
+| `config/shipping.ts` | Pan-India zones, rates |
 | `config/env.ts` | Zod-validated env access for the server |
 | `prisma/schema.prisma` | Data model |
 | `tailwind.config.ts` | Token → utility mapping |

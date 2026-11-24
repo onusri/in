@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { Badge } from "@/components/ui/badge";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
@@ -90,12 +91,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <div className="space-y-6">
           <div className="space-y-3">
-            <Link
-              href={`/shop/${product.category.slug}`}
-              className="text-xs tracking-widest text-muted uppercase hover:text-accent"
-            >
-              {product.category.name}
-            </Link>
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-brass-soft" />
+              <Link
+                href={`/shop/${product.category.slug}`}
+                className="text-xs tracking-widest text-muted uppercase hover:text-accent"
+              >
+                {product.category.name}
+              </Link>
+            </div>
             <h1 className="text-h1 font-medium leading-tight text-ink">{product.title}</h1>
             {product.shortDescription ? (
               <p className="text-muted">{product.shortDescription}</p>
@@ -114,9 +118,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
 
           <div className="grid gap-3 border-y border-border py-5 text-sm text-muted sm:grid-cols-2">
-            <TrustItem icon={<Truck className="size-4" />} text="Delivery across Assam & the Northeast" />
+            <TrustItem icon={<Truck className="size-4" />} text="Delivery across India" />
             <TrustItem icon={<BadgeCheck className="size-4" />} text="Designed in Duliajan" />
-            <TrustItem icon={<ShieldCheck className="size-4" />} text="COD available" />
+            <TrustItem icon={<ShieldCheck className="size-4" />} text="Secure online payment" />
             <TrustItem icon={<RotateCcw className="size-4" />} text="7-day returns & size exchange" />
           </div>
 
@@ -167,7 +171,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
             <Accordion title="Shipping & returns">
               <p>
-                Delivery across Assam and the Northeast. Ready-to-ship pieces dispatch within 3-5 business days; made-to-order pieces ship after the lead time shown above. 7-day returns and size exchange for ready-to-ship pieces; custom and bespoke pieces are non-returnable.
+                Delivery across India. Ready-to-ship pieces dispatch within 3-5 business days; made-to-order pieces ship after the lead time shown above. 7-day returns and size exchange for ready-to-ship pieces; custom and bespoke pieces are non-returnable.
               </p>
             </Accordion>
 
@@ -206,8 +210,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {product.related.length > 0 ? (
-        <section className="mt-16">
-          <h2 className="font-display text-h2 text-ink">You may also like</h2>
+        <section className="mt-12">
+          <ChapterLabel label="Related" />
+          <h2 className="mt-3 font-display text-h2 text-ink">You may also like</h2>
           <div className="mt-6">
             <ProductGrid products={product.related} />
           </div>

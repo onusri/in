@@ -42,7 +42,7 @@ This captures the Onusri brand so the website feels like the store.
 
 ## 3. Shipping & language
 
-- **Shipping at launch:** Assam and the Northeast only.
+- **Shipping at launch:** Across India.
 - **Language:** English only.
 
 ## 4. Logo, colours & typography

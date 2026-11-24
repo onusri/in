@@ -26,15 +26,15 @@ describe("admin settings input", () => {
   });
 
   it("builds form values for each kind", () => {
-    expect(toSettingInputValue("cod.enabled", true)).toBe(true);
+    expect(toSettingInputValue("tax.inclusive", true)).toBe(true);
     expect(toSettingInputValue("commerce.flatShippingPaise", 9900)).toBe("99");
     expect(toSettingInputValue("tax.defaultRatePct", 5)).toBe("5");
     expect(toSettingInputValue("system.announcementEndsAt", "2026-11-27")).toBe("2026-11-27");
   });
 
   it("formats audit values", () => {
-    expect(formatSettingValue("cod.enabled", true)).toBe("On");
-    expect(formatSettingValue("cod.enabled", false)).toBe("Off");
+    expect(formatSettingValue("tax.inclusive", true)).toBe("On");
+    expect(formatSettingValue("tax.inclusive", false)).toBe("Off");
     expect(formatSettingValue("commerce.freeShippingThresholdPaise", 199900)).toBe(
       formatInr(199900),
     );

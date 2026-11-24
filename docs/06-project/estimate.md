@@ -11,7 +11,7 @@
 |---|---|---|
 | 1. Foundation | Repo, schema, auth, design system, seed, CI, preview deploy | 40 |
 | 2. Catalogue | PLP + filters, PDP, variants, size guides, SEO | 50 |
-| 3. Commerce core | Cart, coupons, address/shipping, Razorpay, COD, GST invoice, emails | 50 |
+| 3. Commerce core | Cart, coupons, address/shipping, Razorpay, GST invoice, emails | 50 |
 | 4. Accounts & admin | Accounts, tracking, wishlist, admin CRUD, design inbox | 60 |
 | 5. Content & bespoke | Blog, lookbook, custom-design form + notifications | 30 |
 | 6. Launch | SEO/a11y/perf, legal pages, deploy, QA, training | 30 |
@@ -23,7 +23,7 @@
 
 | Package | Includes | Price (INR) |
 |---|---|---|
-| **Demo MVP** | Catalogue, PDP, cart, Razorpay/COD (stubbed ok); no admin/accounts | ₹1.2L – 1.8L |
+| **Demo MVP** | Catalogue, PDP, cart, Razorpay (stubbed ok); no admin/accounts | ₹1.2L – 1.8L |
 | **Full v1 (fixed)** | All v1 Must + Should (subject to timeline) | **₹3.0L – 4.5L** |
 | Hourly fallback | If scope shifts materially | ₹1,000 – 1,500/hr |
 | Post-launch retainer | Hosting mgmt, fixes, small features, SEO review | ₹15k – 25k/mo |

@@ -11,8 +11,8 @@
 
 Onusri makes and sells traditional Assamese jewellery (**Axomiya gohona**) from Duliajan, Assam.
 You want a premium online store for bridal customers in Assam and the
-Northeast, so they can browse and buy confidently on their phones, pay by UPI/cards or Cash on
-Delivery, and request custom designs — while you manage products, stock, and orders yourself.
+Northeast, so they can browse and buy confidently on their phones, pay by UPI or cards, and request
+custom designs — while you manage products, stock, and orders yourself.
 
 ## 2. What we'll build
 
@@ -20,7 +20,7 @@ A fast, mobile-first, search-friendly online store with a full admin back-office
 
 - **Beautiful catalogue** — categories, collections, product pages with multiple photos and zoom
 - **Variants & sizing** — size, length, metal and stone options, plus size guides
-- **Easy checkout** — cart, address, **Razorpay (UPI/cards/netbanking)** and **Cash on Delivery**, GST invoice
+- **Easy checkout** — cart, address, **Razorpay (UPI/cards/netbanking)**, GST invoice
 - **Customer accounts** — order history, **live tracking**, wishlist
 - **Admin panel** — add products, manage stock, process orders, print invoices, create coupons
 - **Content & bespoke** — blog, lookbook, and a **custom-design request** form with photo upload
@@ -59,7 +59,7 @@ We'll demo progress weekly.
 
 - Full design system and responsive storefront
 - Admin panel + training session
-- Razorpay + COD, GST invoices, order emails
+- Razorpay, GST invoices, order emails
 - SEO setup (metadata, sitemap, structured data)
 - Deployment and **2–4 weeks post-launch support**
 

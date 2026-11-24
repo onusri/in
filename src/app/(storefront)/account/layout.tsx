@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { AccountNav } from "@/features/accounts/components/account-nav";
 import { requireCustomer } from "@/features/accounts/auth";
 
@@ -15,8 +16,8 @@ export default async function AccountLayout({ children }: { children: ReactNode 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-xs tracking-[0.22em] text-muted uppercase">Your account</p>
+        <div className="space-y-2">
+          <ChapterLabel label="Your account" />
           <h1 className="font-display text-h1 text-ink">
             {session.user.name ?? session.user.email ?? session.user.phone ?? "Customer"}
           </h1>

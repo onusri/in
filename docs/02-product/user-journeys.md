@@ -15,12 +15,12 @@ These drive the UI inventory (`03-design/ui-inventory.md`) and tests (`04-engine
 3. Opens **Product Detail Page** → gallery + zoom, selects **variant** (size/length/metal), opens **size guide**, reads delivery estimate.
 4. **Add to cart** → cart drawer shows line items + subtotal.
 5. **Cart page** → applies coupon (optional) → **Checkout**.
-6. Checkout: contact (guest or login via OTP) → shipping address (pincode validated) → shipping method → choose **Razorpay** or **COD**.
+6. Checkout: contact (guest or login via OTP) → shipping address (pincode validated) → shipping method → **online payment via Razorpay**.
 7. Razorpay checkout → payment success → **Order confirmation** page + email (+ invoice).
 8. Order appears in **Account → Orders** with tracking timeline.
 9. Later: shipment updates visible via tracking; admin advances status.
 
-**Edge cases:** out-of-stock variant, failed payment (retry/resume), COD unavailable for pincode, coupon invalid, session expiry.
+**Edge cases:** out-of-stock variant, failed payment (retry/resume), checkout paused before Razorpay, coupon invalid, session expiry.
 
 ---
 
@@ -49,7 +49,7 @@ These drive the UI inventory (`03-design/ui-inventory.md`) and tests (`04-engine
 
 1. Logs into **/admin** → dashboard (today's orders, low stock, new design requests).
 2. **Products:** create product → set variants + stock → upload images → publish.
-3. **Orders:** filter new orders → verify COD/online payment → mark confirmed → print packing slip/invoice → mark shipped with tracking.
+3. **Orders:** filter new orders → verify online payment → mark confirmed → print packing slip/invoice → mark shipped with tracking.
 4. **Inventory:** adjust stock; low-stock alerts.
 5. **Content:** publish lookbook/blog post; respond to design requests.
 6. **Coupons:** create a festive discount code.

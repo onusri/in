@@ -18,11 +18,11 @@ P2/P3 remain useful for later expansion, not for launch prioritisation.
 
 ## P2 — The Festive Gifter (secondary — Rohit, 35, tier-2)
 
-- **Context:** Buying jewellery for wife, mother, or sister around Diwali/wedding season. Short on time, may pay COD.
-- **Needs:** Fast browsing, gift-friendly categories, clear prices, COD, reliable delivery, easy returns.
-- **Friction:** Hidden charges, complicated checkout, no COD.
-- **Wins with:** Filters by occasion/price, COD with pincode check, guest checkout, order tracking link.
-- **Success moment:** Completes a COD order in under 5 minutes on mobile.
+- **Context:** Buying jewellery for wife, mother, or sister around Diwali/wedding season. Short on time, wants a quick online checkout.
+- **Needs:** Fast browsing, gift-friendly categories, clear prices, secure online payment, reliable delivery, easy returns.
+- **Friction:** Hidden charges, complicated checkout, payment failure.
+- **Wins with:** Filters by occasion/price, pan-India delivery, secure online payment, guest checkout, order tracking link.
+- **Success moment:** Completes an online payment in under 5 minutes on mobile.
 
 ## P3 — The Boutique / Repeat Stylist (post-launch — Meera, 41, operates a boutique)
 

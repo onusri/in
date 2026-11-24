@@ -26,11 +26,11 @@ assume the flexible, focused schedule from the kickoff (see `docs/06-project/tim
 **Includes:** category/collection listing, filters/sort, PDP, variants, size guides, images/zoom, SEO metadata + structured data.
 **Exit criteria:** seeded catalogue browsable; PDP variant/stock logic correct; Lighthouse ≥ 90 on PLP/PDP; e2e browse test.
 
-## Phase 3 — Commerce core (IN PROGRESS — cart + COD checkout + OTP built)
+## Phase 3 — Commerce core (IN PROGRESS — cart built; checkout paused for Razorpay; COD removed)
 
 **Goal:** Take real orders.
-**Includes:** cart, coupon, address/pincode, shipping calc, Razorpay + COD, webhooks, order creation, GST invoice, confirmation emails.
-**Exit criteria:** sandbox Razorpay + COD order end-to-end; invoice correct; webhook idempotent; e2e checkout test green.
+**Includes:** cart, coupon, address/pincode, shipping calc, Razorpay, webhooks, order creation, GST invoice, confirmation emails. COD is out of scope (`D-109`).
+**Exit criteria:** sandbox Razorpay order end-to-end; invoice correct; webhook idempotent; e2e checkout test green.
 
 ## Phase 4 — Accounts & admin (IN PROGRESS — admin orders + products/inventory + customer account built)
 

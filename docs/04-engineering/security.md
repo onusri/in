@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-22
 
 Security posture for a store handling personal data, OTPs, and payments. Threat model: opportunistic
-abuse, COD fraud, credential stuffing, payment tampering. This is a small-business store — controls
+abuse, payment fraud, credential stuffing, payment tampering. This is a small-business store — controls
 are proportionate but non-negotiable.
 
 ---
@@ -76,15 +76,9 @@ change**, not a phase.
 - Idempotent webhook handling; reconcile payments vs orders nightly (alert on mismatch).
 - Refunds only via provider API with admin role.
 
-## COD fraud controls
+## Checkout & order controls
 
-- Pincode serviceability allowlist; **₹10,000 COD cap on the total payable**; **OTP confirmation**;
-  prepay above cap; block repeat cancellers (`D-024`).
-- **COD OTP (`D-071`):** 6-digit, 5-min expiry, single-use, max 5 attempts; salted scrypt hash;
-  bound to phone + cart token hash; 3 sends/10 min per phone, 10 per cart, 60s cooldown; verified
-  proof 10 min; claimed atomically with order creation. Dev `000000`; **production fails closed
-  until MSG91 is connected**. No OTP or phone is logged.
-- Flag repeat-cancellation customers; high-value COD may require prepayment.
+- No COD/offline payment path; checkout is paused until Razorpay is live (`D-109`) and fails closed.
 - Order creation is server-authoritative, **idempotent** (`checkoutKey`), and decrements stock under a
   row lock; confirmation pages are `noindex`.
 - Customer order pages are scoped by `customerId`; cross-customer access returns **404** (IDOR).

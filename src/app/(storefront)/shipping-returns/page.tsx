@@ -7,40 +7,35 @@ import { getSetting } from "@/lib/settings";
 export const metadata: Metadata = {
   title: "Shipping & Returns",
   description:
-    "Onusri delivers across Assam and the Northeast. Shipping rates, COD, made-to-order timelines, and the 7-day returns and exchange policy.",
+    "Onusri delivers across India. Shipping rates, online payment, made-to-order timelines, and the 7-day returns and exchange policy.",
   alternates: { canonical: "/shipping-returns" },
 };
 
 export default async function ShippingReturnsPage() {
-  const [freeAbovePaise, flatPaise, codCapPaise] = await Promise.all([
+  const [freeAbovePaise, flatPaise] = await Promise.all([
     getSetting("commerce.freeShippingThresholdPaise"),
     getSetting("commerce.flatShippingPaise"),
-    getSetting("cod.capPaise"),
   ]);
 
   return (
     <PolicyPage
       eyebrow="Shipping & returns"
-      title="Delivery, COD, and returns"
-      updated="22 November 2026"
-      intro="Delivery across Assam and the Northeast at launch. Orders are dispatched from Assam."
+      title="Delivery and returns"
+      updated="23 November 2026"
+      intro="Delivery across India. Orders are dispatched from Assam."
     >
       <PolicySection title="Where we deliver">
         <p>
-          At launch, we deliver across Assam and the Northeast. Enter your pincode at checkout to
-          confirm serviceability. We do not ship internationally in v1.
+          We deliver across India. Enter your pincode at checkout to confirm serviceability. We do
+          not ship internationally in v1.
         </p>
       </PolicySection>
 
-      <PolicySection title="Shipping and COD fees">
+      <PolicySection title="Shipping fees">
         <ul className="list-disc space-y-1 pl-5">
           <li>Free shipping on orders above {formatInr(freeAbovePaise)}.</li>
           <li>{formatInr(flatPaise)} flat shipping below that threshold.</li>
-          <li>A COD fee applies to Cash on Delivery orders and is shown at checkout.</li>
-          <li>
-            Cash on Delivery is available up to {formatInr(codCapPaise)} and requires OTP
-            verification.
-          </li>
+          <li>Online payment only; checkout is paused while we enable Razorpay.</li>
         </ul>
       </PolicySection>
 
@@ -74,8 +69,8 @@ export default async function ShippingReturnsPage() {
 
       <PolicySection title="Refunds">
         <p>
-          Refunds are issued to the original payment method after inspection. COD refunds are made
-          by bank transfer or UPI. Please allow 5-7 business days after approval.
+          Refunds are issued to the original payment method after inspection. Please allow 5-7
+          business days after approval.
         </p>
       </PolicySection>
 

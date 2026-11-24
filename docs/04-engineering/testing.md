@@ -31,7 +31,7 @@ CI runs unit tests on every PR; e2e runs on PRs and before releases.
 
 ### E2E (Playwright)
 Critical journeys from `02-product/user-journeys.md`:
-1. **J1 Browse → PDP → cart → COD checkout → confirmation**
+1. **J1 Browse → PDP → cart → checkout paused (until Razorpay)**
 2. **J1** online payment path (Razorpay test mode; mock redirect)
 3. **J2** custom-design submission → appears in admin inbox
 4. **J3** login → view order + tracking

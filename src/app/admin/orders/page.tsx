@@ -11,7 +11,7 @@ import { formatInr } from "@/lib/money";
 
 const statusOptions = ["", "PENDING", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED"];
 
-const paymentOptions = ["", "COD", "RAZORPAY"];
+const paymentOptions = ["", "RAZORPAY"];
 
 export default async function AdminOrdersPage({
   searchParams,

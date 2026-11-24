@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 
 export function PolicyPage({
   eyebrow,
@@ -17,17 +18,17 @@ export function PolicyPage({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="space-y-3">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">{eyebrow}</p>
+        <ChapterLabel label={eyebrow} />
         <h1 className="font-display text-h1 text-ink">{title}</h1>
         <p className="text-sm text-muted">Last updated: {updated}</p>
         <p className="text-muted">{intro}</p>
       </div>
 
-      <div className="mt-8 space-y-8 border-t border-border pt-8">{children}</div>
+      <div className="mt-6 space-y-6">{children}</div>
 
-      <div className="mt-10 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div className="mt-8 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">Questions?</p>
           <p className="mt-2 text-sm text-ink">

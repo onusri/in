@@ -63,27 +63,35 @@
 | UI-19 | P2 | Tooling | lucide default 2px stroke vs 1.5px spec; prices not `tabular-nums` | global icon usage, price displays | DONE — global 1.5px rule; tabular prices |
 | UI-20 | P2 | System | No `not-found.tsx`, `error.tsx`, or `loading.tsx` states | `src/app/**` | DONE |
 | UI-21 | Dep | Footer | Social/newsletter entries in approved IA need real URLs + newsletter backend | `site-footer.tsx`; `D-038` | PARTIAL - WhatsApp + Facebook search live; email newsletter backend, admin list/CSV export and unsubscribe page done; exact Facebook URL pending |
-| UI-22 | Dep | Header | Announcement copy hardcodes shipping/COD values; should read settings | `site-header.tsx`; `D-018`/`D-031` | DONE - reads `system.announcement`; fallback is brand copy |
+| UI-22 | Dep | Header | Announcement copy hardcodes shipping values; should read settings | `site-header.tsx`; `D-018`/`D-031` | DONE - reads `system.announcement`; fallback is brand copy |
 | UI-23 | Dep | Product card | Sold-out state needed stock in `ProductCardData` | `catalog/queries.ts` | DONE - `inStock` derived from inventory |
 | UI-24 | Dep | Cart/PLP | Coupon field, pagination, availability filter, gallery lightbox are feature-level | `ui-inventory.md` | DEPENDENCY |
 | UI-25 | Dep | Taxonomy/nav | Header/mobile menu/seed still use Sarees, Lehengas, Kurta Sets, Dupattas; replace with the Assamese range (`D-085`) | feature session (categories/seed/nav data) | DONE - Assamese categories, collections, seed and nav (`D-089`) |
 | UI-26 | Dep | Home/announcement | Launch promotion (10% off selected bridal pieces through 27 Nov 2026) needs announcement copy, homepage banner, and config (`D-087`) | feature + UI | DONE - `system.announcement` + home band + sale prices; admin editing and IST auto-expiry via `system.announcementEndsAt` (`D-108`); set the end date in Settings |
 | UI-27 | Dep | Contact/footer | Publish confirmed phones, address, hours, WhatsApp, Facebook, and map; no public email (`D-088`) | UI content | DONE - contact page + footer + structured data |
 | UI-28 | Dep | PLP/PDP | Replace placeholder photography with client photos/references when supplied (`D-088`); placeholders stay meanwhile | client + UI | PARTIAL - client hero supplied; product photography pending |
-| UI-29 | Dep | Checkout/copy | Copy states Assam + Northeast; final serviceable pincode list/restriction still pending (`D-086`/C-14) | feature data | DEPENDENCY |
+| UI-29 | Dep | Checkout/copy | Copy states Assam + Northeast; final serviceable pincode list/restriction still pending (`D-086`/C-14) | feature data | DONE - pan-India shipping (`D-110`); checkout paused for Razorpay (`D-109`) |
 | UI-30 | Dep | Brand copy | Full page copy deck and Assamese sample catalogue (`D-089`); final SKU data/legal approval pending | client + content | PARTIAL - site copy live; C-08/legal review pending |
 | UI-31 | P2 | Buttons | Secondary (white) hover used a brass tint (`brass-soft/20`) that read green; primary darkens within its own family | `button.tsx`, `globals.css` | DONE - `surface-hover` token; secondary darkens white → warm ivory; error-page link uses the primitive |
-| UI-32 | P2 | Home | Added a single-line hero highlight ribbon (free shipping, COD, returns, brand line) | `app/(storefront)/page.tsx` | DONE - live settings values; olive band with brass-soft icons; seamless slow marquee, pauses on hover/focus; reduced motion static + scrollable; no invented copy |
+| UI-32 | P2 | Home | Added a single-line hero highlight ribbon (free shipping, delivery, returns, brand line) | `app/(storefront)/page.tsx` | DONE - live settings values; olive band with brass-soft icons; seamless slow marquee, pauses on hover/focus; reduced motion static + scrollable; no invented copy |
 | UI-33 | P2 | Header | Nav text (14px, mixed weights) felt undersized; 20px icon glyphs felt light; `justify-between` left the nav off-centre with uneven optical gaps; icon hover used the brass tint | `site-header.tsx`, `shop-menu.tsx`, `header-search.tsx`, `mobile-menu.tsx` | DONE - 16px medium nav, 24px glyphs in 44px targets, true-centre 3-column grid at `lg+`, `surface-hover` icon cells |
 | UI-34 | P2 | Footer | Footer was plain: no newsletter, legal links stacked in a column, contact/social links text-only, and the red focus ring was low-contrast on olive | `site-footer.tsx` | DONE - compact email newsletter form, 5-column layout with a Contact column, legal + copyright bottom bar, brass-soft focus rings; link rows 44px coarse / 36px fine; hover uses accent-soft |
 | UI-35 | Dep | Newsletter | Campaign sending and double opt-in need ZeptoMail plus a sender/campaign flow; the current backend stores consent and exports active subscribers | `features/newsletter/*`, `/admin/newsletter` | DEPENDENCY - admin can export CSV meanwhile; no automatic sends until email is connected |
 | UI-36 | P2 | Typography | Product names used the display serif (Cinzel) on cards/PDP/cart, which read too fancy and slowed scanning | `product-card.tsx`, `product/[slug]/page.tsx`, `cart-line.tsx` | DONE - product names use Inter medium; Cinzel reserved for page/section headings and collections |
 | UI-37 | P2 | Product card | Cards only linked to the PDP; no wishlist, quick add, or quick view in the grid | `product-card.tsx`, `product-grid-client.tsx`, `product-quick-view.tsx`, `product-grid.tsx` | DONE - quiet action rail + floating wishlist heart + shared native-dialog quick view; single-variant adds directly, multi-variant chooses in the modal |
 | UI-38 | P2 | Interaction | Enabled buttons (quick view, wishlist, search, Shop nav) kept the default arrow cursor; Tailwind v4 preflight no longer sets pointer on buttons | `globals.css` | DONE - global base rule: pointer on enabled `button`, `[role="button"]`, `a[href]`, submit/reset/button inputs; disabled excluded |
+| UI-39 | P2 | Header | Logo was the wordmark alone; the brand descriptor was missing from the lockup | `site-header.tsx` | DONE - small muted `Axomiya gohona` subtitle, centred under the wordmark, width matched to the logo, left-aligned lockup |
+| UI-40 | P2 | Home hero | Desktop hero text kept the old wide `max-w-4xl` block after the H1 copy was shortened, leaving the text sparse | `app/(storefront)/page.tsx` | DONE - desktop text capped at `max-w-2xl` (~half the container), subline `max-w-xl` |
+| UI-41 | P2 | Home hero | New wide client hero image was not used; the desktop hero did not fill the screen through the ribbon | `app/(storefront)/page.tsx`, `public/images/lookbook/hero-assamese-bridal-v2.webp` | DONE - WebP hero, `bg-brand text-on-brand` section, desktop hero + ribbon fill `100svh - 6rem`; mobile keeps 68vh |
+| UI-42 | P2 | Storefront | A+ editorial system existed only in a preview; density rule not yet applied site-wide | storefront pages + `components/common/chapter-label.tsx` | DONE - preview removed; numbered Home chapters, shared labels, density pass, footer monogram; live Home updated |
+| UI-43 | P2 | Product card | Card needed a premium pass: image ratio, badge/price hierarchy, smaller wishlist visual, tighter alignment | `product-card.tsx`, `badge.tsx`, `wishlist-button.tsx`, `catalog/queries.ts` | DONE - 1:1 image, 36px wishlist visual in 44px target, refined sale/new/made badges, price + `-N%`, 16px title reserve, aligned 44px actions |
+| UI-44 | P2 | Product card | Primary CTA read as a plain outline; title/price gap too large and alignment depended on title length | `product-card.tsx`, `button.tsx` | DONE - solid olive `brand` CTA, one-line truncated title, price immediately under title, tighter `pt-2.5` action row; Quick View outlined square |
+| UI-45 | P2 | Home collections | “Shop the house” cards needed equal heights, a refined overlay/CTA and consistent text alignment | `app/(storefront)/page.tsx` | DONE - equal `min-h` cards, 1.03 zoom, bottom gradient, serif title, 10px label, arrow CTA, one accessible card link; mobile stacks |
 | UI-39 | P1 | Admin | Collections had no management screen; owner changes required code (`FR-ADM-05`) | `src/app/admin/collections/**`, `src/features/admin/collections-*`; hero/schedule wired to storefront | DONE - list/create/edit, archive/restore, IST schedule, storefront enforcement and hero image (`D-105`) |
 | UI-40 | P1 | Admin | Size guides had no management screen and no data; the owner could not publish measurements (`FR-ADM-05`/`FR-CAT-08`) | `src/app/admin/size-guides/**`, `src/features/admin/size-guides-*`; PDP size-guide accordion | DONE - list/create/edit, grid editor, delete, active-category options (`D-106`) |
 | UI-41 | P1 | Admin/Nav | Categories had no management screen; shop/mobile/footer/search category links were hardcoded (`FR-ADM-05`) | `src/app/admin/categories/**`; `shop-menu`, `mobile-menu`, `site-footer`, search page; PLP metadata | DONE - CRUD + archive guard, DB-driven category/collection nav, category SEO metadata (`D-107`) |
-| UI-42 | P1 | Admin | Settings had code defaults and DB overrides but no admin screen or audit trail (`FR-ADM-10`/`FR-ADM-11`) | `/admin/settings`, `/admin/settings/audit`; `SettingAudit` | DONE - live settings hub, rupee inputs, RBAC, COD confirmation, append-only audit + restore, announcement expiry (`D-108`) |
+| UI-42 | P1 | Admin | Settings had code defaults and DB overrides but no admin screen or audit trail (`FR-ADM-10`/`FR-ADM-11`) | `/admin/settings`, `/admin/settings/audit`; `SettingAudit` | DONE - live settings hub, rupee inputs, RBAC, append-only audit + restore, announcement expiry (`D-108`); COD keys removed (`D-109`) |
+| UI-43 | P1 | Checkout | COD had to be removed completely and checkout paused until Razorpay (`D-109`) | checkout files, settings, admin orders, policy/FAQ copy | DONE - COD UI/code/data removed; checkout shows a paused state; pan-India copy (`D-110`) |
 
 ## 4. Execution waves
 
@@ -156,6 +164,20 @@ feature-building session; the UI session only prepares layout space where nothin
   was empty; the existing `system.announcement` override is present.
 - Smoke: `/` and `/cart` → 200 (announcement visible with no end date); `/admin/settings` and
   `/admin/settings/audit` → 307 to `/login` when signed out (auth guard).
+
+### 2026-11-23 — COD removal + pan-India (`D-109`/`D-110`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 67/67 pass.
+- `npm run build` — pass (41 routes).
+- Smoke: `/`, `/cart`, `/faq`, `/shipping-returns`, `/terms`, `/privacy`, `/shop/necklaces` → 200
+  with no COD copy and "Delivery across India"; `/checkout` → 307 to `/cart` when the bag is empty;
+  `/admin/orders` and `/admin/settings` → 307 to `/login` when signed out.
+- DB check: 0 COD orders; `CodRule`/`CodOtp` absent; no COD setting overrides; migration
+  `20261123150000_remove_cod` applied.
+- Historical COD decisions/meeting notes and the `CodRule`/`CodOtp` tables in old migrations are
+  intentionally retained; `D-109`/`D-110` supersede them.
 
 ## 6. Definition of done (per fix)
 

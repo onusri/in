@@ -57,7 +57,7 @@ write consistent copy without asking.
 | Empty cart | `Your bag is empty` + `Explore the collections` |
 | Empty wishlist | `Nothing saved yet. Tap the heart to save pieces you love.` |
 | Empty orders | `No orders yet` + `Explore the collections` |
-| COD unavailable | `Cash on Delivery isn't available for this pincode.` |
+| Checkout paused | `Online payment is being enabled. Please check back soon or message us on WhatsApp.` |
 | Payment failed | `Payment didn't go through. Your order isn't placed — please try again.` |
 | Design request success | `Thank you — we'll review your request and get back within 2 business days.` |
 | Delete confirm | `Remove this item?` / `Cancel` / `Remove` |
@@ -71,8 +71,8 @@ write consistent copy without asking.
 
 ## 8. Trust & compliance copy (required pages)
 
-- Shipping & Returns: timelines, COD rules, return window, non-returnable items (e.g. custom/bespoke).
-  State the launch region: **Assam and the Northeast**.
+- Shipping & Returns: timelines, shipping charges, return window, non-returnable items (e.g. custom/bespoke).
+  State the shipping scope: **India-wide** (`D-110`); COD is not offered (`D-109`).
 - Privacy: data collected, OTP, payment handling (via Razorpay), cookies/analytics consent.
 - T&C: pricing, GST, order acceptance, cancellations, liability.
 - Contact: phones **6002169326 / 7896779889**, WhatsApp **6002169326**, address

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { CartLine } from "@/features/cart/components/cart-line";
 import { calculateShippingPaise, calculateTotalPaise } from "@/features/cart/lib/totals";
 import { getCart } from "@/features/cart/queries";
@@ -23,7 +24,7 @@ export default async function CartPage() {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
         <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
         <h1 className="mt-3 font-display text-h1 text-ink">Your bag is empty</h1>
         <p className="mt-4 text-muted">
@@ -50,7 +51,7 @@ export default async function CartPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
+          <ChapterLabel label="Bag" />
           <h1 className="mt-2 font-display text-h1 text-ink">Your bag</h1>
           <p className="mt-1 text-sm text-muted">
             {cart.itemCount} {cart.itemCount === 1 ? "piece" : "pieces"}
@@ -61,7 +62,7 @@ export default async function CartPage() {
         </Link>
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_0.7fr]">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[1.5fr_0.7fr]">
         <div>
           {cart.lines.map((line) => (
             <CartLine key={line.id} line={line} />
@@ -116,11 +117,11 @@ export default async function CartPage() {
             </div>
             <div className="flex items-center gap-2">
               <Truck className="size-4 text-accent" />
-              Delivery across Assam & the Northeast
+              Delivery across India
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-accent" />
-              Cash on Delivery available
+              Secure online payment
             </div>
             <div className="flex items-center gap-2">
               <RotateCcw className="size-4 text-accent" />

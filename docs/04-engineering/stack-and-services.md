@@ -49,7 +49,7 @@ truth. Do not duplicate detail here; add a row and link.
 | Service | Purpose | Integration | Account owner |
 |---|---|---|---|
 | **Razorpay** | Online payments (UPI/cards/netbanking), refunds | Orders/Payments API + webhooks | Client (`D-015`) |
-| **Shiprocket** | Shipping, COD remittance, tracking | REST API + webhooks | Client |
+| **Shiprocket** | Shipping and tracking | REST API + webhooks | Client |
 | **MSG91** | OTP login + transactional SMS | HTTP API + DLT registration | Client |
 | **ZeptoMail** | Transactional email | API + delivery webhooks | Client |
 | **ImageKit** | Media storage & delivery | Upload API + URL transforms | Client |

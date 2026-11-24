@@ -10,7 +10,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { WishlistButton } from "@/features/accounts/components/wishlist-button";
 import { addToCart } from "@/features/cart/actions";
-import { cn } from "@/lib/cn";
 import { formatInr } from "@/lib/money";
 
 import { getQuickAddState } from "../lib/quick-add";
@@ -72,9 +71,16 @@ export function ProductCard({
         ? "Choose options"
         : "Add to cart";
 
+  const discountPercent =
+    product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise
+      ? Math.round((1 - product.pricePaise / product.compareAtPricePaise) * 100)
+      : 0;
+
+  const cardBadgeClass = "px-2 py-0.5 text-[10px] font-medium tracking-[0.12em] uppercase";
+
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brass-soft/20 ring-1 ring-border/60 motion-safe:transition-shadow group-hover:shadow-md">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-brass-soft/20 ring-1 ring-border/60 motion-safe:transition-shadow group-hover:shadow-md">
         <Link
           href={`/product/${product.slug}`}
           aria-label={product.title}
@@ -89,12 +95,24 @@ export function ProductCard({
           />
         </Link>
 
-        <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-col items-start gap-2">
-          {product.isMadeToOrder ? <Badge variant="neutral">Made to order</Badge> : null}
+        <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
+          {product.isMadeToOrder ? (
+            <Badge variant="made" className={cardBadgeClass}>
+              Made to order
+            </Badge>
+          ) : null}
           {!product.inStock ? (
-            <Badge variant="danger">Sold out</Badge>
+            <Badge variant="danger" className={cardBadgeClass}>
+              Sold out
+            </Badge>
           ) : product.compareAtPricePaise ? (
-            <Badge variant="highlight">Sale</Badge>
+            <Badge variant="sale" className={cardBadgeClass}>
+              Sale
+            </Badge>
+          ) : product.isNew ? (
+            <Badge variant="new" className={cardBadgeClass}>
+              New
+            </Badge>
           ) : null}
         </div>
 
@@ -108,27 +126,39 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col pt-3">
-        <p className="text-xs tracking-wide text-muted uppercase">{product.categoryName}</p>
-        <h3 className="mt-1 line-clamp-2 text-h3 font-medium leading-snug text-ink">
-          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-accent">
+      <div className="flex flex-1 flex-col pt-3.5">
+        <p className="text-[10px] tracking-[0.18em] text-muted uppercase">{product.categoryName}</p>
+        <h3 className="mt-1 truncate text-base font-medium leading-5 text-ink">
+          <Link
+            href={`/product/${product.slug}`}
+            title={product.title}
+            className="transition-colors hover:text-accent"
+          >
             {product.title}
           </Link>
         </h3>
 
-        <div className="mt-1 flex items-baseline gap-2">
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="text-price text-ink tabular-nums">{formatInr(product.pricePaise)}</span>
           {product.compareAtPricePaise ? (
-            <span className="text-sm text-muted tabular-nums line-through">
+            <span className="text-xs text-muted/80 tabular-nums line-through">
               {formatInr(product.compareAtPricePaise)}
             </span>
           ) : null}
+          {discountPercent > 0 ? (
+            <Badge
+              variant="sale"
+              className="px-1.5 py-0 text-[10px] font-medium tracking-normal tabular-nums normal-case"
+            >
+              -{discountPercent}%
+            </Badge>
+          ) : null}
         </div>
 
-        <div className="mt-auto flex items-center gap-2 pt-3">
+        <div className="mt-auto flex items-center gap-2 pt-2.5">
           <Button
             type="button"
-            variant="secondary"
+            variant="brand"
             size="sm"
             disabled={quickAdd.mode === "unavailable" || isPending}
             isLoading={isPending}
@@ -140,10 +170,7 @@ export function ProductCard({
               }
               handleAdd();
             }}
-            className={cn(
-              "h-11 flex-1 gap-1.5 px-2 text-xs sm:text-sm",
-              added && "border-success/40 text-success",
-            )}
+            className="h-11 flex-1 gap-1.5 rounded-md px-2 text-xs sm:text-sm"
           >
             {added ? (
               <Check className="size-4" aria-hidden="true" />
@@ -159,7 +186,7 @@ export function ProductCard({
             aria-label={`Quick view: ${product.title}`}
             aria-haspopup="dialog"
             title="Quick view"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink transition-[background-color,transform] duration-150 hover:bg-surface-hover active:scale-95 active:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <Eye className="size-5" aria-hidden="true" />
           </button>

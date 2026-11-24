@@ -32,8 +32,16 @@ export function SiteFooter({ categories }: { categories: NavLink[] }) {
   const shopLinks = [...categories, { label: "Collections", href: "/collections" }];
 
   return (
-    <footer className="mt-16 border-t border-brass-soft/30 bg-brand text-on-brand">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.4fr] lg:px-8">
+    <footer className="relative isolate mt-12 overflow-hidden border-t border-brass-soft/30 bg-brand text-on-brand">
+      <Image
+        src="/brand/onusri-monogram.png"
+        alt=""
+        aria-hidden="true"
+        width={238}
+        height={200}
+        className="pointer-events-none absolute top-1/2 right-0 w-[28rem] -translate-y-1/2 opacity-[0.04] select-none"
+      />
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.4fr] lg:px-8">
         <div className="space-y-4">
           <Image
             src="/brand/onusri-wordmark-white.svg"
@@ -44,8 +52,7 @@ export function SiteFooter({ categories }: { categories: NavLink[] }) {
           />
           <p className="max-w-sm text-sm text-on-brand/75">
             ONUSRI Axomiya Gohona. Traditional Assamese jewellery, designed in Duliajan, Assam.
-            Ready to ship and made to order for weddings and celebrations across Assam and the
-            Northeast.
+            Ready to ship and made to order for weddings and celebrations across India.
           </p>
 
           <div className="max-w-sm space-y-2 border-t border-on-brand/10 pt-5">
@@ -61,7 +68,7 @@ export function SiteFooter({ categories }: { categories: NavLink[] }) {
         <FooterContact />
       </div>
 
-      <div className="border-t border-on-brand/10">
+      <div className="relative z-10 border-t border-on-brand/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between sm:flex-row sm:px-6 lg:px-8">
           <p className="px-4 py-3 text-center text-xs text-on-brand/60 sm:px-0 sm:text-left">
             © {new Date().getFullYear()} ONUSRI Axomiya Gohona. Designed in Duliajan, Assam.

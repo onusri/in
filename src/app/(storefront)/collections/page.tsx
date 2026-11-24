@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getCollections } from "@/features/catalog/queries";
+import { ChapterLabel } from "@/components/common/chapter-label";
 
 const collectionImages: Record<string, string> = {
   bridal: "/images/lookbook/hero-assamese-bridal.jpg",
@@ -45,14 +46,14 @@ export default async function CollectionsPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-2">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Collections</p>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="max-w-2xl space-y-3">
+        <ChapterLabel label="Collections" />
         <h1 className="font-display text-h1 text-ink">The Onusri edit</h1>
         <p className="text-muted">Assamese jewellery and the bridal edit — the house, arranged.</p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {sorted.map((collection) => (
           <Link
             key={collection.id}

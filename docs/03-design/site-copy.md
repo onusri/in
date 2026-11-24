@@ -24,7 +24,7 @@ update this deck in the same session.
 - Speak to the customer as **you**. Avoid "we are excited", "luxury", "exquisite", "unparalleled".
 - Keep sentences short. One idea per sentence. No exclamation marks in transactional copy.
 - Prices: Indian grouping, `incl. GST`; no `.00` unless needed.
-- Delivery language: **Assam and the Northeast** at launch (`D-086`). Never say pan-India.
+- Delivery language: **across India** (`D-110`). Online payment only.
 - Contact: phones **6002169326 / 7896779889**, WhatsApp **6002169326**, **Gogoi Market,
   Duliajan, Assam**, **Mon-Sat 10:00-19:00**, Facebook. **No public email** (`D-088`).
 
@@ -45,10 +45,11 @@ update this deck in the same session.
 ## 3. Global chrome
 
 ### Announcement bar
-- Default: `Designed in Duliajan, Assam. Delivery across Assam and the Northeast.`
+- Default: `Designed in Duliajan, Assam. Delivery across India.`
 - Wedding offer (`D-087`): `10% off selected bridal pieces through 27 November 2026.`
 
 ### Header
+- Logo lockup: ONUSRI wordmark with `Axomiya gohona` beneath it (small, uppercase, centred).
 - Secondary links: **Home**, **Our Story**, **Journal**, **Login**, **Register**, **Contact**.
 - Main nav: **Shop**, **Collections**, **Custom Design**, **Lookbook**.
 - Shop dropdown:
@@ -60,7 +61,7 @@ update this deck in the same session.
 
 ### Footer
 - Newsletter block (in the footer): label `Newsletter`, line `New pieces, quietly shared. No noise.`, email field + `Subscribe`, consent note `By subscribing you agree to receive occasional updates. See our Privacy Policy.`, success `You're on the list. Look out for our next note.`
-- Blurb: `ONUSRI Axomiya Gohona. Traditional Assamese jewellery, designed in Duliajan, Assam. Ready to ship and made to order for weddings and celebrations across Assam and the Northeast.`
+- Blurb: `ONUSRI Axomiya Gohona. Traditional Assamese jewellery, designed in Duliajan, Assam. Ready to ship and made to order for weddings and celebrations across India.`
 - Shop: Necklaces, Earrings & Earcuffs, Bridal Sets, Bangles, Collections.
 - Help: Contact, Shipping & Returns, FAQ, Size Guide.
 - About: Our Story, Custom Design, Lookbook, Journal.
@@ -75,8 +76,8 @@ update this deck in the same session.
 - Hero body: `Dhulbiri and Golpota necklaces, silver earcuffs, bangles, and Kesaxun bridal sets - designed in Duliajan with Assamese karigars.`
 - Primary CTA: `Shop jewellery` (festive jewellery)
 - Secondary CTA: `Explore bridal`
-- Hero note: `Ready to ship and made to order · Delivery across Assam and the Northeast.`
-- Hero ribbon (settings-driven): `Free shipping above {live threshold}` · `COD available across Assam & the Northeast` · `7-day returns on ready-to-ship pieces` · `Designed in Duliajan, Assam`.
+- Hero note: `Ready to ship and made to order · Delivery across India.`
+- Hero ribbon (settings-driven): `Free shipping above {live threshold}` · `Delivery across India` · `7-day returns on ready-to-ship pieces` · `Designed in Duliajan, Assam`.
 - Promo band: `The wedding edit - 10% off selected bridal pieces through 27 November 2026.` CTA `Explore bridal`.
 - Category cards (2-up):
   - `Jewellery` - `Assamese jewellery` - `Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.` CTA `Shop jewellery`.
@@ -115,7 +116,7 @@ update this deck in the same session.
 - Steps:
   1. `Share the idea` - `Send a reference, the occasion and date, your budget range, and any family pieces.`
   2. `We design together` - `We confirm materials, proportions, and a written timeline before work begins.`
-  3. `Made with our karigars` - `Your piece is made with our Assamese karigars, then packed for delivery across Assam and the Northeast.`
+  3. `Made with our karigars` - `Your piece is made with our Assamese karigars, then packed for delivery across India.`
 - CTA: `Start on WhatsApp` + `Call 6002169326`.
 - Note: `Custom pieces are non-returnable. Timeline and price are confirmed in writing.`
 
@@ -131,8 +132,8 @@ update this deck in the same session.
 
 - H1: `Questions, answered.`
 - Q/A:
-  - `Where do you deliver?` - `At launch, across Assam and the Northeast. Enter your pincode at checkout to confirm serviceability.`
-  - `Is Cash on Delivery available?` - `Yes, up to ₹10,000. We verify COD orders with a one-time code on your phone.`
+  - `Where do you deliver?` - `Across India. Enter your pincode at checkout to confirm serviceability.`
+  - `How can I pay?` - `Online payment by UPI, cards, or netbanking through Razorpay.`
   - `How long does delivery take?` - `Ready-to-ship pieces dispatch in 3-5 business days. Made-to-order pieces show their lead time on the product page.`
   - `Can I return or exchange?` - `Unworn ready-to-ship pieces can be returned within 7 days. Size exchanges are available. Custom and bespoke pieces are non-returnable.`
   - `How do I choose a size?` - `Use the size or length guide on the product page. For bangles and rings, check the size chart; if you are between sizes, call or WhatsApp us before ordering.`
@@ -143,19 +144,19 @@ update this deck in the same session.
 
 ## 10. Shipping & Returns
 
-- Intro: `Delivery across Assam and the Northeast at launch. Orders are dispatched from Assam.`
-- Shipping: free above ₹1,999; ₹99 below; COD fee ₹49; COD cap ₹10,000 with OTP.
+- Intro: `Delivery across India. Orders are dispatched from Assam.`
+- Shipping: free above ₹1,999; ₹99 below. Online payment only.
 - Timelines: ready-to-ship 3-5 business days; made-to-order lead time shown on product page.
 - Returns: 7 days for unworn ready-to-ship pieces; size exchange; custom/bespoke non-returnable; customer pays return shipping unless the item is defective or incorrect.
 - Start a return: call/WhatsApp with order number; we confirm pickup/return address.
-- Refunds: original payment method; COD refunds by bank/UPI after inspection.
+- Refunds: original payment method after inspection.
 - Damage/wrong item: contact within 48 hours with photos; we arrange replacement/refund.
 - `Screen colours may vary slightly from the actual product.`
 
 ## 11. Privacy (draft for client/legal review)
 
 - Collect: name, phone, email, delivery address, order details, OTP verification, payment status, newsletter email + consent time when subscribed.
-- Use: fulfil orders, verify COD, provide support, prevent fraud, improve the store; send occasional newsletter updates to subscribers.
+- Use: fulfil orders, process online payments, provide support, prevent fraud, improve the store; send occasional newsletter updates to subscribers.
 - Share: payment provider (Razorpay), delivery partner, SMS/email providers, hosting/database - only what is needed.
 - Payments: Razorpay hosted checkout; card data never touches Onusri servers.
 - Cookies: cart, session, and security cookies; analytics only when enabled.
@@ -166,8 +167,8 @@ update this deck in the same session.
 ## 12. Terms (draft for client/legal review)
 
 - Onusri designs with Assamese karigars; slight variation is part of the making.
-- Prices include GST; shipping/COD fees shown at checkout.
-- Orders are accepted after payment/COD confirmation; we may cancel and refund if stock or serviceability fails.
+- Prices include GST; shipping fees shown at checkout.
+- Orders are accepted after successful online payment; we may cancel and refund if stock or serviceability fails.
 - Made-to-order timelines are estimates confirmed in writing.
 - Returns per Shipping & Returns; custom pieces non-returnable.
 - Intellectual property belongs to Onusri.
@@ -177,10 +178,10 @@ update this deck in the same session.
 
 - Search: `Search the house`, placeholder `Kesaxun, Golpota, earcuffs...`, empty `No pieces found. Try a different word or explore a collection.`
 - PLP: price bands `Under ₹10,000`, `₹10,000-₹25,000`, `₹25,000-₹50,000`, `Above ₹50,000`.
-- PDP trust strip: `Designed in Duliajan` · `Delivery across Assam & the Northeast` · `COD available` · `7-day returns & size exchange`.
+- PDP trust strip: `Designed in Duliajan` · `Delivery across India` · `Secure online payment` · `7-day returns & size exchange`.
 - PDP care: `Store in the pouch provided, away from moisture and perfume. Wipe gently with a soft cloth after wearing.`
 - Cart: `Your bag`, empty `Your bag is empty`, body `Pieces you add will stay here for 30 days.`, CTA `Explore the collections`.
-- Checkout: `Checkout`, note `Delivery across Assam and the Northeast. Prices include GST.`, COD copy `Pay when your order arrives. COD is available up to ₹10,000 after OTP verification.`
+- Checkout: `Checkout`, note `Delivery across India. Prices include GST.`, paused copy `Online payment is being enabled. Please check back soon or message us on WhatsApp.`
 - Order confirmation: `Your order is confirmed.` `We will pack it and share tracking when it ships. Save this page or WhatsApp us with your order number.`
 - Auth: full name `ONUSRI Axomiya Gohona` above the short wordmark; heading `Sign in to Onusri`, body `We will send a one-time code to your phone or email.` (`D-104`).
 - Empty orders: `No orders yet`, CTA `Explore the collections`.
@@ -193,7 +194,7 @@ update this deck in the same session.
 - About title: `Our Story | Onusri`
 - Contact title: `Contact | Onusri`
 - Custom design title: `Bespoke Assamese Jewellery | Onusri`
-- FAQ title: `Shipping, COD & Returns FAQ | Onusri`
+- FAQ title: `Shipping, Payment & Returns FAQ | Onusri`
 - Lookbook title: `The Onusri Lookbook | Onusri`
 
 ## 15. Content dependencies
@@ -203,7 +204,7 @@ update this deck in the same session.
 - **Product data:** the seeded Assamese catalogue is sample content until C-08 SKU data arrives.
 - **Legal:** Privacy/Terms/Shipping copy is a draft for client/legal approval.
 - **Facebook URL:** exact page URL not supplied; interim search link until confirmed.
-- **Shipping logic:** copy says Assam + Northeast; checkout still needs the final serviceable
-  pincode list (`D-086`/C-14) before launch.
+- **Shipping logic:** copy says **across India** (`D-110`); checkout is paused until Razorpay
+  (`D-109`), so there is no regional restriction or offline payment path.
 - **Promotion:** dates/copy are content-managed through `system.announcement`; automatic expiry
   and admin editing arrive with the settings hub.

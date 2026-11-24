@@ -56,7 +56,7 @@ Validate with Google Rich Results Test before launch.
 - `Organization` with NAP (name, address, phone) consistent with Google Business Profile (if applicable).
   Use the confirmed details: ONUSRI, Gogoi Market, Duliajan, Assam; phones 6002169326 / 7896779889;
   hours Mon–Sat 10:00–19:00 (`D-088`).
-- Set `areaServed` to Assam + the Northeast at launch (`D-086`).
+- Set `areaServed` to **India** (`D-110`); the store ships pan-India.
 - Brand name "Onusri" (short name, `D-104`) in title templates: `{Page} | Onusri`.
 
 ## Brand name in metadata (`D-104`)

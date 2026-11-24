@@ -95,19 +95,12 @@ export default async function OrderConfirmationPage({
               {order.shippingPaise === 0 ? "Free" : formatInr(order.shippingPaise)}
             </dd>
           </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">COD fee</dt>
-            <dd className="text-ink">{formatInr(order.codFeePaise)}</dd>
-          </div>
           <div className="flex justify-between gap-4 border-t border-border pt-2 text-base font-semibold">
             <dt className="text-ink">Total</dt>
             <dd className="text-ink">{formatInr(order.totalPaise)}</dd>
           </div>
         </dl>
-        <p className="mt-2 text-xs text-muted">
-          Includes GST of {formatInr(order.taxPaise)}. Pay {formatInr(order.totalPaise)} on
-          delivery.
-        </p>
+        <p className="mt-2 text-xs text-muted">Includes GST of {formatInr(order.taxPaise)}.</p>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -128,7 +121,7 @@ export default async function OrderConfirmationPage({
             pieces ship after their lead time.
           </p>
           <p className="mt-2 text-xs text-muted">
-            Payment: {order.payment?.method ?? "COD"} · Status: {order.status}
+            Payment: {order.payment?.method ?? "Online"} · Status: {order.status}
           </p>
           <a
             href={brand.whatsapp.href}

@@ -14,7 +14,8 @@
 - **What they do:** Design, make, and sell traditional Assamese bridal and festive jewellery
   (Kesaxun, Dhulbiri, Golpota, silver earcuffs, copper bridal sets), from their
   store in Duliajan, Assam (`D-084`/`D-085`/`D-103`).
-- **Market:** Assam and the Northeast at launch (`D-086`).
+- **Market:** India-wide delivery (`D-110`); the brand audience is bridal customers in Assam and
+  the Northeast (`D-084`).
 - **Business model:** Direct-to-consumer online store; also takes bespoke/custom design requests.
 
 ## 2. The ask (in the client's words)
@@ -36,9 +37,9 @@ The client selected **all** of the following for v1:
 
 ## 4. Payments & fulfilment (confirmed preference)
 
-- Razorpay (cards, UPI, netbanking) **plus** Cash on Delivery.
+- Razorpay (cards, UPI, netbanking) only. **Cash on Delivery is not offered** (`D-109`).
 - GST invoicing required (rates per category to be confirmed, `Q-003`).
-- Shipping and COD serviceability: **Assam + Northeast at launch** (`D-086`); pincode list to be supplied (`Q-004`).
+- Shipping: **pan-India** (`D-110`); Shiprocket pan-India serviceability applies (`Q-004`).
 
 ## 5. Commercial context
 
@@ -58,7 +59,7 @@ The client selected **all** of the following for v1:
 
 - A trustworthy, premium-feeling store that converts on mobile
 - Ability to add/edit products and manage orders without developer help
-- Clean order flow including COD and online payments
+- Clean order flow with secure online payment
 - Content surface (blog/lookbook) to build brand and SEO
 
 ## 8. Remaining launch inputs
@@ -70,7 +71,7 @@ Still needed before launch:
 - Product photography + references (`C-09`)
 - SKU-level product data for 30–60 products (`C-08`)
 - Jewellery length/measurement specs (`C-10`)
-- Assam/Northeast pincode list (`C-14`)
+- Shiprocket pan-India serviceability (`C-14`)
 
 Tracking: `docs/06-project/client-dependencies.md`.
 

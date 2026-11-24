@@ -1,13 +1,13 @@
 # Checkout & Payment Flow
 
-**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`); **COD checkout + OTP implemented (`D-065`/`D-071`)**
-**Last updated:** 2026-11-22
+**Status:** CONFIRMED — Razorpay only + provider adapter (`D-048`); **COD removed and checkout paused (`D-109`)**; pan-India shipping (`D-110`)
+**Last updated:** 2026-11-23
 
-> Implementation: COD order flow is live (address, pincode quote, OTP, stock lock, idempotency); Razorpay is pending KYC.
+> Implementation: checkout is paused until Razorpay is integrated. No orders can be placed; COD is
+> removed entirely.
 
 Online payments use **Razorpay only** for v1, behind a `PaymentProvider` adapter so Cashfree can be
-added later without changing checkout. **Cash on Delivery (COD)** is in-house. Currency **INR**;
-money in integer paise.
+added later without changing checkout. Currency **INR**; money in integer paise.
 
 ---
 
@@ -16,7 +16,6 @@ money in integer paise.
 | Provider | Role | Notes |
 |---|---|---|
 | **Razorpay** | Online (UPI/cards/netbanking/wallets) | Hosted checkout, refunds, webhooks |
-| **COD** | Offline payment | Pincode serviceability, ₹10,000 cap, OTP (`D-024`) |
 
 **Provider adapter** (`features/payments`):
 
@@ -68,20 +67,13 @@ v1 implements `RazorpayProvider`. A second gateway = a new adapter + a config sw
 - **Scheduled job** releases expired `PENDING` reservations.
 - All inside a DB transaction to prevent oversell under concurrency.
 
-## 5. COD flow
+## 5. Checkout status (paused)
 
-1. Validate pincode serviceability. Apply the **₹10,000 cap to the total payable** (subtotal +
-   shipping + COD fee); above the cap, only prepaid payment is offered (`D-024`/`D-071`).
-2. **OTP confirmation** to the customer's phone (`D-071`):
-   - 6 digits, 5-minute expiry, single-use, max 5 attempts; resend invalidates the previous code.
-   - Salted hash (scrypt); bound to phone + cart token hash; no plaintext OTP stored.
-   - Sends: 3 / 10 min per phone, 10 / 10 min per cart, 60-second cooldown.
-   - Verified proof is valid for 10 minutes and is claimed atomically with order creation
-     (replay-safe).
-   - Dev uses `000000`; **production fails closed until MSG91 is connected**.
-3. Create `Order` (`CONFIRMED`), commit stock; send confirmation.
-4. Fulfilment without online payment; reconciliation not applicable.
-5. Block repeat cancellers / flag high-risk customers (post-v1 follow-up).
+1. COD is removed; Razorpay is the only payment method (`D-109`).
+2. Until Razorpay is integrated, `/checkout` shows an online-payment notice and **does not place
+   orders**. The cart and server-side cart validation remain.
+3. No COD OTP, cap, fee, or offline reconciliation exists.
+4. Razorpay integration restores the online-payment sequence in §3.
 
 ## 6. Idempotency
 
@@ -101,7 +93,6 @@ v1 implements `RazorpayProvider`. A second gateway = a new adapter + a config sw
 - Admin-initiated only (`OWNER`/`STAFF` per policy) via provider refund API.
 - Record `Refund` (amount, reason, providerRefundId, status); order → `REFUNDED`.
 - Partial refunds supported; never refund more than captured.
-- COD refunds handled manually/offline and recorded as an `OrderEvent` + `Refund` note.
 
 ## 9. Reconciliation
 
@@ -118,8 +109,7 @@ v1 implements `RazorpayProvider`. A second gateway = a new adapter + a config sw
 
 ## 11. Acceptance tests
 
-- [x] COD OTP: wrong/expired/replayed codes rejected; cap enforced on total.
-- [ ] COD order: confirm → stock committed → confirmation email.
+- [x] Checkout paused: no order can be placed before Razorpay is live.
 - [ ] Razorpay (test mode): pay → webhook → `PAID` → stock committed.
 - [ ] Invalid webhook signature → rejected, order unchanged.
 - [ ] Duplicate webhook → processed once.

@@ -13,7 +13,7 @@ const orderStatuses = new Set<string>([
   "REFUNDED",
 ]);
 
-const paymentMethods = new Set<string>(["RAZORPAY", "COD"]);
+const paymentMethods = new Set<string>(["RAZORPAY"]);
 
 export async function getDashboardData() {
   const db = getDb();

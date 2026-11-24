@@ -44,8 +44,7 @@ Photography is **not ready yet** — we'll use placeholders until it is. When re
 
 ## 5. Policies & business info
 
-- [ ] **Shipping**: Assam and the Northeast at launch; zones, charges, delivery timelines
-- [ ] **COD**: which pincodes in Assam/Northeast, order-value limit, OTP confirmation
+- [ ] **Shipping**: pan-India; zones, charges, delivery timelines
 - [ ] **Returns/exchanges**: window, conditions, who pays return shipping
 - [ ] **GSTIN** and invoice details
 - [ ] **Contact**: phones 6002169326 / 7896779889, WhatsApp 6002169326, address,

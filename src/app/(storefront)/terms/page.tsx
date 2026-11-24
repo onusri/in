@@ -27,9 +27,9 @@ export default function TermsPage() {
 
       <PolicySection title="Pricing and GST">
         <p>
-          Prices are in Indian rupees and include GST. Shipping and COD fees, where applicable, are
-          shown at checkout before you place the order. We may correct a pricing error before
-          dispatch and will refund any amount already paid.
+          Prices are in Indian rupees and include GST. Shipping fees, where applicable, are shown at
+          checkout before you place the order. We may correct a pricing error before dispatch and
+          will refund any amount already paid.
         </p>
       </PolicySection>
 
@@ -39,16 +39,13 @@ export default function TermsPage() {
           the delivery address is not serviceable, or we suspect fraud. If we cancel, we will refund
           any amount paid.
         </p>
-        <p>
-          Cash on Delivery is available up to the published cap and requires OTP verification.
-          Online payments are processed by Razorpay.
-        </p>
+        <p>Online payments are processed securely by Razorpay.</p>
       </PolicySection>
 
       <PolicySection title="Delivery">
         <p>
-          At launch, we deliver across Assam and the Northeast. Ready-to-ship pieces dispatch in 3-5
-          business days. Made-to-order pieces ship after the lead time shown on the product page.
+          We deliver across India. Ready-to-ship pieces dispatch in 3-5 business days. Made-to-order
+          pieces ship after the lead time shown on the product page.
         </p>
       </PolicySection>
 

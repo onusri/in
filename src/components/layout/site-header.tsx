@@ -42,15 +42,24 @@ export async function SiteHeader({
 
       <HeaderSearchProvider>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-          <Link href="/" className="shrink-0" aria-label="Onusri home">
-            <Image
-              src="/brand/onusri-wordmark-olive.svg"
-              alt="Onusri"
-              width={1231}
-              height={237}
-              className="h-6 w-auto sm:h-7"
-              priority
-            />
+          <Link
+            href="/"
+            aria-label="Onusri — Axomiya gohona, home"
+            className="shrink-0 justify-self-start"
+          >
+            <span className="flex w-fit flex-col items-center">
+              <Image
+                src="/brand/onusri-wordmark-olive.svg"
+                alt="Onusri"
+                width={1231}
+                height={237}
+                className="h-6 w-auto sm:h-7"
+                priority
+              />
+              <span className="mt-1 w-full text-center text-[10px] leading-none font-medium tracking-[0.18em] text-muted uppercase sm:tracking-[0.3em]">
+                Axomiya gohona
+              </span>
+            </span>
           </Link>
 
           <nav

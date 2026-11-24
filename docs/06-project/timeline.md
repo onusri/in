@@ -15,7 +15,7 @@ depend on client response times for blocking questions and content.
 | M0 | Discovery & docs | This documentation, proposal, SOW | Week 0 | Docs signed off; proposal accepted |
 | M1 | Foundation | Repo, CI, schema, auth, design system, deploy preview | Weeks 1–2 | Preview URL + green CI + auth login |
 | M2 | Catalogue | PLP, filters, PDP, variants, size guides, SEO | Weeks 3–4 | Seeded catalogue browsable; Lighthouse ≥90 |
-| M3 | Commerce core | Cart, coupons, address, Razorpay + COD, invoice, emails | Weeks 5–6 | Sandbox + COD order end-to-end; e2e green |
+| M3 | Commerce core | Cart, coupons, address, Razorpay, invoice, emails | Weeks 5–6 | Sandbox Razorpay order end-to-end; e2e green |
 | M4 | Accounts & admin | Accounts, tracking, wishlist, admin CRUD, design inbox | Weeks 7–9 | Owner fulfils an order unassisted |
 | M5 | Content & bespoke | Blog, lookbook, custom-design funnel | Week 10 | Post published; request inbox live |
 | M6 | Launch | SEO/a11y/perf passes, legal, go-live, training | Weeks 11–12 | Go-live checklist complete; real payment test |

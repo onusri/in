@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { ChapterLabel } from "@/components/common/chapter-label";
+
 export const metadata: Metadata = {
   title: "The Wedding Lookbook",
   description:
@@ -33,9 +35,9 @@ const images = [
 
 export default function LookbookPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-2">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Lookbook</p>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="max-w-2xl space-y-3">
+        <ChapterLabel label="Lookbook" />
         <h1 className="font-display text-h1 text-ink">The Onusri lookbook</h1>
         <p className="text-muted">
           Assamese jewellery and the bridal edit: layered gold, henna, and the quiet weight of
@@ -43,7 +45,7 @@ export default function LookbookPage() {
         </p>
       </div>
 
-      <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg bg-brass-soft/20">
+      <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg bg-brass-soft/20">
         <Image
           src="/images/lookbook/hero-assamese-bridal.jpg"
           alt="Bride wearing layered Assamese gold jewellery, bangles, and henna"

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -15,9 +16,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className="grid items-center gap-8 lg:grid-cols-2">
         <div className="space-y-5">
-          <p className="text-xs tracking-[0.22em] text-muted uppercase">Our story</p>
+          <ChapterLabel label="Our story" />
           <h1 className="font-display text-h1 text-ink">Designed in Duliajan. Made to be kept.</h1>
           <p className="text-muted">
             ONUSRI Axomiya Gohona is a house of traditional Assamese jewellery. We design in
@@ -47,29 +48,32 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="mt-16 grid gap-6 border-t border-border pt-10 sm:grid-cols-3">
-        {[
-          {
-            title: "Jewellery",
-            text: "Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.",
-          },
-          {
-            title: "Bridal",
-            text: "Kesaxun-led bridal sets for the wedding day.",
-          },
-          {
-            title: "Bespoke",
-            text: "Family pieces reset and new commissions, designed with you.",
-          },
-        ].map((value) => (
-          <div key={value.title} className="space-y-2">
-            <p className="font-display text-h3 text-ink">{value.title}</p>
-            <p className="text-sm text-muted">{value.text}</p>
-          </div>
-        ))}
+      <div className="mt-12">
+        <ChapterLabel label="The house" />
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {[
+            {
+              title: "Jewellery",
+              text: "Dhulbiri, Golpota, silver earcuffs, bangles, and rings for the wedding and beyond.",
+            },
+            {
+              title: "Bridal",
+              text: "Kesaxun-led bridal sets for the wedding day.",
+            },
+            {
+              title: "Bespoke",
+              text: "Family pieces reset and new commissions, designed with you.",
+            },
+          ].map((value) => (
+            <div key={value.title} className="space-y-2">
+              <p className="font-display text-h3 text-ink">{value.title}</p>
+              <p className="text-sm text-muted">{value.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-12 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div className="mt-8 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">Visit the house</p>
           <p className="mt-2 text-ink">

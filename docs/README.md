@@ -59,8 +59,8 @@ Use these consistently at the top of any document:
 
 - Phase: **Phase 4 — Admin in progress** (`D-067`)
 - Brand: **ONUSRI** (full name **ONUSRI Axomiya Gohona**) — **Assamese jewellery only**; no Mekhela
-  Sador or outfits; Assam/Northeast launch; bridal is the lead jewellery edit (`D-084`–`D-090`,
-  `D-103`/`D-104`)
+  Sador or outfits; brand audience is bridal-led Assam/Northeast; **delivery across India**
+  (`D-084`–`D-090`, `D-103`/`D-104`, `D-110`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
@@ -70,7 +70,7 @@ Use these consistently at the top of any document:
 - Brand copy: **Assamese jewellery storefront copy + client hero** live (`D-089`); full name
   ONUSRI Axomiya Gohona, short ONUSRI (`D-104`); legal/client review pending
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
-- Checkout: **COD built** — address, pincode quote, OTP verification, idempotent order, stock lock (`D-065`/`D-071`); Razorpay next
+- Checkout: **paused until Razorpay** — COD removed entirely (`D-109`); cart/quote logic retained; Razorpay next
 - Admin: **orders, products/inventory, collections, categories, size guides, settings built** — dashboard, order flow, product/variant/stock editor, collection editor (hero/schedule/archive), category editor with SEO/sort/archive guard, size-guide grid editor, settings hub with audit/restore and announcement auto-expiry (`D-067`/`D-072`/`D-105`-`D-108`); storefront navigation reads the same categories/collections; coupons and content next
 - Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
 - Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)

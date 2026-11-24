@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { buttonVariants } from "@/components/ui/button";
 import { CatalogFilters } from "@/features/catalog/components/catalog-filters";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
@@ -78,7 +79,8 @@ export default async function CategoryPage({
         ]}
       />
 
-      <div className="mt-5 max-w-2xl space-y-2">
+      <div className="mt-5 max-w-2xl space-y-3">
+        <ChapterLabel label="Shop" />
         <h1 className="font-display text-h1 text-ink">{category.name}</h1>
         {category.description ? <p className="text-muted">{category.description}</p> : null}
         <p className="text-xs tracking-wide text-muted uppercase">{products.length} pieces</p>
@@ -86,11 +88,11 @@ export default async function CategoryPage({
 
       <CatalogFilters categorySlug={category.slug} sort={sort} price={price} />
 
-      <div className="mt-8">
+      <div className="mt-6">
         <ProductGrid products={products} />
       </div>
 
-      <div className="mt-12 flex justify-center">
+      <div className="mt-8 flex justify-center">
         <Link href="/collections" className={buttonVariants({ variant: "ghost" })}>
           Browse collections
         </Link>

@@ -63,7 +63,7 @@ Non-negotiables for code quality. Enforced by ESLint/Prettier/TypeScript in CI.
 ## Git workflow
 
 - **Branching:** `main` (deployable) ← short-lived branches `feat/…`, `fix/…`, `chore/…`.
-- **Commits:** Conventional Commits (`feat: add variant selector`, `fix: cod pincode check`).
+- **Commits:** Conventional Commits (`feat: add variant selector`, `fix: search empty state`).
 - **PRs:** small, linked to a requirement/decision ID; require green CI + 1 review (self-review checklist if solo).
 - **Never commit** secrets, `.env.local`, or build artefacts (`.gitignore` from Phase 1).
 

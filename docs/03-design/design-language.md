@@ -66,6 +66,9 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - Container max **1280px**; gutters **16 / 24 / 32** (mobile / tablet / desktop).
 - Breakpoints: `sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536`.
 - **Editorial & airy** (`D-046`): generous whitespace, larger imagery, fewer items per row.
+- **Commerce density** (`D-115`): whitespace must serve product discovery. After the hero, the next
+  content/products should be reachable with one small scroll; no empty bands or oversized section
+  paddings/gaps. Imagery is content; blank height is not.
 - PLP grid **2 → 3 → 4** columns; PDP two-column desktop, stacked mobile with **sticky add-to-cart**.
 
 ## 5. Shape & elevation
@@ -78,7 +81,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - Jewellery: **macro detail**, colour-accurate, consistent warm-neutral backgrounds.
 - **Jewellery:** macro detail and on-model/scale shots; bridal sets: flat-lay compositions
   (`D-088`). No outfit photography (`D-103`).
-- Aspect ratios: product **4:5**, hero **16:9 / 3:2**; hover/pinch **zoom**.
+- Aspect ratios: product **cards 1:1**, PDP/gallery **4:5**, hero **16:9 / 3:2**; hover/pinch **zoom**.
 - Every image has meaningful **alt text**; add "screen colours may vary" disclaimer.
 
 ## 7. Iconography
@@ -95,9 +98,13 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 
 ## 9. Component language
 
-- **Buttons:** primary = filled red; secondary = outline; ghost = text. Visible focus ring.
+- **Buttons:** primary = filled red; **brand** = solid olive (product-card primary CTA); secondary = outline; ghost = text. Visible focus ring.
+- **Editorial labels:** a tracked uppercase label followed by a short brass rule on the same line;
+  Home numbers its chapters, other pages use labels without numbers (`D-116`).
 - **Inputs:** label above, hint/error below, 44px touch targets, clear focus state.
-- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`, `SOLD OUT`); product names in **Inter medium**. A quiet action rail below the price carries **add to cart / choose options**, **quick view**, and a wishlist heart on the image (`D-101`).
+- **Product cards:** image-led, minimal chrome, subtle hover zoom, restrained badges (`NEW`,
+  `SOLD OUT`); one-line Inter-medium product names; solid olive add/choose CTA + outlined quick
+  view; wishlist is a small circle on the image (`D-101`/`D-117`/`D-118`).
 - **Modals/drawers:** focus-trapped, ESC/close, scroll lock.
 - **Mobile:** sticky add-to-cart on PDP; filters in a drawer.
 

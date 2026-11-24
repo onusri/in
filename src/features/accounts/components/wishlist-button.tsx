@@ -70,16 +70,18 @@ export function WishlistButton({
           title={label}
           disabled={isPending}
           onClick={toggle}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface/90 text-ink shadow-sm backdrop-blur transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-60"
+          className="group inline-flex size-11 items-center justify-center rounded-full text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-60"
         >
-          {isPending ? (
-            <Loader2 className="size-5 animate-spin" aria-hidden="true" />
-          ) : (
-            <Heart
-              className={wishlisted ? "size-5 fill-accent text-accent" : "size-5"}
-              aria-hidden="true"
-            />
-          )}
+          <span className="flex size-9 items-center justify-center rounded-full border border-border/80 bg-surface/95 shadow-sm backdrop-blur transition-[background-color,transform] duration-150 group-hover:bg-surface-hover group-active:scale-95">
+            {isPending ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Heart
+                className={wishlisted ? "size-4 fill-accent text-accent" : "size-4"}
+                aria-hidden="true"
+              />
+            )}
+          </span>
         </button>
         {error ? (
           <p className="sr-only" role="alert">

@@ -33,7 +33,7 @@ compliance.
 | `add_to_wishlist` | Wishlist toggle | item_id |
 | `begin_checkout` | Checkout started | value, items[] |
 | `add_shipping_info` | Shipping chosen | shipping_tier |
-| `add_payment_info` | Payment method chosen | payment_type (razorpay/cod) |
+| `add_payment_info` | Payment method chosen | payment_type (razorpay) |
 | `purchase` | Order confirmed | transaction_id, value, tax, shipping, items[] |
 | `refund` | Refund processed | transaction_id, value |
 | `search` | Site search used | search_term |
@@ -47,7 +47,7 @@ Rules:
 ## Key KPIs / dashboard
 
 - Traffic → PDP views → add-to-cart rate → checkout starts → purchase (conversion).
-- AOV (average order value), COD vs prepaid split.
+- AOV (average order value), online payment success rate.
 - Cart abandonment, payment failure rate.
 - Custom-design submissions per week.
 - Core Web Vitals (p75 mobile).

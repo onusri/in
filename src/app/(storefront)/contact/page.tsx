@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { brand } from "@/lib/brand";
+import { ChapterLabel } from "@/components/common/chapter-label";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <div className="max-w-2xl space-y-3">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Contact</p>
+        <ChapterLabel label="Contact" />
         <h1 className="font-display text-h1 text-ink">Talk to Onusri.</h1>
         <p className="text-muted">
           Questions about a piece, a bridal set, or a bespoke idea? Call or message us. We are in
@@ -22,7 +23,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <ContactCard icon={<Phone className="size-5" aria-hidden="true" />} title="Call us">
           <div className="space-y-1">
             {brand.phones.map((phone) => (

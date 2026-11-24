@@ -11,8 +11,8 @@
 ## 1. Project summary
 
 Design and build a custom, mobile-first e-commerce website for ONUSRI Axomiya Gohona to sell
-Assamese jewellery in Assam and the Northeast at launch, including a customer storefront, Razorpay +
-COD checkout, customer accounts, and an admin back-office.
+Assamese jewellery across India, including a customer storefront, Razorpay checkout, customer
+accounts, and an admin back-office.
 
 ## 2. Deliverables
 
@@ -20,9 +20,9 @@ COD checkout, customer accounts, and an admin back-office.
 - Home page with lookbook/collection highlights
 - Category and collection listing pages with filters and sorting
 - Product pages: photo gallery with zoom, variants (size/length/metal/stone), size guides, reviews (optional), delivery estimate
-- Cart and checkout (guest or account), address with pincode, Assam/Northeast serviceability,
+- Cart and checkout (guest or account), address with pincode, pan-India serviceability,
   shipping options
-- Razorpay (UPI/cards/netbanking) and Cash on Delivery
+- Razorpay (UPI/cards/netbanking)
 - Launch promotion banner for the wedding-season offer
 - Order confirmation page, confirmation email, GST invoice
 - Customer accounts: order history, tracking, wishlist, addresses
@@ -39,7 +39,7 @@ COD checkout, customer accounts, and an admin back-office.
 - Categories, collections, size guides, coupons
 - Blog & lookbook management
 - Custom-design request inbox
-- Basic settings (store info, GST, shipping, COD)
+- Basic settings (store info, GST, shipping, payments)
 
 ### C. Operations
 - Deployment to production, domain setup
@@ -52,7 +52,7 @@ COD checkout, customer accounts, and an admin back-office.
 |---|---|---|---|
 | M0 | Kickoff | Scope signed; brand assets received | 40% |
 | M1–M2 | Foundation & Catalogue | Preview store with browsable products | — |
-| M3 | Commerce core | Shopping + Razorpay/COD working | 30% |
+| M3 | Commerce core | Shopping + Razorpay working | 30% |
 | M4–M5 | Accounts, Admin, Content | Full admin + content live on staging | — |
 | M6 | Launch | Live on your domain; training done | 30% |
 
@@ -60,7 +60,7 @@ COD checkout, customer accounts, and an admin back-office.
 
 - Provide brand assets, product data, and photography on schedule (see `content-checklist.md`).
 - Complete Razorpay KYC and provide account access early.
-- Provide GST details, shipping rates, COD pincodes, and returns policy.
+- Provide GST details, shipping rates, and returns policy.
 - Review and approve milestones within 3 business days.
 - Own and pay for third-party accounts (hosting, database, images, email, SMS) — the developer sets them up.
 

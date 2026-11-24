@@ -1,5 +1,3 @@
-export type PaymentMethodOption = "COD" | "RAZORPAY";
-
 /** GST is included in displayed prices; this extracts the included tax. */
 export function calculateIncludedTaxPaise(subtotalPaise: number, ratePct: number): number {
   if (subtotalPaise <= 0 || ratePct <= 0) return 0;
@@ -16,31 +14,6 @@ export function calculateShippingPaise(
   return ratePaise;
 }
 
-export function calculateCodFeePaise(
-  method: PaymentMethodOption,
-  feePaise: number,
-): number {
-  return method === "COD" ? feePaise : 0;
-}
-
-export function calculateOrderTotalPaise(
-  subtotalPaise: number,
-  shippingPaise: number,
-  codFeePaise: number,
-): number {
-  return subtotalPaise + shippingPaise + codFeePaise;
-}
-
-export function isCodOrderWithinCapPaise({
-  subtotalPaise,
-  shippingPaise,
-  feePaise,
-  capPaise,
-}: {
-  subtotalPaise: number;
-  shippingPaise: number;
-  feePaise: number;
-  capPaise: number;
-}): boolean {
-  return subtotalPaise + shippingPaise + feePaise <= capPaise;
+export function calculateOrderTotalPaise(subtotalPaise: number, shippingPaise: number): number {
+  return subtotalPaise + shippingPaise;
 }

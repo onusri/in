@@ -20,18 +20,11 @@ External services and how they connect. Each integration is isolated behind an a
   interface; Cashfree can be added later without changing checkout.
 - **Failure handling:** if webhook missed, reconciliation job checks pending orders against Razorpay.
 
-## Cash on Delivery (in-house)
-
-- Serviceability from pincode allowlist (`config/shipping.ts`), restricted to **Assam + Northeast**
-  at launch (`D-086`).
-- **₹10,000 cap + OTP confirmation**; prepay above cap; block repeat cancellers (`D-024`).
-- No third-party dependency; integrates with order status machine.
-
 ## Shipping provider — Shiprocket (`D-025`)
 
-- **Shiprocket** aggregator: provider supports pan-India, but checkout is restricted to
-  **Assam + Northeast** at launch (`D-086`). COD remittance and tracking API; manual AWB entry
-  remains a fallback.
+- **Shiprocket** aggregator with **pan-India** serviceability (`D-110`); standard rates: free above
+  ₹1,999, ₹99 flat below.
+- Tracking API + webhooks; manual AWB entry remains a fallback. No COD remittance (`D-109`).
 - Adapter interface: `createShipment(order)`, `getTracking(awb)`, `cancelShipment(awb)`.
 - Rate calculation: client-supplied zone table (`config/shipping.ts`) or provider rates.
 

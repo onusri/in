@@ -89,12 +89,9 @@ export function SettingsForm({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [confirmCod, setConfirmCod] = useState(false);
   const [isSaving, startSaving] = useTransition();
   const summaryRef = useRef<HTMLDivElement>(null);
 
-  const codField = allFields.find((field) => field.key === "cod.enabled");
-  const codWasEnabled = codField?.value === true;
   const errorEntries = Object.entries(errors);
   const hasErrors = errorEntries.length > 0 || Boolean(formError);
 
@@ -142,16 +139,6 @@ export function SettingsForm({
       return;
     }
 
-    if (codWasEnabled && values["cod.enabled"] === false) {
-      setConfirmCod(true);
-      return;
-    }
-
-    submit();
-  }
-
-  function confirmCodDisable() {
-    setConfirmCod(false);
     submit();
   }
 
@@ -307,26 +294,6 @@ export function SettingsForm({
           </CardContent>
         </Card>
       ))}
-
-      {confirmCod ? (
-        <div
-          role="alertdialog"
-          aria-label="Disable Cash on Delivery"
-          className="space-y-3 rounded-md border border-danger/40 bg-danger/10 p-4"
-        >
-          <p className="text-sm text-danger">
-            Disabling Cash on Delivery removes it from checkout. Orders will need to prepay.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="danger" onClick={confirmCodDisable} isLoading={isSaving}>
-              Yes, disable COD
-            </Button>
-            <Button type="button" variant="secondary" onClick={() => setConfirmCod(false)}>
-              Cancel
-            </Button>
-          </div>
-        </div>
-      ) : null}
 
       <div className="flex justify-end">
         <Button type="submit" isLoading={isSaving}>

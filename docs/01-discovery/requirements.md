@@ -38,7 +38,7 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 | FR-CHK-04 | Guest checkout allowed | Must | PROPOSED |
 | FR-CHK-05 | Address entry with pincode validation | Must | CONFIRMED |
 | FR-CHK-06 | Razorpay payment (UPI/cards/netbanking) | Must | CONFIRMED |
-| FR-CHK-07 | Cash on Delivery with serviceability check, ₹10,000 cap, and OTP confirmation | Must | CONFIRMED |
+| FR-CHK-07 | Cash on Delivery | Must | DROPPED (`D-109`) |
 | FR-CHK-08 | Order confirmation page + email | Must | CONFIRMED |
 | FR-CHK-09 | GST-compliant invoice generation | Must | CONFIRMED |
 | FR-CHK-10 | Abandoned-cart recovery email | Could | PROPOSED |
@@ -67,7 +67,7 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 | FR-ADM-07 | View custom-design requests | Must | CONFIRMED |
 | FR-ADM-08 | Role-based access (owner vs staff), enforced server-side | Must | CONFIRMED |
 | FR-ADM-09 | Sales dashboard / basic reports | Could | PROPOSED |
-| FR-ADM-10 | Manage store configuration (tax, shipping, COD, payments, content, SEO, feature flags) with code defaults | Must | CONFIRMED |
+| FR-ADM-10 | Manage store configuration (tax, shipping, payments, content, SEO, feature flags) with code defaults | Must | CONFIRMED |
 | FR-ADM-11 | Audit log for settings/content changes (who/what/when, before→after) | Must | CONFIRMED |
 
 ### Content & custom design (`FR-CNT`)
@@ -103,7 +103,7 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 - Single currency (INR) for v1 — **confirmed** (`D-020`, Q-002); international deferred to v2.
 - English-only storefront for v1 — **confirmed** (`D-021`, Q-005); i18n deferred.
 - Product range is **Assamese jewellery only** — **confirmed** (`D-085`, refined by `D-103`).
-- Launch shipping is **Assam + Northeast only** — **confirmed** (`D-086`).
+- Launch shipping is **pan-India** — **confirmed** (`D-110`); COD is dropped (`D-109`).
 - Client supplies all product photography and copy; placeholders stay until photos arrive (`D-088`).
 - No public business email; enquiries use the contact form, phone, or Facebook (`D-088`).
 - Razorpay account and KYC completed by client.

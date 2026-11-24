@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Shipping, COD & Returns FAQ",
+  title: "Shipping, Payment & Returns FAQ",
   description:
-    "Answers on Onusri delivery across Assam and the Northeast, Cash on Delivery, made-to-order timelines, returns, sizing, and jewellery care.",
+    "Answers on Onusri delivery across India, online payment, made-to-order timelines, returns, sizing, and jewellery care.",
   alternates: { canonical: "/faq" },
 };
 
@@ -15,11 +16,12 @@ const faqs = [
   {
     question: "Where do you deliver?",
     answer:
-      "At launch, across Assam and the Northeast. Enter your pincode at checkout to confirm serviceability.",
+      "Across India. Enter your pincode at checkout to confirm serviceability.",
   },
   {
-    question: "Is Cash on Delivery available?",
-    answer: "Yes, up to ₹10,000. We verify COD orders with a one-time code on your phone.",
+    question: "How can I pay?",
+    answer:
+      "Online payment by UPI, cards, or netbanking through Razorpay. Checkout is paused while we finish enabling online payments.",
   },
   {
     question: "How long does delivery take?",
@@ -56,17 +58,17 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="space-y-3">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">FAQ</p>
+        <ChapterLabel label="FAQ" />
         <h1 className="font-display text-h1 text-ink">Questions, answered.</h1>
         <p className="text-muted">
-          Delivery, COD, sizing, returns, and care. If your question is not here, call or WhatsApp
-          us.
+          Delivery, payment, sizing, returns, and care. If your question is not here, call or
+          WhatsApp us.
         </p>
       </div>
 
-      <div className="mt-8 divide-y divide-border border-y border-border">
+      <div className="mt-6 divide-y divide-border border-y border-border">
         {faqs.map((faq) => (
           <details key={faq.question} id={faq.id} className="group scroll-mt-28 py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:content-none">
@@ -78,7 +80,7 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div className="mt-8 rounded-lg border border-border bg-surface p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
           <p className="text-xs tracking-widest text-muted uppercase">Still need help?</p>
           <p className="mt-2 text-ink">

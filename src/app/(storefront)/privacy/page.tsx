@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Name, phone number, email address, and delivery address.</li>
           <li>Order details, including the pieces, sizes, and amounts.</li>
-          <li>OTP verification status for sign-in and Cash on Delivery.</li>
+          <li>OTP verification status for sign-in.</li>
           <li>
             Email address, if you subscribe to our newsletter, with the time you gave consent.
           </li>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
 
       <PolicySection title="How we use it">
         <p>
-          We use your information to fulfil orders, verify COD requests, arrange delivery, answer
+          We use your information to fulfil orders, process online payments, arrange delivery, answer
           questions, prevent fraud, and keep required business records. If you subscribe, we use
           your email to send occasional Onusri updates. We do not sell your data.
         </p>
@@ -41,8 +41,7 @@ export default function PrivacyPage() {
       <PolicySection title="Payments">
         <p>
           Online payments are processed by Razorpay on their hosted checkout. Card and UPI details
-          are entered with Razorpay, not on Onusri servers. Cash on Delivery orders are verified by
-          OTP and paid at delivery.
+          are entered with Razorpay, not on Onusri servers.
         </p>
       </PolicySection>
 

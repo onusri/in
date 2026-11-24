@@ -18,7 +18,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | C-02 | Domain — **none yet** (`D-022`): choose/register a domain, then DNS control; developer assists. Needed for final canonical/sitemap URLs | Before M6 | Yes |
 | C-03 | Account ownership — **decided**: client owns Vercel/Neon/ImageKit/ZeptoMail/Razorpay/SMS; developer has delegated access (`D-015`) | M1 | No |
 | C-04 | GSTIN + registered business details for invoices | M3 | Yes |
-| C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — production COD OTP** (dev OTP works locally) |
+| C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — auth OTP** (COD OTP removed, `D-109`) |
 | C-06 | Email domain DNS (SPF/DKIM/DMARC) for transactional mail | M1 | No |
 | C-21 | **Zoho Mail** mailbox (support@/orders@) + **ZeptoMail** account (`D-036`) | M1 | No |
 
@@ -38,10 +38,10 @@ Items marked **[BLOCKING]** stop progress or launch.
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
 | C-13 | GST rate + HSN table per category (CA-provided; approach fixed `D-017`) | M3 | Yes |
-| C-14 | Shipping — **decided** (`D-086`): **Assam + Northeast only** at launch; Shiprocket (`D-025`); pincode/state list needed | M3 | Yes |
-| C-15 | COD — **decided** (`D-024`): OTP + ₹10,000 cap + prepay above cap; Assam/Northeast pincode list to confirm (`D-086`) | M3 | No |
+| C-14 | Shipping — **decided** (`D-110`): **pan-India**; Shiprocket (`D-025`); standard rates; no regional pincode list | M3 | Yes |
+| C-15 | COD — **DROPPED** (`D-109`): no COD, no cap/OTP; Razorpay-only checkout (paused until live) | — | No |
 | C-16 | Returns — **decided** (`D-023`): 7-day returns, size exchange, bespoke non-returnable, customer pays unless defective | M3 | No |
-| C-17 | **Shiprocket** account + COD remittance setup (`D-025`) | M3 | Yes |
+| C-17 | **Shiprocket** account + pan-India pickup setup (`D-025`) | M3 | Yes |
 | C-22 | Launch promotion — confirm the selected bridal pieces for the 10% off and any creative/reference for the banner (`D-087`); dates through 27 Nov 2026 | M2 | No |
 
 ## Brand & legal

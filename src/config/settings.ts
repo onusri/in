@@ -9,7 +9,6 @@ export type SettingGroup =
   | "store"
   | "tax"
   | "shipping"
-  | "cod"
   | "payments"
   | "commerce"
   | "content"
@@ -121,26 +120,6 @@ export const settingDefinitions = {
     defaultValue: 9900,
     label: "Flat shipping rate (₹)",
     description: "Charged below the free-shipping threshold.",
-    permission: "owner",
-    isPublic: true,
-  }),
-  "cod.enabled": define({
-    key: "cod.enabled",
-    group: "cod",
-    schema: z.boolean(),
-    defaultValue: true,
-    label: "Cash on Delivery enabled",
-    description: "Assam and the Northeast only. Disabling removes COD at checkout.",
-    permission: "owner",
-    isPublic: true,
-  }),
-  "cod.capPaise": define({
-    key: "cod.capPaise",
-    group: "cod",
-    schema: z.number().int().nonnegative(),
-    defaultValue: 1000000,
-    label: "COD order cap (₹)",
-    description: "Orders above this total must prepay.",
     permission: "owner",
     isPublic: true,
   }),

@@ -24,7 +24,7 @@ export function TopBar({ signedIn, announcement }: { signedIn: boolean; announce
         </nav>
 
         <p className="hidden max-w-md text-center text-on-brand/70 md:block">
-          {announcement || "Designed in Duliajan, Assam. Delivery across Assam and the Northeast."}
+          {announcement || "Designed in Duliajan, Assam. Delivery across India."}
         </p>
 
         <nav aria-label="Account and support" className="flex h-full items-stretch gap-0">

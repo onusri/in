@@ -40,8 +40,7 @@ Every choice has a one-line rationale and the main alternative considered.
 |---|---|---|---|
 | Auth | **Auth.js (NextAuth) — credentials via phone/email OTP** | Flexible providers, session management | Custom JWT, Clerk, Supabase Auth |
 | OTP delivery | **MSG91 or Twilio** (provider TBD `Q-012`) | India SMS deliverability | — |
-| Payments | **Razorpay** (hosted checkout + webhooks) | UPI/cards/netbanking, India-native, keeps PCI scope low | Stripe (not India-first), PayU |
-| COD | **In-house** (pincode serviceability rules) | Full control, no vendor | Courier COD services |
+| Payments | **Razorpay** (hosted checkout + webhooks) | UPI/cards/netbanking, India-native, keeps PCI scope low; COD removed (`D-109`) | Stripe (not India-first), PayU |
 
 ## Media, email, comms
 

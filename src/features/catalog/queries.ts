@@ -15,6 +15,7 @@ export type ProductCardData = {
   imageAlt: string;
   categoryName: string;
   isMadeToOrder: boolean;
+  isNew: boolean;
   inStock: boolean;
   variants: ProductVariantData[];
 };
@@ -68,6 +69,8 @@ export const productCardInclude = {
 
 type ProductCardRecord = Prisma.ProductGetPayload<{ include: typeof productCardInclude }>;
 
+const NEW_ARRIVAL_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+
 type VariantRecord = {
   id: string;
   sku: string;
@@ -113,6 +116,7 @@ export function toProductCardData(product: ProductCardRecord): ProductCardData {
     imageAlt: image?.alt ?? product.title,
     categoryName: product.category.name,
     isMadeToOrder: product.isMadeToOrder,
+    isNew: Date.now() - product.createdAt.getTime() <= NEW_ARRIVAL_WINDOW_MS,
     inStock,
     variants: product.variants.map(toVariantData),
   };

@@ -108,13 +108,13 @@ Every interactive component must define: **default · hover · focus-visible · 
 
 | Component | Key states / notes |
 |---|---|
-| Button (primary/secondary/ghost/danger) | sizes sm/md/lg; icon support; loading spinner; full-width mobile CTA |
+| Button (primary/brand/secondary/ghost/danger) | sizes sm/md/lg; icon support; loading spinner; full-width mobile CTA; `brand` = solid olive for product-card primary CTAs (`D-118`) |
 | Link | inline, with focus ring |
 | Input / Textarea / Select | label, hint, error, disabled, required |
 | Checkbox / Radio / Switch | keyboard, indeterminate (checkbox) |
 | Quantity stepper | min/max, disabled at bounds |
 | Badge / Tag | variants: new, sold-out, sale |
-| Card (product) | image, title, price, wishlist toggle, sold-out overlay, hover zoom; always-visible quick-action rail (add to cart / choose options, quick view) and one shared quick-view modal (`D-101`) |
+| Card (product) | 1:1 image, one-line truncated title (full name in quick view/PDP), price + small struck original/discount, refined badges, 36px wishlist visual in a 44px target, hover zoom; solid olive primary CTA + outlined square quick view (`D-101`/`D-117`/`D-118`) |
 | Gallery / lightbox | swipe (mobile), thumbnails, zoom, video (optional) |
 | Variant selector | swatch + text, disabled/out-of-stock per option |
 | Accordion | PDP details (details/care/shipping) |
@@ -141,7 +141,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 - **Jewellery sizing:** show the size/length guide link next to the selector; show model/scale
   reference if available. No apparel size charts (`D-103`).
 - **Stock:** `Sold out` badge + disabled add-to-cart; low-stock hint ("Only 2 left") optional.
-- **Trust:** surface delivery estimate, COD availability, returns link near the buy CTA.
+- **Trust:** surface delivery estimate, secure-payment signals, returns link near the buy CTA.
 - **Custom design:** emphasise the human follow-up and expected response time.
 
 ---

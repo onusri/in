@@ -1,4 +1,4 @@
-import { OrderStatus, PaymentStatus, ShipmentStatus } from "@prisma/client";
+import { OrderStatus, ShipmentStatus } from "@prisma/client";
 
 import { getDb } from "@/lib/db";
 
@@ -93,13 +93,6 @@ export async function advanceOrder(
           await tx.shipment.update({
             where: { orderId: order.id },
             data: { status: ShipmentStatus.DELIVERED, deliveredAt: new Date() },
-          });
-        }
-
-        if (order.payment?.method === "COD") {
-          await tx.payment.update({
-            where: { orderId: order.id },
-            data: { status: PaymentStatus.PAID },
           });
         }
       }

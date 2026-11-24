@@ -8,14 +8,14 @@ Review weekly; update status.
 
 | ID | Risk | L | I | Mitigation | Owner | Status |
 |---|---|---|---|---|---|---|
-| R-001 | Launch inputs (GST/HSN table, pincodes, photography, SKU data) still pending | M | H | Client checklist (`C-08`–`C-14`); placeholders meanwhile; flag launch blockers early | Dev + Client | Reduced — brand/taxonomy/shipping answered (`D-084`–`D-088`) |
+| R-001 | Launch inputs (GST/HSN table, Shiprocket serviceability, photography, SKU data) still pending | M | H | Client checklist (`C-08`–`C-14`); placeholders meanwhile; flag launch blockers early | Dev + Client | Reduced — brand/taxonomy/shipping answered (`D-084`–`D-088`) |
 | R-002 | Product photography/brand assets delayed → design + launch slip | H | H | Agree deadline; design with placeholders; make launch conditional on assets | Client | Open |
 | R-003 | Razorpay KYC/activation delay | M | H | Client starts KYC at M0; build on test keys; don't block dev | Client | Open |
-| R-004 | COD fraud / high returns | M | M | Pincode allowlist, value cap, OTP confirmation, prepay high-value | Client + Dev | Open |
+| R-004 | COD fraud / high returns | M | M | Retired — COD removed (`D-109`) | — | Closed |
 | R-005 | Price/tax bugs (GST, rounding) | M | H | Server-authoritative totals, unit tests, invoice review with client CA | Dev | Open |
 | R-006 | Scope creep (Should/Could pulled into v1) | H | M | Signed scope; change-request process; log every change | Dev + Client | Open |
 | R-007 | Payment webhook missed → order stuck | M | H | Reconciliation job + alerts; authoritative webhook + status machine | Dev | Open |
-| R-008 | Overselling on stock | M | M | Transactional decrement; low-stock alerts; COD policy | Dev | Open |
+| R-008 | Overselling on stock | M | M | Transactional decrement; low-stock alerts | Dev | Open |
 | R-009 | Performance regressions (heavy images/3rd-party tags) | M | M | Perf budgets in CI; image pipeline; lazy third-parties | Dev | Open |
 | R-010 | Legal/compliance gaps (privacy, returns, GST invoice) | M | M | Provide templates; client/CA approval; go-live checklist | Client | Open |
 | R-011 | Single-developer bus factor | M | H | Documented decisions + runbook + handover docs; client owns accounts | Dev | Open |

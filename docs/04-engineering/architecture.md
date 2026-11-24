@@ -56,7 +56,7 @@ their category tags.
 catalog     products, variants, categories, collections, size guides
 cart        cart state (cookie/localStorage + server merge)
 checkout    address, shipping rules, tax, order creation
-payments    provider adapter (Razorpay v1), webhook, refunds, COD
+payments    provider adapter (Razorpay v1), webhook, refunds
 orders      lifecycle, status transitions, invoices
 accounts    auth, profile, addresses, wishlist
 content     blog, lookbook, design requests
@@ -83,10 +83,9 @@ structured config tables, cached and revalidated on save. All domains read confi
 4. Razorpay redirects back → server **verifies signature** → mark `PAID` → decrement stock → confirmation.
 5. **Webhook** (`payment.captured`/`payment.failed`) is the authoritative fallback; idempotent by event/order id.
 
-### COD
-1. Server validates COD serviceability + value cap (`Q-010`).
-2. Create `Order` in `CONFIRMED` (COD), reservation/stock decrement policy decided at fulfilment.
-3. Confirmation without payment.
+### Checkout status (paused)
+Checkout is paused until Razorpay is integrated (`D-109`): the page shows an online-payment notice
+and blocks order placement. There is no COD or offline payment path.
 
 ### Order status machine
 `PENDING → CONFIRMED → PACKED → SHIPPED → DELIVERED` (+ `CANCELLED`, `RETURNED`, `REFUNDED`).

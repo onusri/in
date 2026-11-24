@@ -5,7 +5,7 @@
 - **Decision ID:** D-001, D-007, D-008, D-030
 - **Deciders:** Developer; client selected the stack
 - **Supersedes:** —
-- **Partly superseded by:** `D-035` (media CDN: ImageKit replaces Cloudinary); `D-036` (email: Zoho ZeptoMail replaces Resend)
+- **Partly superseded by:** `D-035` (media CDN: ImageKit replaces Cloudinary); `D-036` (email: Zoho ZeptoMail replaces Resend); `D-109` (payments: COD removed, Razorpay-only, checkout paused)
 
 ## Context
 
@@ -31,6 +31,9 @@ product pages, Razorpay + COD checkout, customer accounts, and an admin back-off
 Build a **single full-stack Next.js (App Router, TypeScript)** application with **PostgreSQL + Prisma**,
 deployed on **Vercel + Neon**, using **Auth.js, Razorpay, Cloudinary, Resend**. Monolith, modular by
 domain. No separate backend service, no Redis/CMS in v1.
+
+> **Update (2026-11-23):** COD was removed (`D-109`); payments are Razorpay-only and checkout is
+> paused until Razorpay is integrated. Media/email substitutions are recorded above.
 
 ## Rationale
 

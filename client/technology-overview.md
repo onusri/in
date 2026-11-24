@@ -20,7 +20,7 @@ over. It is one codebase (not a patchwork), and **you own it** — there is no p
 | Service | What it does | What you need to do | Typical cost |
 |---|---|---|---|
 | **Razorpay** | Online payments — UPI, cards, netbanking, refunds | Create an account, complete KYC, grant access | ~2% per transaction |
-| **Shiprocket** | Shipping, Cash on Delivery, tracking | Create an account; link bank for COD remittance | Per shipment |
+| **Shiprocket** | Shipping and tracking | Create an account; pan-India pickup | Per shipment |
 | **MSG91** | OTP login and SMS updates | Create an account; complete DLT registration | Per SMS |
 | **Zoho Mail** | Business inbox (`support@` / `orders@`) you can read and reply to | Create on your domain | Free/low |
 | **ZeptoMail** | Automated order/account emails | Verify your domain (we guide you) | Pay-as-you-go |
