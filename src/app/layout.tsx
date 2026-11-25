@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { brandSeo } from "@/lib/brand";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site";
+import { ToastProvider } from "@/components/ui/toast";
 
 import "./globals.css";
 
@@ -32,7 +33,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body className="min-h-dvh bg-bg font-body text-ink antialiased">{children}</body>
+      <body className="min-h-dvh bg-bg font-body text-ink antialiased">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

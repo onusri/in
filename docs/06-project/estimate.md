@@ -53,7 +53,8 @@
 | Neon Postgres | usage-based, ~₹0–2,000/mo |
 | ImageKit | ~₹0–2,000/mo |
 | ZeptoMail email | ~₹0–1,500/mo |
-| Domain | ~₹1,000/yr |
+| Domain | ~₹1,100/yr (₹899 + 18% GST renewal) |
+| Firebase Cloud Messaging (browser push, v1.1) | free (Spark; client-owned project) |
 | SMS/OTP | per-message |
 | Razorpay | ~2% per transaction |
 

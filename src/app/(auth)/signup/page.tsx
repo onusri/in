@@ -7,6 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function SignUpPage() {
-  // OTP-first: sign-up and sign-in share one flow.
-  redirect("/login");
+  redirect("/register");
 }

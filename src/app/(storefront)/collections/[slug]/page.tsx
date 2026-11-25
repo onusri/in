@@ -57,7 +57,6 @@ export default async function CollectionPage({
         initialQuery={query}
         basePath={`/collections/${collection.slug}`}
         title={collection.name}
-        label="Collection"
         hiddenGroups={["collections"]}
       />
     </div>

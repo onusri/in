@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { requireCustomer } from "@/features/accounts/auth";
 import { getCustomerOrder } from "@/features/accounts/queries";
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 export const metadata: Metadata = {
   title: "Order details",
@@ -74,6 +75,9 @@ export default async function AccountOrderPage({
                         alt={item.title}
                         fill
                         sizes="64px"
+                        loading="lazy"
+                        placeholder="blur"
+                        blurDataURL={IMAGE_BLUR_PLACEHOLDER}
                         className="object-cover"
                       />
                     ) : null}
@@ -164,6 +168,22 @@ export default async function AccountOrderPage({
             <p className="mt-2">{order.paymentMethod}</p>
             <p className="text-muted">Status: {order.payment?.status ?? "—"}</p>
           </div>
+
+          {order.status === "DELIVERED" ? (
+            <div className="space-y-3 rounded-lg border border-brand/30 bg-brass-soft/20 p-5">
+              <h3 className="font-display text-lg text-ink">Returns &amp; exchanges</h3>
+              <p className="text-sm text-muted">
+                Unworn ready-to-ship pieces can be returned within 7 days of delivery.
+                Tell us the order number and we will confirm the next steps.
+              </p>
+              <Link
+                href="/account/returns"
+                className={buttonVariants({ variant: "secondary", size: "sm" })}
+              >
+                Start a return or exchange
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

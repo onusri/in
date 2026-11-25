@@ -8,9 +8,17 @@ import { z } from "zod";
 
 import { getDb } from "@/lib/db";
 
-import { CART_COOKIE } from "./queries";
+import { CART_COOKIE, getCart, type CartData } from "./queries";
 
 type ActionResult = { ok: true; itemCount: number } | { ok: false; error: string };
+
+/**
+ * Read-only bag fetch for the cart drawer (`D-137`). `CartData` is a plain
+ * JSON-safe DTO, so it crosses the server/client boundary intact.
+ */
+export async function fetchCart(): Promise<CartData> {
+  return getCart();
+}
 
 const addSchema = z.object({
   variantId: z.string().min(1).max(64),

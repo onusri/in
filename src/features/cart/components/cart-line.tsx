@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 import { removeCartItem, updateCartItem } from "../actions";
 import type { CartLineData } from "../queries";
@@ -56,7 +57,7 @@ export function CartLine({ line }: { line: CartLineData }) {
   return (
     <div className="flex gap-4 border-b border-border py-5">
       <div className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-md bg-brass-soft/20">
-        <Image src={line.imageUrl} alt={line.imageAlt} fill sizes="96px" className="object-cover" />
+        <Image src={line.imageUrl} alt={line.imageAlt} fill sizes="96px" placeholder="blur" blurDataURL={IMAGE_BLUR_PLACEHOLDER} className="object-cover" />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3">

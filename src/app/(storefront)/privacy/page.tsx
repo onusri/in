@@ -55,8 +55,8 @@ export default function PrivacyPage() {
 
       <PolicySection title="Cookies">
         <p>
-          We use cookies for your cart, sign-in session, and security. Analytics cookies are used
-          only when analytics is enabled. You can clear cookies in your browser, but your cart and
+          We use cookies for your bag, sign-in session, and security. Analytics cookies are used
+          only when analytics is enabled. You can clear cookies in your browser, but your bag and
           sign-in may reset.
         </p>
       </PolicySection>

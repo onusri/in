@@ -3,10 +3,10 @@ import { SearchX } from "lucide-react";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { ChapterLabel } from "@/components/common/chapter-label";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ShopCatalogPage } from "@/features/catalog/components/shop/shop-catalog-page";
+import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
 import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
 import { normalizeSearchTerm } from "@/features/catalog/lib/search";
 import { getCategoriesWithCounts, searchProducts } from "@/features/catalog/queries";
@@ -50,12 +50,8 @@ export default async function SearchPage({
   if (query.length < 2) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <ChapterLabel label="Search" />
-            <h1 className="mt-2 font-display text-h2 text-ink">Search the house</h1>
-          </div>
-        </div>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
+        <CatalogTitleBar title="Search the house" count="0 pieces" />
 
         <EmptyState
           title="Search the collection"
@@ -85,13 +81,8 @@ export default async function SearchPage({
   if (products.length === 0) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <ChapterLabel label="Search" />
-            <h1 className="mt-2 font-display text-h2 text-ink">Results for “{query}”</h1>
-          </div>
-          <p className="text-xs tracking-wide text-muted uppercase">0 pieces</p>
-        </div>
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
+        <CatalogTitleBar title={`Results for “${query}”`} count="0 pieces" />
 
         <EmptyState
           icon={<SearchX className="size-5" aria-hidden="true" />}
@@ -122,7 +113,6 @@ export default async function SearchPage({
         basePath="/search"
         preserveParams={{ q: query }}
         title={`Results for “${query}”`}
-        label="Search"
         emptyTitle={`No pieces found for “${query}”`}
         emptyDescription="Try a different search, or clear the filters to see all matches."
       />

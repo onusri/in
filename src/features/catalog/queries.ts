@@ -26,6 +26,13 @@ export type ProductVariantData = {
   pricePaise: number;
   compareAtPricePaise: number | null;
   inStock: boolean;
+  optionValueIds: string[];
+};
+
+export type ProductOptionGroup = {
+  id: string;
+  name: string;
+  values: { id: string; value: string }[];
 };
 
 export type ShopProduct = ProductCardData & {
@@ -61,6 +68,7 @@ export type ProductDetailData = {
   };
   images: { url: string; alt: string }[];
   variants: ProductVariantData[];
+  options: ProductOptionGroup[];
   related: ProductCardData[];
 };
 
@@ -102,7 +110,7 @@ type VariantRecord = {
   pricePaise: number;
   compareAtPricePaise: number | null;
   inventory: { quantity: number; reserved: number } | null;
-  optionValues: { optionValue: { value: string } }[];
+  optionValues: { optionValueId: string; optionValue: { value: string } }[];
 };
 
 function toVariantData(variant: VariantRecord): ProductVariantData {
@@ -119,6 +127,7 @@ function toVariantData(variant: VariantRecord): ProductVariantData {
     pricePaise: variant.pricePaise,
     compareAtPricePaise: variant.compareAtPricePaise,
     inStock: available > 0,
+    optionValueIds: variant.optionValues.map((entry) => entry.optionValueId),
   };
 }
 
@@ -394,6 +403,11 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
   });
 
   const variants: ProductVariantData[] = product.variants.map(toVariantData);
+  const options: ProductOptionGroup[] = product.options.map((option) => ({
+    id: option.id,
+    name: option.name,
+    values: option.values.map((value) => ({ id: value.id, value: value.value })),
+  }));
 
   return {
     id: product.id,
@@ -418,6 +432,7 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
     },
     images: product.images.map((image) => ({ url: image.url, alt: image.alt ?? product.title })),
     variants,
+    options,
     related: related.map(toProductCardData),
   };
 }

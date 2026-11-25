@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { cn } from "@/lib/cn";
+
 import type { ProductCardData } from "../queries";
 import { ProductCard } from "./product-card";
 import { ProductQuickView } from "./product-quick-view";
@@ -9,9 +11,11 @@ import { ProductQuickView } from "./product-quick-view";
 export function ProductGridClient({
   products,
   wishlistedIds,
+  className,
 }: {
   products: ProductCardData[];
   wishlistedIds: string[];
+  className?: string;
 }) {
   const [wishlisted, setWishlisted] = useState(() => new Set(wishlistedIds));
   const [quickView, setQuickView] = useState<{
@@ -30,7 +34,7 @@ export function ProductGridClient({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+      <div className={cn("grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4", className)}>
         {products.map((product) => (
           <ProductCard
             key={product.id}

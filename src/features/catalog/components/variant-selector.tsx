@@ -1,27 +1,54 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { addToCart } from "@/features/cart/actions";
+import { useCartDrawer } from "@/features/cart/components/cart-drawer";
 import { cn } from "@/lib/cn";
 import { formatInr } from "@/lib/money";
 
-import type { ProductVariantData } from "../queries";
+import type { ProductOptionGroup, ProductVariantData } from "../queries";
+import {
+  defaultVariantSelection,
+  findVariantBySelection,
+  isOptionValueAvailable,
+  type VariantSelection,
+} from "../lib/variant-combinations";
 
+/**
+ * PDP buy box (`D-127`): price (with compare-at, discount and GST note),
+ * availability status, grouped variant selectors driven by the real option
+ * data, and the full-width Add to bag action. Works for multi-group products
+ * (Length / Finish / …), single-group products, and legacy variants without
+ * option links. Unavailable combinations are disabled before they can be
+ * picked; the action fails closed when nothing buyable is selected.
+ */
 export function VariantSelector({
   variants,
+  options = [],
   sizeGuideLabel,
+  isMadeToOrder = false,
+  leadTimeDays = null,
 }: {
   variants: ProductVariantData[];
+  options?: ProductOptionGroup[];
   sizeGuideLabel?: string;
+  isMadeToOrder?: boolean;
+  leadTimeDays?: number | null;
 }) {
   const router = useRouter();
-  const firstAvailable = variants.find((variant) => variant.inStock) ?? variants[0];
-  const [selectedId, setSelectedId] = useState(firstAvailable?.id ?? "");
+  const { noteItemCount } = useCartDrawer();
+  const { toast } = useToast();
+  const [selection, setSelection] = useState<VariantSelection>(() =>
+    defaultVariantSelection(options, variants),
+  );
+  const [fallbackId, setFallbackId] = useState(
+    () => (variants.find((variant) => variant.inStock) ?? variants[0])?.id ?? "",
+  );
   const [message, setMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const buyBoxRef = useRef<HTMLDivElement>(null);
@@ -29,7 +56,19 @@ export function VariantSelector({
   const [buyBoxInView, setBuyBoxInView] = useState(false);
   const [inlineInView, setInlineInView] = useState(true);
 
-  const selected = variants.find((variant) => variant.id === selectedId) ?? firstAvailable;
+  const fallbackVariant = variants.find((variant) => variant.id === fallbackId) ?? variants[0];
+  const selected =
+    options.length > 0 ? findVariantBySelection(variants, selection) : fallbackVariant;
+  const selectedLabel =
+    options.length > 0
+      ? options
+          .map((group) => {
+            const value = group.values.find((entry) => entry.id === selection[group.id]);
+            return value?.value;
+          })
+          .filter(Boolean)
+          .join(" / ")
+      : (selected?.label ?? "");
 
   useEffect(() => {
     const buyBox = buyBoxRef.current;
@@ -54,8 +93,19 @@ export function VariantSelector({
     };
   }, []);
 
-  if (!selected) {
+  if (variants.length === 0) {
     return <p className="text-sm text-danger">This piece is currently unavailable.</p>;
+  }
+
+  const buyable = selected?.inStock ?? false;
+  const discount =
+    selected?.compareAtPricePaise && selected.compareAtPricePaise > selected.pricePaise
+      ? Math.round((1 - selected.pricePaise / selected.compareAtPricePaise) * 100)
+      : 0;
+
+  function choose(groupId: string, valueId: string) {
+    setSelection((current) => ({ ...current, [groupId]: valueId }));
+    setMessage(null);
   }
 
   function handleAddToCart() {
@@ -69,16 +119,21 @@ export function VariantSelector({
         if (!result.ok) {
           setMessage(
             result.error === "OUT_OF_STOCK"
-              ? "This size just sold out."
-              : "Could not add to cart. Please try again.",
+              ? "This option just sold out."
+              : "Could not add to bag. Please try again.",
           );
           return;
         }
 
-        setMessage("Added to your cart.");
-        router.refresh();
+        setMessage(null);
+        noteItemCount(result.itemCount);
+        toast({
+          title: "Added to your bag",
+          description: selectedLabel || undefined,
+          action: { label: "View bag", onClick: () => router.push("/cart") },
+        });
       } catch {
-        setMessage("Could not add to cart. Please try again.");
+        setMessage("Could not add to bag. Please try again.");
       }
     });
   }
@@ -87,88 +142,162 @@ export function VariantSelector({
 
   return (
     <div ref={buyBoxRef} className="space-y-4">
-      <div className="flex flex-wrap items-baseline gap-3">
-        <span className="text-price text-ink tabular-nums">{formatInr(selected.pricePaise)}</span>
-        {selected.compareAtPricePaise ? (
-          <span className="text-sm text-muted tabular-nums line-through">
-            {formatInr(selected.compareAtPricePaise)}
-          </span>
-        ) : null}
-        <span className="text-xs text-muted">incl. GST</span>
-      </div>
+      {selected ? (
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-price text-ink tabular-nums">{formatInr(selected.pricePaise)}</span>
+          {selected.compareAtPricePaise ? (
+            <span className="text-sm text-muted tabular-nums line-through">
+              {formatInr(selected.compareAtPricePaise)}
+            </span>
+          ) : null}
+          {discount > 0 ? <Badge variant="sale">-{discount}%</Badge> : null}
+          <span className="text-xs text-muted">incl. GST</span>
+        </div>
+      ) : null}
 
-      <div className="flex flex-wrap items-center gap-2">
-        {variants.map((variant) => (
-          <button
-            key={variant.id}
-            type="button"
-            onClick={() => {
-              setSelectedId(variant.id);
-              setMessage(null);
-            }}
-            disabled={!variant.inStock || isPending}
-            aria-pressed={selected.id === variant.id}
-            className={cn(
-              "min-h-11 rounded-md border px-3 py-2 text-sm transition-colors",
-              selected.id === variant.id
-                ? "border-brand bg-brand text-on-brand"
-                : "border-border bg-surface text-ink hover:border-brand",
-              !variant.inStock && "cursor-not-allowed text-muted line-through opacity-60",
-            )}
-          >
-            {variant.label}
-          </button>
-        ))}
-        {sizeGuideLabel ? (
-          <a href="#size-guide" className="ml-1 text-xs font-medium text-accent underline">
-            {sizeGuideLabel}
-          </a>
-        ) : null}
-      </div>
+      <p className="flex items-center gap-2 text-sm" role="status">
+        <span
+          aria-hidden="true"
+          className={cn(
+            "size-2 shrink-0 rounded-full",
+            isMadeToOrder ? "bg-warning" : buyable ? "bg-success" : "bg-danger",
+          )}
+        />
+        {isMadeToOrder ? (
+          <span>
+            Made to order · ships in {leadTimeDays ?? 14} days
+            {selected && !buyable ? " · currently sold out" : null}
+          </span>
+        ) : buyable ? (
+          <span>In stock · ready to ship</span>
+        ) : (
+          <span className="text-danger">{selected ? "Sold out" : "This combination isn't available"}</span>
+        )}
+      </p>
+
+      {options.length > 0 ? (
+        <div className="space-y-3">
+          {options.map((group, groupIndex) => (
+            <div key={group.id} role="group" aria-label={group.name}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="text-sm font-medium text-ink">
+                  {group.name}
+                  {selection[group.id] ? (
+                    <span className="ml-2 font-normal text-muted">
+                      {group.values.find((entry) => entry.id === selection[group.id])?.value}
+                    </span>
+                  ) : null}
+                </p>
+                {groupIndex === 0 && sizeGuideLabel ? (
+                  <a href="#size-guide" className="text-xs font-medium text-accent underline">
+                    {sizeGuideLabel}
+                  </a>
+                ) : null}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {group.values.map((value) => {
+                  const isSelected = selection[group.id] === value.id;
+                  const available = isOptionValueAvailable(
+                    variants,
+                    selection,
+                    group.id,
+                    value.id,
+                  );
+                  return (
+                    <button
+                      key={value.id}
+                      type="button"
+                      onClick={() => choose(group.id, value.id)}
+                      disabled={!available || isPending}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        "min-h-11 rounded-md border px-4 py-2 text-sm transition-colors",
+                        isSelected
+                          ? "border-brand bg-brand text-on-brand"
+                          : "border-border bg-surface text-ink hover:border-brand",
+                        !available && "cursor-not-allowed text-muted line-through opacity-60",
+                      )}
+                    >
+                      {value.value}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-ink">
+            Select variant
+            {selectedLabel ? <span className="ml-2 font-normal text-muted">{selectedLabel}</span> : null}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {variants.map((variant) => (
+              <button
+                key={variant.id}
+                type="button"
+                onClick={() => {
+                  setFallbackId(variant.id);
+                  setMessage(null);
+                }}
+                disabled={!variant.inStock || isPending}
+                aria-pressed={selected?.id === variant.id}
+                className={cn(
+                  "min-h-11 rounded-md border px-4 py-2 text-sm transition-colors",
+                  selected?.id === variant.id
+                    ? "border-brand bg-brand text-on-brand"
+                    : "border-border bg-surface text-ink hover:border-brand",
+                  !variant.inStock && "cursor-not-allowed text-muted line-through opacity-60",
+                )}
+              >
+                {variant.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div ref={inlineButtonRef}>
         <Button
           fullWidth
-          disabled={!selected.inStock}
+          disabled={!selected || !buyable}
           isLoading={isPending}
           onClick={handleAddToCart}
           variant="primary"
           className="h-12"
         >
-          {selected.inStock ? "Add to cart" : "Sold out"}
+          {!selected ? "Select options" : buyable ? "Add to bag" : "Sold out"}
         </Button>
       </div>
 
       {message ? (
-        <p className="text-sm text-muted" role="status">
-          {message}{" "}
-          {message === "Added to your cart." ? (
-            <Link href="/cart" className="font-medium text-accent underline">
-              View cart
-            </Link>
-          ) : null}
+        <p className="text-sm text-danger" role="status">
+          {message}
         </p>
       ) : null}
 
-      {!selected.inStock ? <Badge variant="danger">This size is sold out</Badge> : null}
+      {selected && !buyable && !isMadeToOrder ? (
+        <Badge variant="danger">This option is sold out</Badge>
+      ) : null}
 
-      {showStickyBar ? (
+      {showStickyBar && selected ? (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 p-3 backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-price text-ink tabular-nums">{formatInr(selected.pricePaise)}</p>
               <p className="truncate text-xs text-muted">
-                {selected.label}
-                {selected.inStock ? "" : " · Sold out"}
+                {selectedLabel}
+                {buyable ? "" : " · Sold out"}
               </p>
             </div>
             <Button
               className="min-w-36"
-              disabled={!selected.inStock}
+              disabled={!buyable}
               isLoading={isPending}
               onClick={handleAddToCart}
             >
-              {selected.inStock ? "Add to cart" : "Sold out"}
+              {buyable ? "Add to bag" : "Sold out"}
             </Button>
           </div>
         </div>

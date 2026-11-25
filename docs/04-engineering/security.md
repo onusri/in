@@ -1,7 +1,7 @@
 # Security
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-25
 
 Security posture for a store handling personal data, OTPs, and payments. Threat model: opportunistic
 abuse, payment fraud, credential stuffing, payment tampering. This is a small-business store — controls
@@ -44,16 +44,16 @@ change**, not a phase.
 
 ## Authentication & sessions
 
-- Phone/email OTP via Auth.js; OTPs expire (≤5 min), single-use, rate-limited per number/IP.
-- **Dev-only OTP scaffold (`D-061`):** a fixed code (`DEV_OTP_CODE`, default `000000`) is accepted
-  **only when `NODE_ENV !== "production"`**. Production requires real MSG91/email OTP verification;
-  the bypass is disabled in production by code and must never ship enabled.
+- Phone/email OTP via Auth.js; codes are requested first, HMAC-hashed at rest, expire in 5 minutes, single-use, max 5 attempts, 30-second resend cooldown, 5 sends per 15 minutes per identifier (per-IP limiting pending `Q-021`).
+- **Challenge-based OTP (`D-147`):** an `OtpChallenge` row is created by the send step and consumed on verify; submitting a code without a request fails. Development delivery uses `DEV_OTP_CODE` (default `000000`) outside production; production delivery is not configured, so requests fail closed until MSG91/email ships.
+- **Existing identifiers (`D-148`):** register/sign-in resolves to the existing `Customer` (unique email/phone; P2002 handled), so no duplicates are created. Existing-account status is shown only after OTP proof, and OTP sign-in never resets an existing password.
 - Session cookies: `HttpOnly`, `Secure`, `SameSite=Lax`; reasonable expiry; rotate on privilege change.
 - Admin uses same auth with role `OWNER|STAFF`; **every** admin action re-checks role server-side.
 - **Cart cookie (`D-064`):** opaque random token, httpOnly, SameSite=Lax, Secure on HTTPS, 30-day
   expiry; cart contents and prices are server-authoritative.
-- **OTP-first:** sign-in and sign-up are the same flow; the first verified OTP creates a `Customer`
-  (no passwords stored).
+- **OTP-first + optional password (`D-145`):** sign-in and sign-up share the OTP flow; the first verified OTP creates a `Customer`. Customers may add a password; passwords are stored only as scrypt hashes (16-byte salt, N=16384/r=8/p=1, 64-byte key), verified in constant time (unknown identifiers run a dummy check), 8–72 chars. Password sign-in locks an account for 15 minutes after 5 failures; errors are generic. Forgot-password uses a one-time code (dev scaffold; production reset waits on real OTP) and clears the lockout.
+- **Profile (`D-145`):** name is prompted after account creation and required at first checkout; name is editable. Verified email/phone are read-only in-app to prevent identifier takeover.
+- **Reset hardening:** production password reset must not ship before real OTP send/verify, reset rate limiting and JWT-session revocation on reset (`Q-021`).
 - Never reveal whether an email/phone exists (neutral responses).
 
 ## Authorization
@@ -105,6 +105,19 @@ change**, not a phase.
 - `.env.example` documents names only.
 - Rotate keys on staff change; separate keys per environment.
 - Validate env at boot with Zod (`config/env.ts`) — fail fast if missing.
+
+## Browser push notifications (`D-143b`, v1.1)
+
+- FCM **service-account credentials are server-only** (Vercel env); never expose them with
+  `NEXT_PUBLIC_`. The VAPID public key is public by design.
+- Token registration endpoints are rate-limited and validated; link a token to a customer only after
+  authentication. No token enumeration or token values in logs.
+- Consent is explicit, versioned and revocable; store version/time and category choices. Honour
+  browser-level revocation and delete tokens on unsubscribe/account deletion.
+- No PII, order details or payment data in notification payloads — deep links only.
+- Service worker scope is minimal; CSP/Permissions-Policy allow only required FCM endpoints.
+- Campaign sends are admin-authorized and confirmed; quiet hours and frequency caps are enforced
+  server-side.
 
 ## Transport & headers
 

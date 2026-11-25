@@ -1,7 +1,7 @@
 # Client Dependencies
 
 **Status:** OPEN — items must be supplied to hit the timeline
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Everything here is the **client's responsibility**. Each item unblocks a specific part of the build.
 Items marked **[BLOCKING]** stop progress or launch.
@@ -15,12 +15,13 @@ Items marked **[BLOCKING]** stop progress or launch.
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
 | C-01 | Razorpay account, KYC complete, live keys, settlement account | Before M3 (start at M0) | Yes |
-| C-02 | Domain — **none yet** (`D-022`): choose/register a domain, then DNS control; developer assists. Needed for final canonical/sitemap URLs | Before M6 | Yes |
+| C-02 | Domain — **fixed: `onusri.in`**, availability confirmed 2026-11-24 (`D-130`). Client buys it at **GoDaddy India** in the client's own account, keeps the GST invoice, then grants DNS access; developer connects it to Vercel. Vercel cannot sell `.in`. Needed for final canonical/sitemap URLs | Before M6 | Yes |
 | C-03 | Account ownership — **decided**: client owns Vercel/Neon/ImageKit/ZeptoMail/Razorpay/SMS; developer has delegated access (`D-015`) | M1 | No |
 | C-04 | GSTIN + registered business details for invoices | M3 | Yes |
 | C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — auth OTP** (COD OTP removed, `D-109`) |
 | C-06 | Email domain DNS (SPF/DKIM/DMARC) for transactional mail | M1 | No |
 | C-21 | **Zoho Mail** mailbox (support@/orders@) + **ZeptoMail** account (`D-036`) | M1 | No |
+| C-25 | **Firebase** project (client-owned, Spark/free) with web app + Web Push certificate/service account for FCM browser notifications (`D-143b`) | v1.1 | No |
 
 ## Catalogue & content
 
@@ -32,6 +33,14 @@ Items marked **[BLOCKING]** stop progress or launch.
 | C-10 | Jewellery size/length specs (necklace length, bangle/ring sizes, adjustable notes); no outfit size charts (`D-103`) | M2 | Yes |
 | C-11 | Blog/lookbook starter content (or approve drafted) | M5 | No |
 | C-12 | Care instructions, materials/authenticity copy | M5 | No |
+| C-36 | Genuine customer reviews with photo consent to replace the demo testimonials (`D-134`); review moderation stays deferred (`Q-014`, post-v1) | M5 | No |
+
+## Support & compliance
+
+| # | Item | Needed by | Blocking |
+|---|---|---|---|
+| C-23 | Support operations — grievance officer name/designation/contact, approve support policy/response targets, confirm support hours; legal review of the policy (`Q-018`) | Before M6 | Yes |
+| C-24 | Support staffing — client staff nominated for training; staff accounts created for the support inbox | Before M6 | Yes |
 
 ## Commerce rules
 

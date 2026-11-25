@@ -26,7 +26,7 @@ website must do. If unsure, just write a note — we'll discuss.
 
 ## Customer account
 
-- [ ] Login via **phone OTP** (and/or email)
+- [ ] Login via **phone/email OTP or password**
 - [ ] View **order history** and **track orders**
 - [ ] Save a **wishlist**
 - [ ] Save multiple **addresses**

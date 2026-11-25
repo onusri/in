@@ -32,7 +32,9 @@ monitored in production (Vercel Analytics/Core Web Vitals).
 
 ## Techniques
 
-- `next/image` with responsive `sizes`, AVIF/WebP, explicit dimensions (CLS).
+- `next/image` with responsive `sizes`, AVIF/WebP (AVIF first, `D-133`), explicit dimensions (CLS).
+- **Blur-up everywhere (`D-133`):** every image pairs `placeholder="blur"` with the shared brand-toned shimmer (`src/lib/image-placeholder.ts`) — perceived speed without per-image blur data. LCP keeps `priority`; below-fold declares `loading="lazy"`.
+- **Loading shells (`D-133`):** every async route ships a matching `loading.tsx` (shared listing shell, cart/PDP/home/collections/checkout shells); skeletons mirror the page layout so streaming never reflows.
 - Server Components by default; client JS only for interactive islands.
 - Route-level code splitting; dynamic import heavy widgets (gallery zoom, rich text editor).
 - Fonts: variable, `font-display: swap`, fallback metric matching.
@@ -53,3 +55,5 @@ monitored in production (Vercel Analytics/Core Web Vitals).
 - Loading full-size originals in grids.
 - Client-side fetching page data that could be server-rendered.
 - Unbounded third-party tags (chat, pixels) loaded eagerly.
+- Images without `sizes`, without blur placeholders, or without aspect-ratio mats.
+- Async routes without a matching `loading.tsx` (blank navigation while streaming).

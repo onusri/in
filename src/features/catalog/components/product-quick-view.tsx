@@ -3,7 +3,6 @@
 import { ArrowRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 
@@ -11,8 +10,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { WishlistButton } from "@/features/accounts/components/wishlist-button";
 import { addToCart } from "@/features/cart/actions";
+import { useCartDrawer } from "@/features/cart/components/cart-drawer";
 import { cn } from "@/lib/cn";
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 import type { ProductCardData } from "../queries";
 
@@ -29,7 +30,7 @@ export function ProductQuickView({
   returnFocusTo: HTMLElement | null;
   onClose: () => void;
 }) {
-  const router = useRouter();
+  const { noteItemCount } = useCartDrawer();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const firstAvailable =
     product.variants.find((variant) => variant.inStock) ?? product.variants[0];
@@ -74,15 +75,15 @@ export function ProductQuickView({
           setMessage(
             result.error === "OUT_OF_STOCK"
               ? "This option just sold out."
-              : "Could not add to cart. Please try again.",
+              : "Could not add to bag. Please try again.",
           );
           return;
         }
 
-        setMessage("Added to cart.");
-        router.refresh();
+        setMessage("Added to bag.");
+        noteItemCount(result.itemCount);
       } catch {
-        setMessage("Could not add to cart. Please try again.");
+        setMessage("Could not add to bag. Please try again.");
       }
     });
   }
@@ -114,6 +115,8 @@ export function ProductQuickView({
             alt={product.imageAlt}
             fill
             sizes="(min-width: 640px) 45vw, 100vw"
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_PLACEHOLDER}
             className="object-cover"
           />
           <div className="absolute top-3 left-3 flex flex-col items-start gap-2">
@@ -197,26 +200,31 @@ export function ProductQuickView({
               onClick={handleAdd}
               className="h-12"
             >
-              {selected?.inStock ? "Add to cart" : "Sold out"}
+              {selected?.inStock ? "Add to bag" : "Sold out"}
             </Button>
 
             <WishlistButton
               productId={product.id}
               wishlisted={wishlisted}
               onWishlistChange={onWishlistChange}
+              announce={false}
             />
 
             {message ? (
               <p
                 role="status"
-                className={`text-sm ${message === "Added to cart." ? "text-muted" : "text-danger"}`}
+                className={`text-sm ${message === "Added to bag." ? "text-muted" : "text-danger"}`}
               >
-                {message === "Added to cart." ? (
+                {message === "Added to bag." ? (
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="size-4 text-success" aria-hidden="true" />
-                    Added to cart.
-                    <Link href="/cart" className="font-medium text-accent underline">
-                      View cart
+                    Added to bag.
+                    <Link
+                      href="/cart"
+                      onClick={requestClose}
+                      className="font-medium text-accent underline"
+                    >
+                      View bag
                     </Link>
                   </span>
                 ) : (

@@ -13,6 +13,7 @@ export type CartLineData = {
   imageUrl: string;
   imageAlt: string;
   unitPricePaise: number;
+  compareAtPricePaise: number | null;
   quantity: number;
   lineTotalPaise: number;
   availableQuantity: number;
@@ -83,6 +84,7 @@ export async function getCart(): Promise<CartData> {
       imageUrl: image?.url ?? "/images/placeholder.svg",
       imageAlt: image?.alt ?? product.title,
       unitPricePaise: variant.pricePaise,
+      compareAtPricePaise: variant.compareAtPricePaise,
       quantity: item.quantity,
       lineTotalPaise: variant.pricePaise * item.quantity,
       availableQuantity: available,

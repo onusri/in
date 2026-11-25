@@ -79,7 +79,7 @@ We'll demo progress weekly.
 | Database (Neon) | ~₹0–2,000 / month |
 | Image delivery (ImageKit) | ~₹0–2,000 / month |
 | Email (ZeptoMail) | ~₹0–1,500 / month |
-| Domain | ~₹1,000 / year |
+| Domain | ~₹1,100 / year (₹899 + GST) |
 | SMS/OTP | per message |
 | Razorpay fee | ~2% per transaction |
 

@@ -1,7 +1,7 @@
 # Website Concept, Modules & Design Considerations
 
 **Status:** CONFIRMED — IA/navigation (`D-038`) and homepage composition (`D-039`) approved; brand profile `D-084`, jewellery-only taxonomy `D-103`, shipping `D-086`, launch details `D-087`/`D-088`
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Master overview of **what we are building and how it fits together**. This page is a map; detail
 lives in the linked docs, which remain the source of truth.
@@ -79,7 +79,7 @@ brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp �
 | **Checkout** | Convert to an order | Address, pincode, shipping, GST, payment method | `/checkout` | Order, Address, TaxRate, ShippingZone | 3 |
 | **Payments** | Take money safely | Razorpay, webhooks, refunds | server/internal | Payment | 3 |
 | **Orders** | Fulfil & track | Status machine, tracking, invoices, returns | account + admin | Order, OrderEvent, Shipment, Invoice | 3–4 |
-| **Accounts** | Customer self-service | OTP auth, profile, addresses, history, wishlist | `/login`, `/account/*` | Customer, Address, WishlistItem | 4 |
+| **Accounts** | Customer self-service | OTP + optional password auth, profile, addresses, history, wishlist | `/login`, `/account/*` | Customer, Address, WishlistItem | 4 |
 | **Content** | Brand & marketing | Blog, lookbook, pages/legal | `/blog`, `/lookbook`, legal | BlogPost, LookbookItem, Page | 5 |
 | **Design requests** | Bespoke funnel | Form + upload, admin inbox + notification | `/custom-design`, admin | DesignRequest | 5 |
 | **Admin** | Run the business | Products, inventory, orders, content, settings, roles | `/admin/*` | all | 4 |

@@ -1,7 +1,7 @@
 # Tech Stack
 
 **Status:** CONFIRMED (`D-030`; `ADR-0001`)
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-25
 
 > Consolidated inventory of all technologies, services, and APIs: [`stack-and-services.md`](stack-and-services.md).
 
@@ -38,7 +38,7 @@ Every choice has a one-line rationale and the main alternative considered.
 
 | Concern | Choice | Rationale | Alternatives |
 |---|---|---|---|
-| Auth | **Auth.js (NextAuth) — credentials via phone/email OTP** | Flexible providers, session management | Custom JWT, Clerk, Supabase Auth |
+| Auth | **Auth.js (NextAuth) — credentials via phone/email OTP + optional password** | Flexible providers, session management | Custom JWT, Clerk, Supabase Auth |
 | OTP delivery | **MSG91 or Twilio** (provider TBD `Q-012`) | India SMS deliverability | — |
 | Payments | **Razorpay** (hosted checkout + webhooks) | UPI/cards/netbanking, India-native, keeps PCI scope low; COD removed (`D-109`) | Stripe (not India-first), PayU |
 

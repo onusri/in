@@ -1,7 +1,7 @@
 # Data Model
 
 **Status:** CONFIRMED — variant model (`D-040`), inventory (`D-041`), returns (`D-042`), jewellery-only product type (`D-103`)
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Relational model (PostgreSQL + Prisma). IDs are `cuid`/`uuid`. All tables have `createdAt`/`updatedAt`.
 Soft-delete (`deletedAt`) on catalog/content entities to protect order history references.
@@ -105,7 +105,9 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 ## Commerce
 
 ### Customer / AdminUser / Address
-- `Customer`: id, phone (unique, nullable), email (unique, nullable), name, emailVerified.
+- `Customer`: id, phone (unique, nullable), email (unique, nullable), name, passwordHash (nullable, scrypt), failedLoginAttempts, lockedUntil, emailVerified.
+- `OtpChallenge`: id, identifier, channel (`EMAIL|PHONE`), codeHash (HMAC-SHA256), attempts, expiresAt, consumedAt, createdAt; one active challenge per identifier (`D-147`).
+- Email and phone are separate unique identifiers. The same person may hold two `Customer` rows (one per identifier) until an identity-linking policy exists (`Q-022`).
 - `AdminUser`: id, email (unique), name, role (`OWNER|STAFF`), isActive.
 - `Address`: id, customerId, name, phone, line1, line2, city, state, pincode, country (IN), isDefault.
 
@@ -161,7 +163,7 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
   source, unsubscribeToken (unique, cuid), consentAt, unsubscribedAt, ipHash (HMAC of the client
   IP, never raw), createdAt, updatedAt. Single opt-in with a consent note; campaigns and double
   opt-in wait on ZeptoMail (`D-098`).
-- Auth: OTP-first (`D-010`); Auth.js session tables as required by the chosen adapter.
+- Auth: OTP-first + optional password (`D-010`, `D-145`); the first verified OTP creates the `Customer`; JWT sessions (no session tables in v1).
 
 ---
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -43,6 +44,9 @@ export default function AboutPage() {
             alt="Bride wearing layered Assamese gold jewellery, bangles, and henna"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="lazy"
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_PLACEHOLDER}
             className="object-cover"
           />
         </div>

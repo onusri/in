@@ -60,7 +60,6 @@ export default async function CategoryPage({
         initialQuery={query}
         basePath={`/shop/${category.slug}`}
         title={category.name}
-        label="Shop"
         hiddenGroups={["categories"]}
       />
     </div>

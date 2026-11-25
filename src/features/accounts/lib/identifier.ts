@@ -1,5 +1,7 @@
 export type NormalizedIdentifier = { email: string } | { phone: string };
 
+export const INVALID_IDENTIFIER_MESSAGE = "Enter a valid phone number or email.";
+
 export function normalizeIdentifier(identifier: string): NormalizedIdentifier | null {
   const value = identifier.trim().toLowerCase();
   if (!value) return null;

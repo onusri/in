@@ -6,7 +6,10 @@ import { redirect } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChapterLabel } from "@/components/common/chapter-label";
+import { CheckoutProfileForm } from "@/features/accounts/components/checkout-profile-form";
+import { getCustomerProfile } from "@/features/accounts/queries";
 import { getCart } from "@/features/cart/queries";
+import { auth } from "@/lib/auth";
 import { brand } from "@/lib/brand";
 import { formatInr } from "@/lib/money";
 
@@ -19,6 +22,10 @@ export default async function CheckoutPage() {
   const cart = await getCart();
   if (cart.lines.length === 0) redirect("/cart");
 
+  const session = await auth();
+  const profile = session?.user?.id ? await getCustomerProfile(session.user.id) : null;
+  const needsName = Boolean(profile && !profile.name);
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <div className="space-y-3">
@@ -26,6 +33,12 @@ export default async function CheckoutPage() {
         <h1 className="font-display text-h1 text-ink">Checkout</h1>
         <p className="text-sm text-muted">Delivery across India. All prices include GST.</p>
       </div>
+
+      {needsName ? (
+        <div className="mt-6">
+          <CheckoutProfileForm />
+        </div>
+      ) : null}
 
       <Card className="mt-6">
         <CardHeader>

@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { getCollections } from "@/features/catalog/queries";
-import { ChapterLabel } from "@/components/common/chapter-label";
+import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 const collectionImages: Record<string, string> = {
   bridal: "/images/lookbook/hero-assamese-bridal.jpg",
@@ -36,11 +38,14 @@ export default async function CollectionsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-3">
-        <ChapterLabel label="Collections" />
-        <h1 className="font-display text-h1 text-ink">The Onusri edit</h1>
-        <p className="text-muted">Assamese jewellery and the bridal edit — the house, arranged.</p>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Collections" }]} />
+      <CatalogTitleBar
+        title="The Onusri edit"
+        count={`${sorted.length} ${sorted.length === 1 ? "collection" : "collections"}`}
+      />
+      <p className="mt-4 max-w-2xl text-muted">
+        Assamese jewellery and the bridal edit — the house, arranged.
+      </p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {sorted.map((collection) => (
@@ -58,6 +63,9 @@ export default async function CollectionsPage() {
               alt={collection.name}
               fill
               sizes="(min-width: 640px) 33vw, 100vw"
+              loading="lazy"
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_PLACEHOLDER}
               className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand/80 via-brand/10 to-transparent" />

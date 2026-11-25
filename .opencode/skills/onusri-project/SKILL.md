@@ -234,6 +234,12 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
   `vercel-composition-patterns`, `vercel-react-view-transitions` (React/Next craft),
   `deploy-to-vercel`, `vercel-cli-with-tokens`, `vercel-optimize` (deployment/ops — explicit
   approval + security rules). Onusri docs/security override them; React Native skill is not installed.
+- **Internal notification primitive (`D-140`/`D-141`/`D-142`):** sitewide toasts live in
+  `components/ui/toast.tsx` + `lib/toast.ts` (`ToastProvider` in the root layout,
+  `useToast().toast(...)`, capped newest-first queue, auto-dismiss with pause,
+  `status`/`alert` roles, bottom-center viewport). Reuse it for lightweight
+  confirmations; keep inline messages where feedback belongs in context (forms,
+  dialogs, auth, admin). Never build a second toast/notice system — extend this one.
   This is a **Windows/PowerShell** environment: adapt any Unix shell snippets in third-party skills
   to PowerShell, and never print secrets.
 - **Definition of done:** UI DoD in §7 + affected docs updated + verification commands green.

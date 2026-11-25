@@ -1,3 +1,5 @@
+import type { OrderStatus } from "@prisma/client";
+
 import {
   shopProductInclude,
   toShopProductData,
@@ -7,13 +9,54 @@ import { getDb } from "@/lib/db";
 
 import type { AddressData } from "./address-types";
 
-export async function getCustomerOrders(customerId: string, limit = 50) {
+export async function getCustomerOrders(
+  customerId: string,
+  limit = 50,
+  statuses?: OrderStatus[],
+) {
   return getDb().order.findMany({
-    where: { customerId },
+    where: {
+      customerId,
+      ...(statuses && statuses.length > 0 ? { status: { in: statuses } } : {}),
+    },
     orderBy: { placedAt: "desc" },
     take: limit,
-    include: { _count: { select: { items: true } } },
+    include: {
+      _count: { select: { items: true } },
+      items: {
+        orderBy: { createdAt: "asc" },
+        take: 3,
+        select: { id: true, title: true, imageUrl: true, quantity: true },
+      },
+    },
   });
+}
+
+export type CustomerProfile = {
+  id: string;
+  name: string | null;
+  email: string | null;
+  emailVerified: Date | null;
+  phone: string | null;
+  hasPassword: boolean;
+};
+
+export async function getCustomerProfile(customerId: string): Promise<CustomerProfile | null> {
+  const row = await getDb().customer.findUnique({
+    where: { id: customerId },
+    select: { id: true, name: true, email: true, emailVerified: true, phone: true, passwordHash: true },
+  });
+
+  if (!row) return null;
+
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    emailVerified: row.emailVerified,
+    phone: row.phone,
+    hasPassword: Boolean(row.passwordHash),
+  };
 }
 
 export async function getCustomerOrderCount(customerId: string): Promise<number> {

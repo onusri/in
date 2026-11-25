@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 
 import { toggleWishlist } from "../wishlist-actions";
 
@@ -15,6 +16,8 @@ export function WishlistButton({
   onWishlistChange,
   fullWidth = true,
   iconOnly = false,
+  className,
+  announce = true,
 }: {
   productId: string;
   initialWishlisted?: boolean;
@@ -22,8 +25,12 @@ export function WishlistButton({
   onWishlistChange?: (wishlisted: boolean) => void;
   fullWidth?: boolean;
   iconOnly?: boolean;
+  className?: string;
+  /** Announce saves/removals via toast. Disable inside dialogs, where a toast would hide behind the modal. */
+  announce?: boolean;
 }) {
   const router = useRouter();
+  const { toast } = useToast();
   const [localWishlisted, setLocalWishlisted] = useState(initialWishlisted);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -49,6 +56,17 @@ export function WishlistButton({
           onWishlistChange(result.wishlisted);
         } else {
           setLocalWishlisted(result.wishlisted);
+        }
+        if (announce) {
+          if (result.wishlisted) {
+            toast({
+              title: "Saved to wishlist",
+              description: "Find it anytime under My account.",
+              action: { label: "View wishlist", onClick: () => router.push("/account/wishlist") },
+            });
+          } else {
+            toast({ title: "Removed from wishlist" });
+          }
         }
         router.refresh();
       } catch {
@@ -100,6 +118,7 @@ export function WishlistButton({
         fullWidth={fullWidth}
         isLoading={isPending}
         onClick={toggle}
+        className={className}
       >
         <Heart className={wishlisted ? "size-4 fill-accent text-accent" : "size-4"} />
         {wishlisted ? "Saved to wishlist" : "Save to wishlist"}

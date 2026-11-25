@@ -8,9 +8,18 @@ import { brand } from "@/lib/brand";
 
 const helpLinks = [
   { label: "Contact", href: "/contact" },
-  { label: "Shipping & Returns", href: "/shipping-returns" },
   { label: "FAQ", href: "/faq" },
   { label: "Size Guide", href: "/faq#sizing" },
+];
+
+const policyLinks = [
+  { label: "Disclaimer", href: "/terms" },
+  { label: "Shipping Policy", href: "/shipping-returns" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Returns & Refunds", href: "/shipping-returns" },
+  { label: "Cancellation Policy", href: "/terms" },
+  { label: "Exchange Policy", href: "/shipping-returns" },
 ];
 
 const aboutLinks = [
@@ -20,9 +29,11 @@ const aboutLinks = [
   { label: "Journal", href: "/blog" },
 ];
 
-const legalLinks = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+const paymentMarks = [
+  { label: "UPI", src: "/images/payments/upi.svg", width: 99, height: 35 },
+  { label: "Visa", src: "/images/payments/visa.svg", width: 24, height: 24 },
+  { label: "Mastercard", src: "/images/payments/mastercard.svg", width: 24, height: 24 },
+  { label: "RuPay", src: "/images/payments/rupay.svg", width: 72, height: 19 },
 ];
 
 const footerLinkClassName =
@@ -45,7 +56,7 @@ export function SiteFooter({ categories }: { categories: NavLink[] }) {
         height={200}
         className="pointer-events-none absolute top-1/2 right-0 w-[28rem] -translate-y-1/2 opacity-[0.04] select-none"
       />
-      <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.4fr] lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto_auto_auto] lg:px-8">
         <div className="space-y-4">
           <Image
             src="/brand/onusri-wordmark-white.svg"
@@ -68,25 +79,35 @@ export function SiteFooter({ categories }: { categories: NavLink[] }) {
 
         <FooterColumn title="Shop" links={shopLinks} />
         <FooterColumn title="Help" links={helpLinks} />
+        <FooterColumn title="Policies" links={policyLinks} />
         <FooterColumn title="About" links={aboutLinks} />
         <FooterContact />
       </div>
 
       <div className="relative z-10 border-t border-on-brand/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between sm:flex-row sm:px-6 lg:px-8">
-          <p className="px-4 py-3 text-center text-xs text-on-brand/60 sm:px-0 sm:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6 lg:px-8">
+          <p className="text-center text-xs text-on-brand/60 sm:text-left">
             © {new Date().getFullYear()} ONUSRI Axomiya Gohona. Designed in Duliajan, Assam.
           </p>
-          <nav aria-label="Legal" className="flex items-center gap-4 text-xs">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-11 items-center text-on-brand/70 transition-colors hover:text-accent-soft focus-visible:outline-brass-soft pointer-fine:min-h-9"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Accepted payment methods: UPI, Visa, Mastercard, RuPay">
+            <ul className="flex items-center gap-2">
+              {paymentMarks.map((mark) => (
+                <li
+                  key={mark.label}
+                  className="inline-flex h-9 items-center rounded-md bg-surface px-2.5"
+                >
+                  <Image
+                    src={mark.src}
+                    alt=""
+                    aria-hidden="true"
+                    width={mark.width}
+                    height={mark.height}
+                    loading="lazy"
+                    className="h-5 w-auto"
+                  />
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
       </div>
@@ -167,7 +188,7 @@ function FooterColumn({
       <p className="text-xs tracking-[0.22em] text-brass-soft uppercase">{title}</p>
       <div className="mt-3 grid gap-0 text-sm">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className={footerLinkClassName}>
+          <Link key={`${link.label}::${link.href}`} href={link.href} className={footerLinkClassName}>
             {link.label}
           </Link>
         ))}

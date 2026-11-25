@@ -29,8 +29,9 @@ content are fully indexable.
 - **Performance:** Core Web Vitals in budget (see `performance.md`) — a ranking factor.
 
 > **Site origin:** `NEXT_PUBLIC_SITE_URL` is required for production canonicals/sitemap. Vercel
-> previews fall back to `VERCEL_URL`; local falls back to localhost. Final domain still pending
-> (`D-022`/`C-02`).
+> previews fall back to `VERCEL_URL`; local falls back to localhost. The final domain is fixed as
+> **`onusri.in`** (`D-130`) but registration is still pending (`C-02`); until then previews use
+> `VERCEL_URL`.
 
 ## Structured data (JSON-LD)
 

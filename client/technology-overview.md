@@ -29,28 +29,32 @@ over. It is one codebase (not a patchwork), and **you own it** — there is no p
 | **Sentry** | Detects errors before customers complain | None | Free/low tier |
 | **Vercel** | Hosting and global delivery | Own the account, grant access | ~₹1,700/month |
 | **Neon** | Managed database | Own the account, grant access | Usage-based |
+| **Firebase (Cloud Messaging)** | Browser notifications (v1.1) | Create a free project and grant access when we start v1.1 | Free |
+| **GoDaddy** | Your domain (`onusri.in`) | Buy it in your own account; share DNS access | ~₹1,100/year |
 
 ## 3. What you own
 
 - **All production accounts and billing** are in your name — Razorpay, Shiprocket, MSG91, ZeptoMail,
-  ImageKit, Google, Vercel, Neon, and the domain.
+  ImageKit, Google, Vercel, Neon, and your domain (`onusri.in`, bought at GoDaddy).
 - We receive **limited access** only to build and support the site.
 - At handover, access is revoked and keys are rotated. **The code and accounts are yours.**
 
 ## 4. What we need from you
 
 - Create the accounts above and complete **Razorpay KYC** (start early — it takes a few days).
-- Provide **domain** choice and DNS access.
+- Buy **`onusri.in`** at GoDaddy (your account) and share DNS access — Vercel cannot sell `.in`
+  domains.
 - Provide **GSTIN** and **GST rates** for your product categories (your CA can advise).
 - Deliver the **brand kit** and **product photos** (see `content-checklist.md`).
 
 ## 5. Security & privacy
 
 - **Card details never touch our servers** — Razorpay handles payments securely.
-- Customers log in with **OTP** (phone/email); no passwords to leak.
+- Customers sign in with a **one-time code or an optional password**. Passwords are stored only as strong hashes, never in plain text, and repeated failures lock the account briefly.
 - All traffic is **encrypted (HTTPS)**; secrets are never stored in the code.
 - **Fonts and assets are self-hosted** — no third-party font tracking or external CDN dependency.
 - We collect only the data needed to fulfil orders, and provide a privacy policy.
+- Browser notifications (v1.1) use a **Firebase** project you own (free); we set it up with your access.
 - Access is limited by role, and every settings change is logged.
 
 ## 6. Approximate running costs
@@ -62,7 +66,8 @@ over. It is one codebase (not a patchwork), and **you own it** — there is no p
 | Images (ImageKit) | ~₹0–2,000/month |
 | Email (ZeptoMail) | ~₹0–1,500/month |
 | SMS/OTP (MSG91) | Per message |
-| Domain | ~₹1,000/year |
+| Domain | ~₹1,100/year |
+| Browser notifications (Firebase) | Free (Spark) |
 | Payments (Razorpay) | ~2% per transaction |
 
 Full detail is in the `proposal.md` and `scope-of-work.md`.

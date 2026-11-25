@@ -57,7 +57,7 @@ update this deck in the same session.
   - **Collections:** Festive jewellery; New arrivals; Bridal; all collections.
 - Search placeholder: `Search Dhulbiri, Golpota, earcuffs...`
 - Account / wishlist / cart labels use standard accessible names.
-- Product card actions: `Add to cart` (single variant), `Choose options` (multi-variant), `Quick view`, `Save to wishlist` / `Saved to wishlist`, `Added`. Quick view: `Choose an option`, `Add to cart`, `View full details`.
+- Product card actions: `Add to bag` (single variant), `Choose options` (multi-variant), `Quick view`, `Save to wishlist` / `Saved to wishlist`, `Added`. Quick view: `Choose an option`, `Add to bag`, `View full details`.
 
 ### Footer
 - Newsletter block (in the footer): label `Newsletter`, line `New pieces, quietly shared. No noise.`, email field + `Subscribe`, consent note `By subscribing you agree to receive occasional updates. See our Privacy Policy.`, success `You're on the list. Look out for our next note.`
@@ -159,7 +159,7 @@ update this deck in the same session.
 - Use: fulfil orders, process online payments, provide support, prevent fraud, improve the store; send occasional newsletter updates to subscribers.
 - Share: payment provider (Razorpay), delivery partner, SMS/email providers, hosting/database - only what is needed.
 - Payments: Razorpay hosted checkout; card data never touches Onusri servers.
-- Cookies: cart, session, and security cookies; analytics only when enabled.
+- Cookies: bag, session, and security cookies; analytics only when enabled.
 - Retention: order records as required by law; marketing consent can be withdrawn via the unsubscribe link in every newsletter email, or by calling/messaging us.
 - Rights: call or WhatsApp to access, correct, or delete data.
 - Contact: phones/WhatsApp/address. No public email.

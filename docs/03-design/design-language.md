@@ -69,7 +69,7 @@ brass detail. Colour carries **meaning** (CTA, status), not decoration.
 - **Commerce density** (`D-115`): whitespace must serve product discovery. After the hero, the next
   content/products should be reachable with one small scroll; no empty bands or oversized section
   paddings/gaps. Imagery is content; blank height is not.
-- PLP grid **2 → 3 → 4** columns; PDP two-column desktop, stacked mobile with **sticky add-to-cart**.
+- PLP grid **2 → 3 → 4** columns; PDP two-column desktop, stacked mobile with **sticky add-to-bag**.
 
 ## 5. Shape & elevation
 

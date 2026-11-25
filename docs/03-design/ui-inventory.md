@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED — implemented screens audited 2026-11-22 (`ui-audit.md`);
 remaining screens build as features land.
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Each screen lists its purpose, key components, states, and acceptance notes. Component behaviour
 is specified in `theme-instructions.md`. Journey references point to `02-product/user-journeys.md`.
@@ -35,23 +35,26 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ### Editorial system (storefront, `D-116`)
 - Chapter labels use `components/common/chapter-label.tsx`: a trailing brass rule + tracked
-  uppercase label on the same line. Home numbers its chapters `01–06`; other pages use the label
+  uppercase label on the same line. Home numbers its chapters `01–07`; other pages use the label
   without a number.
 - Section rhythm is 48–64px (`D-115`); no dead bands. The footer carries the monogram watermark at
   low opacity, and the full-bleed hero remains the one large brand moment.
 
 ### Footer
-- **Layout (`D-099`):** five columns at `lg+` — brand + newsletter · Shop · Help · About · Contact.
+- **Layout (`D-099`/`D-143`):** six columns at `lg+` — brand + newsletter · Shop · Help · Policies · About · Contact.
   Contact moved out of the brand column so the right side is used; padding/gaps tightened.
 - **Newsletter block:** compact email form inside the brand column (`Newsletter` label, “New pieces,
   quietly shared. No noise.”, email field + Subscribe, privacy consent note). Posts to the real
   subscriber backend (`D-097`/`D-098`); no WhatsApp substitute and no fake success.
 - **Columns:** brand blurb; icon-led Contact column (address, hours, phones, WhatsApp, Facebook,
-  map); Shop / Help / About link columns. The Shop column starts with **Shop all** (`/shop`,
-  `D-122`) and reads active categories + Collections from the DB (`D-107`). Link rows are 44px on
+  map); Shop / Help / Policies / About link columns. The Shop column starts with **Shop all** (`/shop`,
+  `D-122`) and reads active categories + Collections from the DB (`D-107`). Help is Contact / FAQ /
+  Size Guide. Policies lists Disclaimer, Shipping, Privacy, Terms, Returns & Refunds, Cancellation,
+  and Exchange — each linked to the real page covering it (`/terms`, `/shipping-returns`, `/privacy`);
+  Buyback joins the column only if the business confirms such a policy. Link rows are 44px on
   coarse pointers and 36px on fine pointers; hover uses `accent-soft` (accessible red on olive).
-- **Bottom bar:** copyright + Privacy / Terms legal links. Dark-surface focus rings use
-  `brass-soft` for contrast. No public email/Instagram (`D-088`).
+- **Bottom bar:** copyright + UPI/Visa/Mastercard/RuPay acceptance marks on white pills (`D-144`); legal links live in the Policies column. Dark-surface focus rings use
+`brass-soft` for contrast. No public email/Instagram (`D-088`).
 
 ---
 
@@ -59,7 +62,7 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ### Home (composition approved — `D-039`)
 - **Purpose:** Brand impression + route to collections + bespoke funnel.
-- **Sections (in order):** announcement bar → hero (lookbook, with highlight ribbon) → featured collections → new arrivals → best sellers → brand story → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
+- **Sections (in order):** announcement bar → hero (lookbook, with highlight ribbon) → featured collections → new arrivals → best sellers → brand story → testimonials (`D-134`, demo content) → custom-design CTA → lookbook teaser → newsletter/WhatsApp → footer.
 - **Hero headline (`D-089`, copy `D-103`):** static “Assamese jewellery, for ” + one rotating
   phrase at a time — “the festival.” / “the wedding.” / “the everyday.” — 3s loop, 200ms fade.
   Inline grid reserves the longest phrase (no layout shift); reduced motion shows the full static
@@ -98,9 +101,12 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 ### Product Listing (PLP) — `/shop`, `/shop/[category]`, `/collections/[slug]`, `/search`
 - **Purpose:** Browse + filter + sort. `/shop` lists the full published range; category/collection
   pages are focused subsets; search lists matching results (`D-122`/`D-124`).
-- **Header (`D-121`):** compact `ChapterLabel` + `text-h2` title + piece count only; no large
-  description/info block above the catalog. Titles are context-specific (Shop all, category,
-  collection, search query).
+- **Header (`D-121`/`D-125`/`D-126`/`D-136`):** shared `CatalogTitleBar` — a compact single-line
+  strip directly below the breadcrumb: serif sentence-case title + live piece count
+  (`aria-live`), transparent on bone with one `brass-soft` hairline, 64px (`min-h-16`).
+  Titles are context-specific (Shop all, category, collection, search query). The
+  collections index and the bag use the same strip (`The Onusri edit` + collection
+  count with the standfirst kept as a lede; `Your bag` + piece count).
 - **Layout (`D-121`/`D-122`/`D-124`):** every catalog route uses the shared client filter system
   (`ShopCatalog`) with a sticky left sidebar at `lg` and a **Filters** button on mobile. The
   category page hides the Categories group; the collection page hides Collections; search keeps
@@ -117,50 +123,61 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - **Product card (`D-101`/`D-117`/`D-118`):** 1:1 image with refined sale/new/made-to-order/sold-out
   badges and a 36px visual wishlist circle in a 44px target; 10px tracked muted category; one-line
   16px Inter-medium name (full name in quick view/PDP); prominent price immediately under the title
-  with small struck original and a subtle `-N%` badge; **solid olive Add to cart / Choose options**
+  with small struck original and a subtle `-N%` badge; **solid olive Add to bag / Choose options**
   (full remaining width) + **outlined 44px Quick view** square, both `h-11 rounded-md`. Actions are
   always visible (touch-safe), not hover-only.
 - **States:** loading skeletons, empty results, filtered; card actions cover pending, added, sold out, and error.
 - **Mobile:** sidebar hidden behind the Filters button; every catalog route opens the full-height
   filter drawer; 2-col grid.
 
-### Product Detail (PDP) — `/product/[slug]`
-- **Purpose:** Convert.
-- **Components:** gallery+zoom, title (Inter medium), price (+sale), rating summary, variant selector (size/length/metal), size-guide link/modal, stock status, quantity, add-to-cart, wishlist, delivery estimate, secure-payment note, trust strip (returns/authenticity), accordion (details/care/shipping), reviews, related products.
-- **States:** default, variant selected, sold-out, low-stock, loading, error.
-- **Mobile:** sticky add-to-cart bar.
+### Product Detail (PDP) — `/product/[slug]` (`D-127`)
+- **Purpose:** Convert — the first viewport is a complete purchase interface (image, info, actions), not the start of a long page.
+- **Layout:** `52fr/48fr` two-column grid at `lg` (stacked on mobile); compact breadcrumb; sticky gallery beside the purchase panel.
+- **Gallery:** large `object-contain` primary image on a white mat (viewport-capped height on desktop, `aspect-[4/5]` on mobile), compact `h-16/20` thumbnails with active ring, click-to-expand hint; full-screen lightbox with prev/next, hover magnifier (zoom follows
+the cursor, no scrollbars), tap/swipe on touch, arrow keys, Escape, and focus return.
+- **Purchase panel (in order):** category link · `text-h3` Inter-medium title · short description · price (+ compare-at, `-N%`, incl. GST) · availability line (in stock / made-to-order lead time / sold out) · grouped variant selectors (real option names, disabled unavailable combos) · full-width primary Add to bag · outlined wishlist · trust grid (pan-India, Duliajan, secure payment, 7-day returns) · WhatsApp help line · compact Material/Occasion specs.
+- **Accordions:** Details (description only), Care, Shipping & returns, size guide — chevron indicators in a divided stack; specs are not duplicated between panel and accordions.
+- **Related:** shared product-card grid, 4 columns desktop / 2 mobile at standard card size
+  (identical grid everywhere, `D-129`); hidden when empty.
+- **States:** loading skeleton mirrors the layout; sold-out, made-to-order, unavailable-combination, bag success/error, wishlist saved/unsaved.
+- **Mobile:** stacked gallery + panel; horizontal thumbnail strip; sticky bottom Add to Bag bar (page keeps bottom padding so it never covers content).
 - **SEO:** Product structured data, canonical, OG image.
 
-### Cart (page + drawer)
-- **Components:** line items (image, variant, qty stepper, remove), subtotal, GST note, shipping estimate, coupon field, checkout CTA, empty state (`Your bag is empty`), continue shopping.
-- **States:** empty, populated, coupon applied/invalid, item out-of-stock.
+### Bag (page) (`D-136`/`D-137`)
+- **Header:** breadcrumb + shared `CatalogTitleBar` (`Your bag` + live piece count); empty state keeps the centred message under the same header (message steps down to h2).
+- **Quick view (`D-137`/`D-139`/`D-153`):** 480px native-dialog sheet (full-screen mobile) with linked 80px thumbs, right-aligned prices + struck compare-at totals, optimistic steppers with sold-out/low-stock states, live complimentary-shipping meter from the real commerce threshold, sticky footer (prominent subtotal + incl. GST, solid-olive checkout + outlined View bag), and a "Your bag is waiting" empty state.
+- **Components:** line items, subtotal, GST note, shipping estimate, checkout CTA + Continue shopping, empty state (`Your bag is empty`).
+- **States:** empty, populated, item out-of-stock.
 
 ### Checkout — `/checkout`
-- **Steps:** Checkout is **paused until Razorpay** (`D-109`); the page shows the paused notice and cart summary instead of payment steps.
-- **Components:** paused notice, cart/order summary, cart link, WhatsApp contact.
-- **States:** paused, empty cart redirect, session expired.
+- **Steps:** Checkout is **paused until Razorpay** (`D-109`); the page shows the paused notice and bag summary instead of payment steps.
+- **Components:** paused notice, bag/order summary, bag link, WhatsApp contact.
+- **States:** paused, empty bag redirect, session expired.
+- Signed-in customers without a name get a name step that saves to the profile.
 
 ### Order Confirmation — `/order/[id]/confirmation`
 - Success message, order number, summary, delivery estimate, invoice link, tracking link, continue shopping.
 
-### Account
-- **`/account`** dashboard: recent orders, quick links.
-- **`/account/orders`** list + **`/account/orders/[id]`** detail with status timeline + tracking + invoice.
-- **`/account/wishlist`** uses the shared `ShopCatalog` filter/sort UI (h2 heading in the account
-  layout) for non-empty lists; removing a heart updates the saved state. Empty wishlist keeps the
-  dedicated empty state.
-- **`/account/addresses`** CRUD.
-- **`/account/profile`** contact details.
+### Account (`D-149` — boutique room, not dashboard)
+- **Shell:** 240px rail (identity + grouped nav: My Account / Shopping / Preferences / Account sign-out) on desktop; stacked identity + vertical list on mobile. All routes behind `requireCustomer`.
+- **`/account`** overview: personalised greeting, 3 real stat cards (orders, wishlist, addresses), recent 3 orders with covers, quick links, profile-completion prompt.
+- **`/account/orders`** real-status filter chips (All, Processing, Shipped, Delivered, Cancelled, Returned) + order cards with covers; **`/account/orders/[id]`** detail with items, totals, tracking timeline, address, payment, and a WhatsApp-initiated returns CTA on delivered orders. No invoice download (no endpoint).
+- **`/account/wishlist`** uses the shared `ShopCatalog` filter/sort UI for non-empty lists; removing a heart updates the saved state. Empty wishlist keeps the dedicated empty state.
+- **`/account/addresses`** full CRUD + default flag (single default; no separate billing default in the model).
+- **`/account/profile`** Personal Information: real name edit; email/phone read-only identifiers.
+- **`/account/security`** Login & Security: real password set/change, sign-out, OTP explainer. No password lists, no session list (no backend).
+- **`/account/returns`** honest desk: policy summary, eligible DELIVERED orders with WhatsApp/call initiation (no RMA backend — nothing is ever filed silently), past RETURNED/REFUNDED history.
+- **`/account/notifications`** honest register: always-on transactional list, newsletter path via footer/email links. No toggles (no prefs backend — never fake a save).
 
 ### Auth
-- **`/login`, `/verify`** phone/email OTP; resend timer, error states.
+- **`/register`** OTP-only account creation; **`/login`** password or one-time-code tabs for returning users; **`/forgot-password`** reset via code; all OTP flows use **send code → verify** with resend cooldown and change-identifier; existing identifiers sign in with a visible notice on `/account`; post-create profile prompt (name + optional password); inline credential/format errors; account banners.
 
 ### Custom Design — `/custom-design`
 - Process explainer, lead times, form (occasion, budget, description, image upload, contact), consent, submit → confirmation.
 
 ### Content
 - **`/blog`** list, **`/blog/[slug]`** article (rich text, share, related).
-- **`/lookbook`** editorial gallery, `/lookbook/[slug]` (optional).
+- **`/lookbook`** (`D-132`) editorial spread flow: full-bleed client-hero cover with overlaid serif title → Up close wide spread → Details 3-up → Worn-beyond-the-wedding duo → Quiet pieces duo → olive craft-notes band → shop-the-edit CTA (`/shop` + `/custom-design`). All 9 jewellery-fit local photos; figures open the shared lightbox. More chapters arrive with client photography (`C-09`).
 
 ### Static/legal
 - `/about`, `/contact` (confirmed details, WhatsApp/map/Facebook, no email), `/faq` (delivery, payment, returns, sizing, care), `/privacy`, `/terms`, `/shipping-returns` (draft policy copy, client/legal approval pending).

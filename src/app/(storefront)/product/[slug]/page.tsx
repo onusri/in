@@ -1,11 +1,10 @@
-import { BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, ChevronDown, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ChapterLabel } from "@/components/common/chapter-label";
-import { Badge } from "@/components/ui/badge";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { VariantSelector } from "@/features/catalog/components/variant-selector";
@@ -77,7 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:px-8 lg:pb-8">
+    <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -86,11 +85,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mt-4 grid gap-8 lg:grid-cols-[52fr_48fr] lg:gap-10">
         <ProductGallery images={product.images} title={product.title} />
 
-        <div className="space-y-6">
-          <div className="space-y-3">
+        <div className="min-w-0 space-y-5">
+          <div className="space-y-2">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-brass-soft" />
               <Link
@@ -100,24 +99,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {product.category.name}
               </Link>
             </div>
-            <h1 className="text-h1 font-medium leading-tight text-ink">{product.title}</h1>
+            <h1 className="font-medium text-h3 text-ink">{product.title}</h1>
             {product.shortDescription ? (
-              <p className="text-muted">{product.shortDescription}</p>
-            ) : null}
-            {product.isMadeToOrder ? (
-              <Badge variant="neutral">Made to order · {product.leadTimeDays ?? 14} days</Badge>
+              <p className="text-sm text-muted">{product.shortDescription}</p>
             ) : null}
           </div>
 
-          <div className="space-y-3">
-            <VariantSelector
-              variants={product.variants}
-              sizeGuideLabel={guide && guideRows.length > 0 ? "Size guide" : undefined}
-            />
-            <WishlistButton productId={product.id} initialWishlisted={wishlisted} />
-          </div>
+          <VariantSelector
+            variants={product.variants}
+            options={product.options}
+            sizeGuideLabel={guide && guideRows.length > 0 ? "Size guide" : undefined}
+            isMadeToOrder={product.isMadeToOrder}
+            leadTimeDays={product.leadTimeDays}
+          />
+          <WishlistButton
+            productId={product.id}
+            initialWishlisted={wishlisted}
+            className="h-12"
+          />
 
-          <div className="grid gap-3 border-y border-border py-5 text-sm text-muted sm:grid-cols-2">
+          <div className="grid gap-3 border-y border-border py-4 text-sm text-muted sm:grid-cols-2">
             <TrustItem icon={<Truck className="size-4" />} text="Delivery across India" />
             <TrustItem icon={<BadgeCheck className="size-4" />} text="Designed in Duliajan" />
             <TrustItem icon={<ShieldCheck className="size-4" />} text="Secure online payment" />
@@ -137,30 +138,29 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             or call {brand.phones[0].label}.
           </p>
 
-          <div>
-            <Accordion title="Details" defaultOpen>
-              {product.description ? <p>{product.description}</p> : null}
-              <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                {product.material ? (
-                  <>
-                    <dt className="text-muted">Material</dt>
-                    <dd>{product.material}</dd>
-                  </>
-                ) : null}
-                {product.occasion ? (
-                  <>
-                    <dt className="text-muted">Occasion</dt>
-                    <dd>{product.occasion}</dd>
-                  </>
-                ) : null}
-                {product.isMadeToOrder ? (
-                  <>
-                    <dt className="text-muted">Lead time</dt>
-                    <dd>{product.leadTimeDays ?? 14} days</dd>
-                  </>
-                ) : null}
-              </dl>
-            </Accordion>
+          {product.material || product.occasion ? (
+            <dl className="divide-y divide-border/70 border-y border-border text-sm">
+              {product.material ? (
+                <div className="flex items-baseline justify-between gap-4 py-2">
+                  <dt className="shrink-0 text-muted">Material</dt>
+                  <dd className="text-right text-ink">{product.material}</dd>
+                </div>
+              ) : null}
+              {product.occasion ? (
+                <div className="flex items-baseline justify-between gap-4 py-2">
+                  <dt className="shrink-0 text-muted">Occasion</dt>
+                  <dd className="text-right text-ink">{product.occasion}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+
+          <div className="divide-y divide-border border-y border-border">
+            {product.description ? (
+              <Accordion title="Details" defaultOpen>
+                <p>{product.description}</p>
+              </Accordion>
+            ) : null}
 
             <Accordion title="Care">
               <p>
@@ -248,10 +248,13 @@ function Accordion({
   id?: string;
 }) {
   return (
-    <details id={id} className="group scroll-mt-28 border-t border-border py-4" open={defaultOpen}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:content-none">
+    <details id={id} className="group scroll-mt-28 py-4" open={defaultOpen}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
         {title}
-        <span className="text-muted transition-transform group-open:rotate-45">+</span>
+        <ChevronDown
+          className="size-4 shrink-0 text-muted transition-transform motion-safe:duration-200 group-open:rotate-180"
+          aria-hidden="true"
+        />
       </summary>
       <div className="mt-3 space-y-2 text-sm text-muted">{children}</div>
     </details>

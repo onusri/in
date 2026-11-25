@@ -3,7 +3,6 @@
 import { ChevronDown, Gem, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { ChapterLabel } from "@/components/common/chapter-label";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGridClient } from "@/features/catalog/components/product-grid-client";
@@ -26,6 +25,7 @@ import {
 } from "@/features/catalog/lib/shop-filter";
 
 import { ActiveFilterChips } from "./active-filter-chips";
+import { CatalogTitleBar } from "./catalog-title-bar";
 import { ShopFilterSidebar } from "./shop-filter-sidebar";
 
 export type ShopCatalogProps = {
@@ -35,11 +35,12 @@ export type ShopCatalogProps = {
   basePath?: string;
   preserveParams?: Record<string, string | undefined>;
   title?: string;
-  label?: string;
   headingAs?: "h1" | "h2";
   hiddenGroups?: ShopFilterGroup[];
   emptyTitle?: string;
   emptyDescription?: string;
+  /** Grid columns override (e.g. account wishlist keeps 2 columns beside the rail). */
+  gridClassName?: string;
 };
 
 export function ShopCatalog({
@@ -49,11 +50,11 @@ export function ShopCatalog({
   basePath = "/shop",
   preserveParams = {},
   title = "All jewellery",
-  label = "Shop",
   headingAs = "h1",
   hiddenGroups = [],
   emptyTitle,
   emptyDescription,
+  gridClassName,
 }: ShopCatalogProps) {
   const options = useMemo(() => buildShopFilterOptions(products), [products]);
   const [filters, setFilters] = useState<ShopFilterState>(() =>
@@ -177,19 +178,14 @@ export function ShopCatalog({
   }
 
   const pieceCountLabel = (count: number) => `${count} ${count === 1 ? "piece" : "pieces"}`;
-  const Heading = headingAs;
 
   return (
     <>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <ChapterLabel label={label} />
-          <Heading className="mt-2 font-display text-h2 text-ink">{title}</Heading>
-        </div>
-        <p aria-live="polite" className="text-xs tracking-wide text-muted uppercase tabular-nums">
-          {pieceCountLabel(visibleProducts.length)}
-        </p>
-      </div>
+      <CatalogTitleBar
+        title={title}
+        count={pieceCountLabel(visibleProducts.length)}
+        headingAs={headingAs}
+      />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10">
         <aside
@@ -237,7 +233,11 @@ export function ShopCatalog({
 
           <div className={chips.length > 0 ? "mt-6" : undefined}>
             {visibleProducts.length > 0 ? (
-              <ProductGridClient products={visibleProducts} wishlistedIds={wishlistedIds} />
+              <ProductGridClient
+                products={visibleProducts}
+                wishlistedIds={wishlistedIds}
+                className={gridClassName}
+              />
             ) : (
               <EmptyState
                 icon={<Gem className="size-5" aria-hidden="true" />}

@@ -7,7 +7,13 @@ import { auth } from "@/lib/auth";
 import type { ProductCardData } from "../queries";
 import { ProductGridClient } from "./product-grid-client";
 
-export async function ProductGrid({ products }: { products: ProductCardData[] }) {
+export async function ProductGrid({
+  products,
+  className,
+}: {
+  products: ProductCardData[];
+  className?: string;
+}) {
   if (products.length === 0) {
     return (
       <EmptyState
@@ -26,5 +32,5 @@ export async function ProductGrid({ products }: { products: ProductCardData[] })
       )
     : new Set<string>();
 
-  return <ProductGridClient products={products} wishlistedIds={Array.from(wishlisted)} />;
+  return <ProductGridClient products={products} wishlistedIds={Array.from(wishlisted)} className={className} />;
 }

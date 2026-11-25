@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getOrderForConfirmation } from "@/features/checkout/queries";
 import { brand } from "@/lib/brand";
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 export const metadata: Metadata = {
   title: "Order confirmed",
@@ -69,6 +70,9 @@ export default async function OrderConfirmationPage({
                     alt={item.title}
                     fill
                     sizes="64px"
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={IMAGE_BLUR_PLACEHOLDER}
                     className="object-cover"
                   />
                 ) : null}

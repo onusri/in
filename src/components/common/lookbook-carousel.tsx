@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { cn } from "@/lib/cn";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 export type LookbookImage = {
   src: string;
@@ -125,6 +126,8 @@ export function LookbookCarousel({ images }: { images: LookbookImage[] }) {
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 48vw, 86vw"
+                  placeholder="blur"
+                  blurDataURL={IMAGE_BLUR_PLACEHOLDER}
                   className="object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
                 />
               </div>
@@ -284,6 +287,8 @@ function LookbookLightbox({
               alt={image.alt}
               fill
               sizes="100vw"
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_PLACEHOLDER}
               className="object-contain"
             />
           </div>

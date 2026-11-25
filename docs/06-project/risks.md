@@ -1,7 +1,7 @@
 # Risk Register
 
 **Status:** LIVING
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-25
 
 L = likelihood, I = impact (High/Med/Low). Score = L×I (H/M/L). Owner is who acts on it.
 Review weekly; update status.
@@ -23,6 +23,10 @@ Review weekly; update status.
 | R-013 | Client review delays | M | M | ≤3-day review SLA in comms plan; async approvals | Client | Open |
 | R-014 | Third-party outage (Razorpay/ImageKit/Neon) | L | H | Status monitoring; graceful errors; retries; provider SLAs | Dev | Open |
 | R-015 | SMS/OTP deliverability & DLT registration snags | M | M | Start DLT early; email-OTP fallback | Client + Dev | Open |
+| R-016 | Support scope added after sign-off (`D-131`); build effort and staffing may slip launch | M | H | `CR-001` with impact; build inside admin/content phases; train client staff early; keep v1 support scope fixed (no live chat/AI) | Dev + Client | Open |
+| R-017 | Notification fatigue or low opt-in after browser permission prompts | M | M | Value-first copy, soft prompt with cooldown, per-category preferences, quiet hours/frequency caps, easy opt-out; measure opt-in/opt-out | Dev + Client | Open |
+| R-018 | Browser/platform constraints and FCM changes (iOS Home Screen only, permission requires a gesture, token expiry) | M | M | Consent UI only on gesture, honest iOS guidance, feature flag, stale-token cleanup, email/account remain authoritative | Dev | Open |
+| R-019 | Password auth raises brute-force and reset-abuse risk; production reset is disabled until real OTP ships | M | H | scrypt hashes, constant-time verify, 5-failure/15-minute lockout, generic errors, dev-only reset gate; complete `Q-021` (rate limits + session revocation) before enabling reset | Dev | Open |
 
 ## Review cadence
 

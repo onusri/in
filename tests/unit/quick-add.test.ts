@@ -10,6 +10,7 @@ function variant(id: string, inStock: boolean): ProductVariantData {
     pricePaise: 100_000,
     compareAtPricePaise: null,
     inStock,
+    optionValueIds: [],
   };
 }
 

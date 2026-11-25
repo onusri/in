@@ -1,7 +1,7 @@
 # UI Audit — Storefront & Admin
 
 **Status:** CONFIRMED — Waves A–D executed 2026-11-22; remaining items and dependencies tracked below.
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 **Scope:** storefront + admin, docs-to-code comparison against `theme-instructions.md`,
 `design-language.md`, `brand-guidelines.md`, and `ui-inventory.md`.
 
@@ -97,6 +97,15 @@
 | UI-41 | P1 | Admin/Nav | Categories had no management screen; shop/mobile/footer/search category links were hardcoded (`FR-ADM-05`) | `src/app/admin/categories/**`; `shop-menu`, `mobile-menu`, `site-footer`, search page; PLP metadata | DONE - CRUD + archive guard, DB-driven category/collection nav, category SEO metadata (`D-107`) |
 | UI-42 | P1 | Admin | Settings had code defaults and DB overrides but no admin screen or audit trail (`FR-ADM-10`/`FR-ADM-11`) | `/admin/settings`, `/admin/settings/audit`; `SettingAudit` | DONE - live settings hub, rupee inputs, RBAC, append-only audit + restore, announcement expiry (`D-108`); COD keys removed (`D-109`) |
 | UI-43 | P1 | Checkout | COD had to be removed completely and checkout paused until Razorpay (`D-109`) | checkout files, settings, admin orders, policy/FAQ copy | DONE - COD UI/code/data removed; checkout shows a paused state; pan-India copy (`D-110`) |
+| UI-51 | P2 | Catalogs | Listing headers used a separate section `ChapterLabel` + `text-h2` title + isolated count instead of the compact single-line editorial strip | `shop-catalog.tsx`, `search/page.tsx`, `account/wishlist/page.tsx` | DONE - shared `CatalogTitleBar` on every listing; `label` prop dropped (`D-125`); revised same-day to the quiet grammar — transparent on bone, ink serif sentence-case title, muted count, `brass-soft` hairline, 64px — after the olive band read as a third dark band stealing focus (`D-126`) |
+| UI-52 | P1 | PDP | PDP buried the purchase below an oversized `text-h1` title, cover-cropped gallery with no lightbox, a single unlabeled variant badge, and a lone related card in a 4-column void | `product/[slug]/page.tsx`, `product-gallery.tsx`, `product-lightbox.tsx`, `variant-selector.tsx`, `wishlist-button.tsx`, `product-grid.tsx` | DONE - first-viewport 52/48 buy interface (`D-127`): sticky contain gallery + lightbox, grouped variant selectors with disabled combos, price/compare/discount/GST, availability line, `text-h3` title, trust grid, compact specs, chevron accordions, balanced related layout |
+| UI-53 | P2 | Lookbook | Lookbook page was a static hero + 4 thumbnails underselling the house | `lookbook/page.tsx`, `lookbook/lookbook-gallery.tsx` | DONE - editorial spread flow (cover, 4 chapters, craft band, shop-the-edit CTA); all 9 jewellery-fit local photos, outfit files excluded (`D-132`); figures open the shared lightbox |
+| UI-54 | P1 | Auth & profile | OTP-only sign-in with no password, no name capture, read-only profile, and no checkout profile gate | `login/page.tsx`, `forgot-password/page.tsx`, `account/profile/page.tsx`, account layout/overview, `checkout/page.tsx`, profile/password/checkout forms | DONE - password + OTP tabs, reset via one-time code, post-create name prompt, editable name, add/change password, account prompts, checkout name step (`D-145`) |
+| UI-55 | P1 | Auth | `/signup` redirected to `/login`, which showed a Password tab but no way to create a password; no dedicated register page | `register/page.tsx`, `register/layout.tsx`, `login/page.tsx`, `signup/page.tsx`, `top-bar.tsx` | DONE - dedicated OTP-only `/register`, header + legacy links point to it, login is for returning users with a create-account link, registration lands on the profile prompt (`D-146`) |
+| UI-56 | P1 | Auth | All three auth pages offered a direct Continue/Verify button with no code-request step; no resend or change-identifier controls | `login/page.tsx`, `register/page.tsx`, `forgot-password/page.tsx`, `use-otp-request.ts`, `otp-actions.ts`, `otp-service.ts` | DONE - send → verify steps, 30s resend countdown, change identifier, 5-minute expiry copy, dev-code hint, challenge-backed single-use verification (`D-147`) |
+| UI-57 | P1 | Auth | Registering with an existing email/phone silently signed into the existing account, looking like a new account was created | `register/page.tsx`, `account/page.tsx`, `lib/auth.ts` | DONE - one-session `isNewUser` claim; new accounts go to the profile prompt, existing accounts land on the account notice "already have an account" with no duplicate and unchanged details (`D-148`) |
+| UI-58 | P1 | Account | Old tab-bar account was a generic dashboard, not a boutique room | `account/layout.tsx`, `account-nav.tsx`, `account/page.tsx`, `account/profile`, `account/security`, `account/orders`, `account/returns`, `account/notifications` | DONE - two-column shell with grouped rail + mobile list, personalised overview, real-name profile, security page, status-filtered cards, honest returns desk + notifications register; no mocks (`D-149`) |
+| UI-59 | P1 | Auth | Wrong credentials/OTP appeared to reload with no message because Auth.js returns HTTP 200 + `error`; malformed phone/email was only rejected server-side | `login/page.tsx`, `register/page.tsx`, `forgot-password/page.tsx`, `auth-result.ts`, `identifier.ts` | DONE - `isSignInFailure` handles missing/error/session results; inline credential + code errors; shared identifier validation before send/sign-in with `aria-invalid` (`D-150`) |
 
 ## 4. Execution waves
 
@@ -184,11 +193,275 @@ feature-building session; the UI session only prepares layout space where nothin
 - Historical COD decisions/meeting notes and the `CodRule`/`CodOtp` tables in old migrations are
   intentionally retained; `D-109`/`D-110` supersede them.
 
+### 2026-11-24 — Catalog title strip (`D-125`)
+
+- `npm run typecheck` — pass.
+- `npm run lint` — pass.
+- `npm test` — 76/76 pass.
+- Smoke on the running dev server: `/shop` → 200 (strip with 6 pieces); `/shop/necklaces`,
+  `/collections/bridal`, `/search?q=dhulbiri`, `/search` → 200 with the strip;
+  `/account/wishlist` → 307 to `/login` when signed out (auth guard).
+- Rendered `/shop` HTML verified: breadcrumb → single-line olive strip (h1 + live count) →
+  filter grid inside the same container. No filter, card, or header changes.
+
+### 2026-11-24 — Catalog title strip quiet revision (`D-126`)
+
+- Bridge review: the shipped olive band photographed as a third dark band competing with
+  the header and pulling focus off the products; all-caps Cinzel Decorative contradicted
+  the sentence-case heading rule (`03-design/design-language.md` §3).
+- Fix reuses existing tokens only — no new colour plate (`D-049`/`D-051`, `D-081`).
+- `npm run typecheck` — pass. `npm run lint` — pass.
+- Smoke: `/shop`, `/shop/necklaces`, `/collections/bridal`, `/search?q=dhulbiri` → 200 with
+  the quiet strip; old olive-strip markup confirmed absent from rendered `/shop` HTML.
+
+### 2026-11-24 — PDP redesign (`D-127`)
+
+- Scope: `/product/[slug]` route + PDP-owned components only (`product-gallery`,
+  `product-lightbox`, `variant-selector`); additive optional props on `WishlistButton`
+  (`className`) and `ProductGrid`/`ProductGridClient` (`className`); data-only additive
+  exposure of option groups + `optionValueIds` (no schema change). No header/home/listing
+  changes; cart/wishlist/pricing logic untouched.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass (9 new
+  `variant-combinations` unit tests).
+- Smoke on the running dev server: `/product/dhulbiri-gold-necklace` → 200. Rendered HTML
+  verified: single h1 (`text-h3`), `52fr/48fr` grid, sticky contain gallery, `Length` option
+  group from live data, in-stock availability line, wishlist `h-12`, divided accordions,
+  1-item related constrained to two columns, JSON-LD intact.
+- Viewport note: title-to-Add-to-cart block fits at 768px height; full panel incl. specs fits
+  at 900px and above; gallery height capped via `clamp()` so imagery stays large without
+  pushing the panel. Honest limit, not a defect — recorded here.
+- Remaining: visual sign-off at 1920×1080 / 1600×900 / 1366×768 / 360×800 by the bridge
+  person; gallery lightbox fulfils the lightbox portion of `UI-24` (coupon/pagination/
+  availability stay open).
+
+### 2026-11-24 — Lightbox magnifier revision (`D-128`)
+
+- Bridge feedback: zooming in the shipped lightbox produced scrollbars. Zoom is now a
+  hover magnifier (cursor-following pan, `overflow-hidden` always, no click toggle, no
+  zoom buttons); touch keeps drag-pan / swipe / tap-toggle.
+- `npm run typecheck` — pass. `npm run lint` — pass. `/product/bridal-cocktail-ring` → 200
+  with no zoom-button markup and no pre-applied scale in the server HTML.
+- Pointer behaviour (hover pan smoothness, touch tap/swipe) needs a real browser pass by
+  the bridge person — recorded here, not assumed.
+
+### 2026-11-24 — Related cards back to standard size (`D-129`)
+
+- Bridge review: card heights differed between the 3/4-column contexts. Cause: the
+  `D-127` two-column constraint enlarged 1–2 related cards beyond shop size; the rest is
+  inherent width-driven 1:1 scaling (locked `D-117`). Fix: constraint reverted — all grids
+  share identical responsive columns. Literal fixed-px heights rejected (spec conflict +
+  mobile proportionality).
+- `npm run typecheck` — pass. `npm run lint` — pass. PDP renders 200 with the standard
+  grid and no constraint classes.
+
+### 2026-11-24 — Lookbook page rebuilt (`D-132`)
+
+- Static hero + 4 thumbnails replaced with an editorial spread flow (cover, 4 chapters,
+  craft band, shop-the-edit CTA). All 9 jewellery-fit local photos curated — 3 shown for
+  the first time (`earrings-market`, `bangle-gold-single`, `necklace-kundan-set`); 5
+  lehenga/outfit files excluded (`D-103`); no stock downloads; `C-09` recorded for more.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass. `/lookbook` → 200 with cover, all chapters, craft band, CTAs,
+  and lightbox triggers verified in HTML.
+
+### 2026-11-24 — Listing skeleton audit (no new decision — conformance to `D-124`/`D-126`)
+
+- Findings: `shop/[category]` and `collections/[slug]` skeletons still showed the old
+  header (title + description + isolated count), a filter bar instead of the sidebar rail,
+  and `aspect-[4/5]` card mats while product cards are 1:1; `/shop`, `/search`, and
+  `/account/wishlist` had no `loading.tsx` at all; cart skeleton grid gaps and summary
+  shape drifted from the page.
+- Fix: shared `CatalogLoadingSkeleton` (breadcrumb + quiet strip + mobile filter button +
+  desktop sidebar rail + 1:1 card skeletons with action rows) used by all five listing
+  loading states; wishlist variant omits the breadcrumb and renders 4 cards; cart
+  skeleton matches the page grid, header count, and bordered summary card.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass, all routes intact.
+
+### 2026-11-24 — Image + loading performance pass (`D-133`)
+
+- Images: shared brand-toned blur placeholder on every `next/image` (cards, gallery,
+  lookbooks, collections, story/about/custom, cart, order, quick-view); `priority` kept
+  on LCP (home/lookbook heroes, PDP main); explicit `loading="lazy"` below the fold;
+  `sizes` verified per grid; AVIF-first via `next.config`; home hero alt rewritten
+  jewellery-only (`D-103`). Decorative monograms and print packing-slip left alone.
+- Loading: new `loading.tsx` for home, collections index, and checkout; shared
+  `ProductCardSkeleton` extracted for reuse. Account pages skipped (user-scoped, fast).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass. Smoke: `/`, `/collections`, `/checkout`, `/shop`,
+  `/lookbook` → 200; blur placeholder confirmed in rendered `/shop` HTML.
+
+### 2026-11-24 — Home testimonials section (`D-134`)
+
+- New chapter 05 "Happy customers / What customers say" between brand story (04) and
+  bespoke (renumbered 06; lookbook 07); native snap-track quote carousel with photo
+  avatars (downloaded Pexels portraits, credited), star ratings, arrows, progress, and
+  counter; no autoplay; reduced motion respected.
+- Demo quotes/names flagged in code and docs; genuine reviews + photo consent logged as
+  `C-36`; stale "Kesaxun bride" home carousel caption corrected to "The bridal edit"
+  (`D-121` compliance).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass. `/` → 200 with section, all 3 photos, and 05 numbering
+  verified in HTML.
+
+### 2026-11-24 — Bag terminology unified (`D-135`)
+
+- Buttons said "cart" while the page title and `site-copy.md` already said "bag".
+  Customer-facing copy unified: Add to bag, Added to your bag, View bag, header
+  `Bag (N items)`, cookie copy; living copy docs (`site-copy.md`,
+  `content-style-guide.md`, `ui-inventory.md`, `theme-instructions.md`,
+  `design-language.md`, guardrails register) aligned. Routes, code identifiers, DB,
+  requirement IDs, and historical records keep `cart`.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  PDP + PLP render 200 with "Add to bag" and zero "Add to cart" leftovers.
+
+### 2026-11-24 — Title strip rollout to Bag + Collections (`D-136`)
+
+- Bag and collections index still used the old `ChapterLabel` + display-title headers.
+  Both now use the shared quiet strip with breadcrumbs (bag: piece count; collections:
+  collection count with the standfirst kept as a lede). Header ghost link moved into the
+  order summary as Continue shopping; empty-bag message steps down to h2; skeletons
+  updated. Editorial/split pages and checkout intentionally untouched.
+- `npm run typecheck` — pass. `npm run lint` — pass. `/cart` and `/collections` → 200
+  with strip, breadcrumb, and counts verified in HTML (populated-bag summary link
+  verified statically — the dev bag is empty).
+
+### 2026-11-24 — Bag quick-view drawer (`D-137`)
+
+- Header bag icon opened the full `/cart` page; adding to bag left the customer
+  staring at a button. Now: native-dialog sheet (full-screen mobile, 28rem rail),
+  full line list with compact steppers + remove, live count + subtotal (incl. GST),
+  View bag / Checkout, auto-open on every add-to-bag (quick view closes first).
+  State in one provider; lazy `fetchCart` on open (no query until asked); dialog
+  gives focus trap + Escape + focus return; slide-in is motion-safe.
+- Build broke mid-task: unconditional `createPortal(..., document.body)` crashed
+  prerendering (`document is not defined`). Fixed via `useSyncExternalStore`
+  client-only mount (no lint-forbidden set-state-in-effect, no hydration mismatch).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass. Home renders 200 with the drawer trigger in the header.
+  Drawer open/fetch/select flows need a real browser pass — recorded here.
+
+### 2026-11-24 — Drawer auto-open removed (`D-138`)
+
+- Issue: the drawer popped open after every add-to-bag, nagging on repeat adds.
+- Fix: manual open only (header trigger); inline confirmation restored on all three
+  add paths with error styling kept distinct from success.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass.
+
+### 2026-11-24 — Drawer data goes optimistic + cached (`D-139`)
+
+- Issue: every drawer open and every stepper tap cost full server roundtrips plus a
+  whole-page `router.refresh()`.
+- Fix: cached bag in provider (instant reopen + silent refresh); `useOptimistic`
+  steppers converging via one silent refetch; context-driven header count from
+  mutation results; no `router.refresh()` in cart flows (bag page unaffected — it stays
+  server-rendered and fresh per navigation).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 85/85 pass.
+  `npm run build` — pass. Home renders 200 with the trigger.
+
+### 2026-11-24 — Sitewide toast system, unwired (`D-140`)
+
+- Reusable `ToastProvider` in the root layout (all routes, incl. admin): queue-capped
+  newest-first toasts with title/description/variant/action/duration, 4.5s auto-dismiss
+  with hover/focus pause, progress hairline, 44px close, `status`/`alert` semantics.
+- Positioned bottom-center clearing the mobile sticky buy bar; pointer-transparent
+  viewport, never takes focus, never blocks exploration. Deliberately NOT integrated
+  into any action — expected first uses: post-add-to-bag View-bag prompt, wishlist
+  add, small-action confirmations.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 92/92 pass
+  (7 new queue unit tests). `npm run build` — pass. Home renders 200 (viewport mounts
+  empty — zero visual change until first use).
+
+### 2026-11-24 — Toast integrations, best-fit only (`D-141`)
+
+- Wishlist toggle toasts (save + View-wishlist action; silent inside the quick-view
+  dialog); PDP add-to-bag toasts (replaces inline success; errors stay inline).
+  Cards, quick-view, and newsletter keep their existing inline feedback — no double
+  announcements.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 92/92 pass.
+  `npm run build` — pass. PDP + home → 200. Toast timing/feel needs a browser pass.
+
+### 2026-11-24 — Toast audit closed, primitive recorded (`D-142`)
+
+- Full action audit: every other flow already has correct in-context feedback
+  (cards button state, quick-view/newsletter inline, address/cart visible changes,
+  auth inline + redirect, admin internal conventions) — toasts there would double
+  or hide. No further integrations; onusri-project skill now names the toast
+  primitive as canonical so future sessions reuse it instead of inventing anew.
+- No code changed; verification is the `D-141` green run (typecheck/lint/tests
+  92/92/build all passing).
+
+### 2026-11-24 — Footer Policies column (`D-143`)
+
+- Six columns at `lg+`: Policies lists Disclaimer, Shipping, Privacy, Terms,
+  Returns & Refunds, Cancellation, Exchange — every link lands on a real page
+  covering it; Buyback omitted until the business confirms such a policy.
+  Help trimmed to Contact / FAQ / Size Guide. Bottom-bar Privacy/Terms stay.
+- `npm run typecheck` — pass. `npm run lint` — pass. `/shop` → 200 with the new
+  column and zero dead policy links in HTML.
+
+### 2026-11-24 — Bottom bar payment marks (`D-144`)
+
+- Bottom bar swaps duplicated Privacy/Terms links for UPI/Visa/Mastercard/RuPay
+  acceptance marks (downloaded brand SVGs on white pills; licences recorded).
+  No live-payment claim while checkout stays paused.
+- `npm run typecheck` — pass. `npm run lint` — pass. `/shop` → 200 with marks
+  rendered and no bottom-bar legal nav.
+
+### 2026-11-24 — Customer account portal rebuilt (`D-149`)
+
+- Old tab-bar account retired for a boutique room: 240px grouped rail with identity
+  + bottom sign-out (desktop), stacked identity + vertical list (mobile). New
+  overview (greeting, 3 real stats, recent 3 with covers, quick links), Personal
+  Information (real name edit), Login & Security (real password set/change),
+  status-filtered order cards, order-detail returns CTA, honest Returns desk
+  (policy + eligible DELIVERED orders + WhatsApp/call initiation, no RMA backend)
+  and Notifications register (always-on transactional + newsletter path, no
+  toggles). No mock data, no fake submissions, no invented fields.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 92/92 pass
+  (parallel session may have added suites since). `npm run build` — pass.
+  Signed-out requests correctly redirect to `/login`; full visual + interaction
+  pass needs a signed-in browser session (bridge QA).
+- Note: a parallel session is active in auth/profile territory (`D-145`–`D-148`);
+  overlapping files verified intact at handover; coordinate before converging.
+
+### 2026-11-24 — Universal form system + address drawer (`D-151`)
+
+- Shared `Field` (label/required/hint/error), `Checkbox` (native, 44px, brand
+  accent), and `Drawer` (native dialog rail + sticky footer + guard-routed close)
+  primitives; address editor moved into the drawer with dirty-disabled Save,
+  discard confirmation, inline delete confirmation, proper autocomplete/input
+  types, and a read-only India row. Inputs stay at the established `h-11`
+  (44px touch targets beat the brief's 48–52px suggestion — documented, not silent).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
+  `npm run build` — pass. `/account/addresses` resolves behind auth; no
+  fabrication — all writes go through the existing address actions.
+
+### 2026-11-24 — Address drawer refinement (`D-152`)
+
+- Hints moved below inputs (Field default — no more hint-driven misalignment);
+  phone gets an integrated +91 prefix with paste normalisation before Zod checks;
+  state is a datalist of Indian states/UTs; country is a read-only Field; disabled
+  buttons use solid `bg-border`/`text-muted` instead of 50% opacity.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
+  `npm run build` — pass. Signed-in browser pass still with the bridge person.
+
+### 2026-11-24 — Premium mini-cart refinement (`D-153`)
+
+- 480px rail, linked 80px thumbs, right-aligned prices + struck compare-at totals,
+  sold-out/low-stock stepper states, live threshold-driven shipping meter with an
+  unlocked success state, sticky footer with solid-olive checkout CTA, and the
+  "Your bag is waiting" empty state. Threshold read live (DB override aware) —
+  never hardcoded.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
+  `npm run build` — pass. Browser feel pass belongs with the bridge person.
+
 ## 6. Definition of done (per fix)
 
 - Uses semantic tokens; all states (hover/focus/active/disabled/loading/error).
 - Responsive at 360 / 768 / 1280; touch targets ≥ 44px.
-- WCAG 2.1 AA contrast; keyboard-operable; reduced-motion respected.
+- WCAG 2.1 AA contrast verified; keyboard-operable; reduced-motion respected.
 - Docs updated in the same session; typecheck + lint green.
 
 

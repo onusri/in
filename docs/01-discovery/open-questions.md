@@ -1,7 +1,7 @@
 # Open Questions
 
 **Status:** OPEN (living document)
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Status values: `OPEN` · `ANSWERED` · `BLOCKING` (stops work) · `DEFERRED`.
 Owner is who must answer. When answered, record the answer inline and also log the
@@ -26,6 +26,11 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-015 | Legal pages needed: privacy, T&C, shipping/returns, contact — client-provided or drafted? | Client | Launch compliance | ANSWERED |
 | Q-016 | Is Onusri an Assamese jewellery brand only, or should the site also include outfits (sarees, lehengas, kurta sets, dupattas) as planned in `D-016`? Public profiles describe a jewellery store. | Client | Catalogue taxonomy, homepage, copy, photography brief | ANSWERED (`D-085`, refined by `D-103` — jewellery only) |
 | Q-017 | Confirm the public brand details before publishing: brand spelling (Axomiya/Akhomiya), phone numbers, store address/hours, email, Instagram profile, WhatsApp, and the wedding-season promotion (through 27 Nov 2026). | Client | Contact/footer/social links, promo content, structured data | ANSWERED |
+| Q-018 | Support operations: grievance officer name/designation/contact, confirm public support hours, support mailbox/alias use, ticket retention period, and legal sign-off on response targets (Consumer Protection (E-Commerce) Rules, 2020) | Client / legal | Launch compliance, support pages | OPEN |
+| Q-019 | Social feed: does the client plan an Instagram professional account (who owns it), and is an Instagram feed on a dedicated page wanted? | Client / bridge | Social links, content scope, privacy | OPEN (recommendation: defer; `08-meetings/2026-11-24-instagram-feed.md`) |
+| Q-020 | Notification operations: Firebase project creation/ownership, quiet-hours defaults, guest token retention, admin approval for marketing pushes, DPDP/privacy review of consent copy | Client / legal | v1.1 build | OPEN |
+| Q-021 | Auth production hardening: real OTP send/verify (MSG91/email), password-reset rate limits, JWT-session revocation on password reset, and the policy for changing verified identifiers | Client / Dev | Before OTP goes live | OPEN |
+| Q-022 | Account identity linking: a customer using both email and phone can create two separate accounts; define verification and merge policy | Client / Dev | Account consolidation, support | OPEN |
 
 ---
 
@@ -67,5 +72,28 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 - **Commerce corrections — 2026-11-23** (`08-meetings/2026-11-23-cod-removal-pan-india.md`):
   - **COD is removed entirely**; Razorpay-only, checkout paused until Razorpay (`D-109`).
   - Shipping is **pan-India**, not Assam/Northeast-only (`D-110`).
+- **Domain — 2026-11-24** (`08-meetings/2026-11-24-domain-registrar.md`):
+  - `onusri.in` is the fixed domain; buy at **GoDaddy India** in the client's own account; Vercel
+    cannot sell `.in` (`D-130`). Registration remains a client deliverable (`C-02`).
+- **Customer support — 2026-11-24** (`08-meetings/2026-11-24-customer-support.md`):
+  - In-house support inbox + help centre are **v1 Must**, staffed by the client team (`D-131`).
+  - `Q-018` remains open for grievance-officer details, retention and legal sign-off.
+- **Instagram feed — 2026-11-24** (`08-meetings/2026-11-24-instagram-feed.md`):
+  - Client has no Instagram (`D-088`); the old Basic Display API retired 4 Dec 2024. Recommendation:
+    defer; link + curated Lookbook content first, official API feed post-launch at most. No scope
+    change (`Q-019`).
+- **Browser notifications - 2026-11-24** (`08-meetings/2026-11-24-browser-notifications.md`):
+  - Firebase Cloud Messaging push is **v1.1, after launch** (`D-143b`), consent-first, guests + accounts.
+  - `Q-020` remains open for Firebase project details, quiet hours, retention, campaign approval and
+    privacy review.
+- **Account profile + password - 2026-11-25** (`08-meetings/2026-11-25-account-profile-password.md`):
+  - Profile completion + optional password auth built (`D-145`); OTP send remains the dev scaffold.
+  - `Q-021` tracks production auth hardening before OTP goes live.
+- **OTP request/verify - 2026-11-25** (`08-meetings/2026-11-25-otp-request-flow.md`):
+  - Two-step send/verify with hashed, expiring, single-use challenges (`D-147`).
+  - Production delivery still pending (`C-05`); per-IP limits and session revocation remain in `Q-021`.
+- **Existing identifier - 2026-11-25** (`08-meetings/2026-11-25-existing-account.md`):
+  - Existing email/phone signs into the same account with a visible notice; no duplicate (`D-148`).
+  - Email and phone are not linked yet (`Q-022`).
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

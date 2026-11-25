@@ -5,6 +5,7 @@ import { Gem, Hammer, MessageCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 export const metadata: Metadata = {
   title: "Bespoke Assamese Jewellery",
@@ -65,6 +66,9 @@ export default function CustomDesignPage() {
             alt="Bride wearing layered Assamese bridal jewellery and henna"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="lazy"
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_PLACEHOLDER}
             className="object-cover"
           />
         </div>

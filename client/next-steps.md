@@ -17,6 +17,8 @@ Here is exactly what happens next, and who does what.
 - **Language:** English.
 - **Contact:** both phones, WhatsApp, Duliajan address, store hours, Facebook; no public email.
 - **Launch offer:** 10% off selected bridal pieces, through 27 November 2026.
+- **Domain:** **onusri.in** — to be purchased by you at GoDaddy in your own account; we connect it to the site.
+- **Support:** an in-site support inbox and help centre at launch, run by your team during store hours; WhatsApp and phone for urgent queries.
 
 ## On your side (client)
 
@@ -30,6 +32,9 @@ Here is exactly what happens next, and who does what.
 | 6 | Complete **Razorpay KYC** | Online payments cannot go live without it | This week |
 | 7 | Review the **legal page drafts** (privacy, terms, shipping & returns) | Launch compliance | Before launch |
 | 8 | Share the **exact Google Maps place link** (optional) | We are using a map search link meanwhile | When available |
+| 9 | Buy **onusri.in** at GoDaddy (India) in your own account, then share DNS access | Your website address; needed for launch | Before launch |
+| 10 | Provide your **grievance officer** name/designation/contact and approve the support policy | Consumer-protection compliance | Before launch |
+| 11 | Nominate **support staff** for training on the admin inbox | Your team will handle customer support | Before launch |
 
 ## On our side (developer)
 
@@ -40,13 +45,15 @@ Here is exactly what happens next, and who does what.
 | 3 | Admin orders and product/inventory management | Built |
 | 4 | Categories, collections, navigation and seed data updated to the **jewellery-only** Assamese range | Done |
 | 5 | Enable Razorpay checkout and pan-India shipping; add the launch promotion | In progress |
-| 6 | Remaining admin sections, Razorpay, content pages, launch hardening | Next |
+| 6 | Support inbox and help centre, remaining admin sections, content pages, launch hardening | Next |
 
 ## What we need to launch
 
 - Final product photos, or approval to launch with what is ready.
 - Size charts, SKU data, GST table, and Shiprocket pan-India serviceability.
 - Razorpay KYC completed.
+- Domain **onusri.in** registered and DNS access shared.
+- Grievance officer details provided and support staff trained.
 - Legal pages reviewed and approved.
 
 We can keep building with placeholders while these arrive, but launch requires the real content.

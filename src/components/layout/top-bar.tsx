@@ -37,7 +37,7 @@ export function TopBar({ signedIn, announcement }: { signedIn: boolean; announce
               <Link href="/login" className={cn("inline-flex", linkClassName)}>
                 Login
               </Link>
-              <Link href="/signup" className={cn("hidden sm:inline-flex", linkClassName)}>
+              <Link href="/register" className={cn("hidden sm:inline-flex", linkClassName)}>
                 Register
               </Link>
             </>

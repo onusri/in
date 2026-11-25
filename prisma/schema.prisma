@@ -77,6 +77,11 @@ enum NewsletterStatus {
   UNSUBSCRIBED
 }
 
+enum OtpChannel {
+  EMAIL
+  PHONE
+}
+
 // ───────────────────────────── Catalog ─────────────────────────────
 
 model Category {
@@ -276,6 +281,9 @@ model Customer {
   phone         String?            @unique
   email         String?            @unique
   name          String?
+  passwordHash  String?
+  failedLoginAttempts Int          @default(0)
+  lockedUntil   DateTime?
   emailVerified DateTime?
   addresses     Address[]
   carts         Cart[]
@@ -286,6 +294,20 @@ model Customer {
   redemptions   CouponRedemption[]
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
+}
+
+model OtpChallenge {
+  id         String      @id @default(cuid())
+  identifier String
+  channel    OtpChannel
+  codeHash   String
+  attempts   Int         @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime    @default(now())
+
+  @@index([identifier, createdAt])
+  @@index([expiresAt])
 }
 
 model NewsletterSubscriber {

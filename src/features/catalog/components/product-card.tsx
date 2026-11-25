@@ -3,14 +3,15 @@
 import { Check, Eye, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { WishlistButton } from "@/features/accounts/components/wishlist-button";
 import { addToCart } from "@/features/cart/actions";
+import { useCartDrawer } from "@/features/cart/components/cart-drawer";
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 import { getQuickAddState } from "../lib/quick-add";
 import type { ProductCardData } from "../queries";
@@ -26,7 +27,7 @@ export function ProductCard({
   onWishlistChange: (wishlisted: boolean) => void;
   onQuickView: (trigger: HTMLElement) => void;
 }) {
-  const router = useRouter();
+  const { noteItemCount } = useCartDrawer();
   const quickAdd = getQuickAddState(product.variants);
   const [added, setAdded] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,15 +51,15 @@ export function ProductCard({
           setError(
             result.error === "OUT_OF_STOCK"
               ? "This piece just sold out."
-              : "Could not add to cart. Please try again.",
+              : "Could not add to bag. Please try again.",
           );
           return;
         }
 
         setAdded(true);
-        router.refresh();
+        noteItemCount(result.itemCount);
       } catch {
-        setError("Could not add to cart. Please try again.");
+        setError("Could not add to bag. Please try again.");
       }
     });
   }
@@ -69,7 +70,7 @@ export function ProductCard({
       ? "Sold out"
       : quickAdd.mode === "choose"
         ? "Choose options"
-        : "Add to cart";
+        : "Add to bag";
 
   const discountPercent =
     product.compareAtPricePaise && product.compareAtPricePaise > product.pricePaise
@@ -91,6 +92,8 @@ export function ProductCard({
             alt={product.imageAlt}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_PLACEHOLDER}
             className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
           />
         </Link>
@@ -193,7 +196,7 @@ export function ProductCard({
         </div>
 
         <p className="sr-only" role="status">
-          {added ? "Added to cart." : (error ?? "")}
+          {added ? "Added to your bag." : (error ?? "")}
         </p>
         {error ? <p className="mt-1 text-xs text-danger">{error}</p> : null}
       </div>

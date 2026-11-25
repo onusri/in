@@ -19,7 +19,7 @@ write consistent copy without asking.
 
 ## 2. Grammar & mechanics
 
-- **Sentence case** for headings and buttons ("Add to cart", not "Add To Cart").
+- **Sentence case** for headings and buttons ("Add to bag", not "Add To Bag").
 - **Indian English** spelling ("colour", "jewellery", "personalised").
 - Oxford comma: yes.
 - No exclamation marks in transactional copy; at most one in marketing copy if truly warranted.
@@ -51,11 +51,11 @@ write consistent copy without asking.
 
 | Context | Copy |
 |---|---|
-| Primary CTA (product) | `Add to cart` |
-| Sticky mobile CTA | `Add to cart` (with price) |
+| Primary CTA (product) | `Add to bag` |
+| Sticky mobile CTA | `Add to bag` (with price) |
 | Out of stock | `Sold out` |
 | Low stock | `Only {n} left` (only if real) |
-| Empty cart | `Your bag is empty` + `Explore the collections` |
+| Empty bag | `Your bag is empty` + `Explore the collections` |
 | Empty wishlist | `Nothing saved yet. Tap the heart to save pieces you love.` |
 | Empty orders | `No orders yet` + `Explore the collections` |
 | Checkout paused | `Online payment is being enabled. Please check back soon or message us on WhatsApp.` |

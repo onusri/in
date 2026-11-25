@@ -110,10 +110,12 @@ Every interactive component must define: **default · hover · focus-visible · 
 |---|---|
 | Button (primary/brand/secondary/ghost/danger) | sizes sm/md/lg; icon support; loading spinner; full-width mobile CTA; `brand` = solid olive for product-card primary CTAs (`D-118`) |
 | Link | inline, with focus ring |
-| Input / Textarea / Select | label, hint, error, disabled, required |
+| Input / Textarea / Select | label above via shared `Field` (red-asterisk required marker, hint, inline error), 44px height, disabled, `aria-invalid` |
 | Checkbox / Radio / Switch | keyboard, indeterminate (checkbox) |
 | Quantity stepper | min/max, disabled at bounds |
 | Badge / Tag | variants: new, sold-out, sale |
+| Checkbox | shared `Checkbox` row: native input, 44px hit area, brand accent fill, visible focus |
+| Drawer | shared `Drawer` shell: right-side native dialog, full-screen on mobile, sticky footer, Escape/backdrop routed through the caller (unsaved-changes guard lives with the form) |
 | Card (product) | 1:1 image, one-line truncated title (full name in quick view/PDP), price + small struck original/discount, refined badges, 36px wishlist visual in a 44px target, hover zoom; solid olive primary CTA + outlined square quick view (`D-101`/`D-117`/`D-118`) |
 | Gallery / lightbox | swipe (mobile), thumbnails, zoom, video (optional) |
 | Variant selector | swatch + text, disabled/out-of-stock per option |
@@ -140,7 +142,7 @@ Every interactive component must define: **default · hover · focus-visible · 
 - **Jewellery imagery:** support pinch-zoom/hover zoom; consistent background; warn that "screen colours may vary slightly."
 - **Jewellery sizing:** show the size/length guide link next to the selector; show model/scale
   reference if available. No apparel size charts (`D-103`).
-- **Stock:** `Sold out` badge + disabled add-to-cart; low-stock hint ("Only 2 left") optional.
+- **Stock:** `Sold out` badge + disabled add-to-bag; low-stock hint ("Only 2 left") optional.
 - **Trust:** surface delivery estimate, secure-payment signals, returns link near the buy CTA.
 - **Custom design:** emphasise the human follow-up and expected response time.
 

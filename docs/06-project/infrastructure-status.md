@@ -1,7 +1,7 @@
 # Infrastructure & Accounts Status
 
 **Status:** LIVING
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-24
 
 Live status of every external resource.
 
@@ -22,7 +22,7 @@ ownership, browser auth, KYC, DNS, or secrets.
 | Zoho Mail + ZeptoMail | ❌ Not created | Client | Phase 3 (email) | DNS/SPF/DKIM/DMARC |
 | MSG91 + DLT | ❌ Not created | Client | Phase 3 (OTP) | DLT takes time; auth OTP is dev-only until connected |
 | Sentry | ❌ Not created | Client | Phase 4/6 | Free tier |
-| Domain | ❌ Not registered | Client | M6 | `D-022` |
+| Domain | ❌ Chosen, not registered — **onusri.in** via GoDaddy (client account, `D-130`); availability confirmed 2026-11-24 | Client | M6 | Vercel cannot sell `.in` |
 | Docker / local Postgres | Not needed | — | — | Neon replaces local DB |
 
 ## Who does what
@@ -40,7 +40,7 @@ ownership, browser auth, KYC, DNS, or secrets.
 3. **ImageKit** — before catalogue images (Phase 2).
 4. **Razorpay** — start KYC now; needed by Phase 3 (takes days).
 5. **MSG91 + DLT / Zoho** — before OTP/email (Phase 3).
-6. **Domain** — before launch (M6).
+6. **Domain** — buy `onusri.in` at GoDaddy (client account) before launch (M6); then grant DNS access (`D-130`).
 
 ## Rules
 

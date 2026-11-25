@@ -1,7 +1,7 @@
 # Integrations
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-25
 
 External services and how they connect. Each integration is isolated behind an adapter in
 `features/*` so it can be swapped.
@@ -44,7 +44,9 @@ External services and how they connect. Each integration is isolated behind an a
 ## SMS / OTP provider — MSG91 (`D-026`)
 
 - **MSG91** for phone OTP; DLT registration required in India for transactional SMS. Email-OTP fallback.
+- The send step creates an `OtpChallenge` (HMAC-hashed, 5-minute expiry, single-use, resend caps). Delivery is a dev stub outside production; production sends fail closed until MSG91/email is wired (`D-147`, `C-05`).
 - Rate-limited; OTP expiry ≤5 min; single-use.
+- Password reset uses the same OTP verification. Production reset stays disabled until real OTP send/verify and reset rate limits ship (`D-145`, `Q-021`).
 
 ## Analytics
 
@@ -54,6 +56,22 @@ External services and how they connect. Each integration is isolated behind an a
 
 - No external API in v1: generate invoice PDF server-side with GSTIN, HSN summary, tax split (`D-017`).
 - Keep sequential invoice numbering; store PDF in object storage/ImageKit, link from order.
+
+## Firebase Cloud Messaging — browser push (v1.1, `D-143b`)
+
+- **Consent-first:** soft prompt on visit; browser permission only after an explicit click; consent
+  version/time and per-category choices recorded. No auto-request on load.
+- **Client:** Firebase JS SDK registers a service worker and gets an FCM token (public VAPID key).
+- **Server:** token registration (anonymous device for guests; linked/merged to the customer on
+  sign-in); sends via FCM HTTP v1 using a server-only service account.
+- **Payloads:** title/body/deep link only; no PII or payment data. Email/account pages remain
+  authoritative for orders; push is best-effort.
+- **Preferences & quality:** per-category toggles, quiet hours, frequency caps, dedupe; marketing
+  categories default off; unsubscribe and stale-token cleanup.
+- **Security:** service-account credentials in Vercel env only; rate-limited token endpoints; CSP/
+  Permissions-Policy limited to required FCM/service-worker endpoints (`NFR-NTF-01`).
+- **iOS:** web push requires iOS 16.4+ and Add to Home Screen; state this honestly in the UI.
+- **Ops doc:** `05-operations/notifications.md`.
 
 ## Integration failure policy
 

@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <div className="max-w-2xl space-y-3">
+      <div className="space-y-3">
         <ChapterLabel label="Contact" />
         <h1 className="font-display text-h1 text-ink">Talk to Onusri.</h1>
-        <p className="text-muted">
+        <p className="max-w-2xl text-muted">
           Questions about a piece, a bridal set, or a bespoke idea? Call or message us. We are in
           Duliajan, Monday to Saturday.
         </p>

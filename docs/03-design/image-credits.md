@@ -27,6 +27,9 @@ storefront visually before the client's photography arrives. Replace them before
 | `lookbook/earrings-market.jpg` | pd.w.org — https://pd.w.org/2025/10/71468eb73fe3b7a59.80745187-1536x2048.jpg | CC0 |
 | `lookbook/lehenga-blue.jpg` | Crop of `lehenga-blue-embroidered` source above | PDM |
 | `placeholder.svg` | Generated in-repo | — |
+| `payments/visa.svg`, `payments/mastercard.svg` | Simple Icons CDN (CC0) — https://cdn.simpleicons.org/visa, https://cdn.simpleicons.org/mastercard | CC0 |
+| `payments/upi.svg` | Wikimedia Commons `File:UPI logo.svg` (NPCI source, PD-textlogo) — nominative fair-use acceptance mark; trademark of NPCI | PD-textlogo + trademark |
+| `payments/rupay.svg` | Wikimedia Commons `File:RuPay.svg` (NPCI source, PD-textlogo) — nominative fair-use acceptance mark; trademark of NPCI | PD-textlogo + trademark |
 
 ## Rules
 

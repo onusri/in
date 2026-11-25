@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { ChapterLabel } from "@/components/common/chapter-label";
 import { requireCustomer } from "@/features/accounts/auth";
 import { getWishlistProducts } from "@/features/accounts/queries";
 import { ShopCatalog } from "@/features/catalog/components/shop/shop-catalog";
+import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
 import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
 
 export const metadata = { title: "Wishlist" };
@@ -21,11 +21,7 @@ export default async function AccountWishlistPage({
   if (products.length === 0) {
     return (
       <div className="space-y-6">
-        <div>
-          <ChapterLabel label="Saved" />
-          <h2 className="font-display text-2xl text-ink">Wishlist</h2>
-          <p className="text-sm text-muted">0 saved pieces</p>
-        </div>
+        <CatalogTitleBar title="Wishlist" count="0 saved pieces" headingAs="h2" />
 
         <div className="rounded-lg border border-border bg-surface p-8 text-center">
           <p className="font-display text-xl text-ink">Nothing saved yet</p>
@@ -48,8 +44,8 @@ export default async function AccountWishlistPage({
       initialQuery={query}
       basePath="/account/wishlist"
       title="Wishlist"
-      label="Saved"
       headingAs="h2"
+      gridClassName="sm:grid-cols-2 lg:grid-cols-2"
     />
   );
 }

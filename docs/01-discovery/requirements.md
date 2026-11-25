@@ -1,7 +1,7 @@
 # Requirements
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-25
 
 Requirement IDs are permanent. Status: `PROPOSED` · `CONFIRMED` · `DEFERRED` · `DROPPED`.
 Each CONFIRMED requirement should reference the decision that confirmed it (e.g. `D-004`).
@@ -47,12 +47,19 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| FR-ACC-01 | Sign up / login via phone OTP and/or email (auto-creates the account on first verify) | Must | PROPOSED |
+| FR-ACC-01 | Sign up / login via phone/email OTP or optional password (OTP auto-creates the account on first verify) | Must | CONFIRMED (`D-145`) |
 | FR-ACC-02 | View order history and status | Must | CONFIRMED |
 | FR-ACC-03 | Order tracking (status timeline + shipment link) | Must | CONFIRMED |
 | FR-ACC-04 | Wishlist / save for later | Must | CONFIRMED |
 | FR-ACC-05 | Manage saved addresses | Should | CONFIRMED |
 | FR-ACC-06 | Download invoices | Should | PROPOSED |
+| FR-ACC-07 | Profile completion prompt after account creation (name; skippable) and editable profile name | Must | CONFIRMED (`D-145`) |
+| FR-ACC-08 | Add/change password in the account; forgot-password via one-time code; account lockout after repeated failures | Must | CONFIRMED (`D-145`) |
+| FR-ACC-09 | First checkout collects and saves a missing name for signed-in customers | Must | CONFIRMED (`D-145`) |
+| FR-ACC-10 | Dedicated OTP-only registration page, separate from sign-in; password creation prompted after first sign-in | Must | CONFIRMED (`D-146`) |
+| FR-ACC-11 | Two-step OTP on login, register and reset: send code, then verify; resend cooldown and change identifier | Must | CONFIRMED (`D-147`) |
+| FR-ACC-12 | Registering with an existing email/phone signs into the existing account with a visible notice; no duplicate customer is created | Must | CONFIRMED (`D-148`) |
+| FR-ACC-13 | Auth pages show inline errors for invalid phone/email format and failed credentials/codes without navigating or reloading | Must | CONFIRMED (`D-150`) |
 
 ### Admin (`FR-ADM`)
 
@@ -79,6 +86,48 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 | FR-CNT-03 | Custom-design inquiry form with reference image upload | Must | CONFIRMED |
 | FR-CNT-04 | Notify admin of new design requests (email/dashboard) | Must | CONFIRMED |
 
+### Customer support (`FR-SUP`)
+
+Confirmed model (`D-131`): in-house support inbox + help centre at launch, staffed by the client team;
+see `05-operations/support.md`.
+
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| FR-SUP-01 | Create a support ticket on the website (signed-in or guest) with category, message and optional order reference | Must | CONFIRMED (`D-131`) |
+| FR-SUP-02 | Support entry points from contact page, help centre, order detail/tracking and footer | Must | CONFIRMED (`D-131`) |
+| FR-SUP-03 | Threaded customer/staff replies, internal notes and image attachments (private, validated) | Must | CONFIRMED (`D-131`) |
+| FR-SUP-04 | Admin support inbox with search, filters, statuses, priority, assignment and SLA due/overdue timers | Must | CONFIRMED (`D-131`) |
+| FR-SUP-05 | Guest access via secure emailed link; email notifications for new tickets, replies and status changes | Must | CONFIRMED (`D-131`) |
+| FR-SUP-06 | Auto-acknowledgement, published response targets and out-of-hours messaging | Must | CONFIRMED (`D-131`) |
+| FR-SUP-07 | Canned responses/macros for common replies | Must | CONFIRMED (`D-131`) |
+| FR-SUP-08 | Help centre with admin-managed articles/categories, public search and SEO metadata | Must | CONFIRMED (`D-131`) |
+| FR-SUP-09 | Channel routing: ticket primary, WhatsApp/phone during store hours; staff can log offline conversations | Must | CONFIRMED (`D-131`) |
+| FR-SUP-10 | Grievance officer contact and support/response policy page | Must | CONFIRMED (`D-131`) |
+| FR-SUP-11 | Support metrics and post-resolution CSAT survey | Should | PROPOSED |
+| FR-SUP-12 | Live chat widget | Could | DEFERRED |
+| FR-SUP-13 | WhatsApp Business API automation (templates, inbox sync) | Could | DEFERRED |
+| FR-SUP-14 | AI support assistant grounded in catalogue/policies | Could | DEFERRED |
+
+### Browser notifications (`FR-NTF`, v1.1)
+
+Confirmed model (`D-143b`): Firebase Cloud Messaging web push, consent-first, after launch; see
+`05-operations/notifications.md`.
+
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| FR-NTF-01 | Browser push via Firebase Cloud Messaging with a service worker; device tokens for guests and accounts | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-02 | Consent-first prompt on visit: dismissible soft prompt; browser permission requested only on explicit click; consent version/time stored | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-03 | Per-category notification preferences and easy unsubscribe (device for guests, account for signed-in) | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-04 | Back-in-stock subscriptions from the PDP for guests and accounts; one notification when restocked | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-05 | New-arrival/collection-drop notifications to opted-in subscribers; admin-sent campaign | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-06 | Price-drop/offer notifications only for explicitly followed/wishlisted products | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-07 | Order-status push as a supplement to authoritative email/account updates | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-08 | Wishlist reminders for signed-in customers with frequency caps | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-09 | Deep links to product/collection/order with graceful fallback when unavailable | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-10 | Frequency caps, quiet hours (default 21:00-09:00 IST), dedupe; marketing categories default off | Must (v1.1) | CONFIRMED (`D-143b`) |
+| FR-NTF-11 | Notification metrics (sends, failures, clicks, opt-outs) with admin visibility | Should | PROPOSED |
+| FR-NTF-12 | iOS Home-Screen guidance where push requires installation (iOS 16.4+) | Should | PROPOSED |
+
 ---
 
 ## Non-functional requirements
@@ -91,10 +140,14 @@ sarees, lehengas, kurta sets, or dupattas (`D-085`, refined by `D-103`).
 | NFR-SEO-01 | Server-rendered, indexable product/collection pages, structured data | — | CONFIRMED |
 | NFR-SEC-01 | OWASP Top 10 mitigated; secrets never in repo | — | PROPOSED |
 | NFR-SEC-02 | Payment PCI scope minimised via Razorpay hosted checkout | SAQ-A | PROPOSED |
+| NFR-SEC-03 | Passwords stored as scrypt hashes; constant-time verification; account lockout after 5 failures for 15 minutes; generic auth errors | — | CONFIRMED (`D-145`) |
+| NFR-SEC-04 | OTP challenges HMAC-hashed, 5-minute expiry, single-use, max 5 attempts, 30-second resend, max 5 sends/15 minutes per identifier; production delivery fails closed until configured | — | CONFIRMED (`D-147`) |
 | NFR-REL-01 | Checkout success path uptime | 99.9% (hosting SLA) | PROPOSED |
 | NFR-SCALE-01 | Handle festive sale spikes (10× normal) without outage | — | PROPOSED |
 | NFR-DATA-01 | Daily DB backups with tested restore | 30-day retention | PROPOSED |
 | NFR-MAINT-01 | TypeScript strict; lint + typecheck pass in CI | — | PROPOSED |
+| NFR-SUP-01 | Support ticket security — server-side role checks, audited staff actions, rate-limited/spam-protected intake, private signed attachment URLs, no card/OTP/bank secrets in tickets | — | CONFIRMED (`D-131`) |
+| NFR-NTF-01 | Push security & privacy - FCM service credentials server-only, token registration rate-limited and authenticated where applicable, consent recorded and revocable, no PII/payment data in payloads, tokens invalidated on unsubscribe/deletion | - | CONFIRMED (`D-143b`) |
 
 ---
 

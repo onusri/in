@@ -64,7 +64,7 @@ Use these consistently at the top of any document:
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
 - Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
-- Auth: **OTP sign-in/sign-up merged** (`D-066`); dev OTP scaffold; real MSG91/email OTP pending
+- Auth: **OTP sign-in/sign-up merged** (`D-066`); **optional password added** (`D-145`); **dedicated OTP-only register** (`D-146`); **two-step send/verify OTP challenges** (`D-147`); **existing identifiers sign in with a notice, no duplicate** (`D-148`); dev OTP scaffold; real MSG91/email OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; **Assamese
   jewellery-only** sample catalogue and taxonomy (`D-089`/`D-103`); real SKU data/photography pending
 - Brand copy: **Assamese jewellery storefront copy + client hero** live (`D-089`); full name
@@ -72,7 +72,9 @@ Use these consistently at the top of any document:
 - Cart: **built** — server-authoritative guest cart, stock checks, header count (`D-064`)
 - Checkout: **paused until Razorpay** — COD removed entirely (`D-109`); cart/quote logic retained; Razorpay next
 - Admin: **orders, products/inventory, collections, categories, size guides, settings built** — dashboard, order flow, product/variant/stock editor, collection editor (hero/schedule/archive), category editor with SEO/sort/archive guard, size-guide grid editor, settings hub with audit/restore and announcement auto-expiry (`D-067`/`D-072`/`D-105`-`D-108`); storefront navigation reads the same categories/collections; coupons and content next
-- Accounts: **orders/tracking, wishlist, addresses, profile built** (`D-068`/`D-070`); profile editing next
+- Accounts: **orders/tracking, wishlist, addresses, profile + optional password built** (`D-068`/`D-070`/`D-145`); profile completion prompt and checkout name gate
+- Support: **scoped for v1** — in-house order-linked ticket inbox, help centre, WhatsApp/phone routing, grievance contact; build pending (`D-131`; `05-operations/support.md`)
+- Notifications: **planned for v1.1** - consent-first browser push via Firebase Cloud Messaging for stock/offer/order updates (`D-143b`; `05-operations/notifications.md`)
 - Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)
 - UI/UX: **workstream active** — design tokens, primitives, a11y nav, mobile filter sheet,
   sticky PDP CTA, loading/empty/error states; rules: `03-design/ui-guardrails.md`

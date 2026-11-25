@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { ChapterLabel } from "@/components/common/chapter-label";
+import { Breadcrumbs } from "@/components/common/breadcrumbs";
+import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
 import { CartLine } from "@/features/cart/components/cart-line";
 import { calculateShippingPaise, calculateTotalPaise } from "@/features/cart/lib/totals";
 import { getCart } from "@/features/cart/queries";
@@ -24,16 +25,19 @@ export default async function CartPage() {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6">
-        <p className="text-xs tracking-[0.22em] text-muted uppercase">Your bag</p>
-        <h1 className="mt-3 font-display text-h1 text-ink">Your bag is empty</h1>
-        <p className="mt-4 text-muted">
-          Pieces you add will stay here for 30 days. Start with a piece you love.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
-            Explore the collections
-          </Link>
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Your bag" }]} />
+        <CatalogTitleBar title="Your bag" count="0 pieces" />
+        <div className="mx-auto max-w-2xl py-16 text-center">
+          <h2 className="font-display text-h1 text-ink">Your bag is empty</h2>
+          <p className="mt-4 text-muted">
+            Pieces you add will stay here for 30 days. Start with a piece you love.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <Link href="/collections" className={buttonVariants({ variant: "primary" })}>
+              Explore the collections
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -49,18 +53,11 @@ export default async function CartPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <ChapterLabel label="Bag" />
-          <h1 className="mt-2 font-display text-h1 text-ink">Your bag</h1>
-          <p className="mt-1 text-sm text-muted">
-            {cart.itemCount} {cart.itemCount === 1 ? "piece" : "pieces"}
-          </p>
-        </div>
-        <Link href="/collections" className={buttonVariants({ variant: "ghost", size: "sm" })}>
-          Explore collections
-        </Link>
-      </div>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Your bag" }]} />
+      <CatalogTitleBar
+        title="Your bag"
+        count={`${cart.itemCount} ${cart.itemCount === 1 ? "piece" : "pieces"}`}
+      />
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.5fr_0.7fr]">
         <div>
@@ -108,6 +105,12 @@ export default async function CartPage() {
             }
           >
             Proceed to checkout
+          </Link>
+          <Link
+            href="/collections"
+            className={buttonVariants({ variant: "ghost", fullWidth: true }) + " mt-2"}
+          >
+            Continue shopping
           </Link>
 
           <div className="mt-6 grid gap-3 border-t border-border pt-5 text-xs text-muted">

@@ -1,9 +1,9 @@
-import { Heart, ShoppingBag, User } from "lucide-react";
+import { Heart, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { getWishlistCount } from "@/features/accounts/queries";
-import { getCartCount } from "@/features/cart/queries";
+import { CartDrawerTrigger } from "@/features/cart/components/cart-drawer";
 import type { NavLink } from "@/features/catalog/lib/nav";
 import { isAnnouncementLive } from "@/lib/announcement";
 import { auth } from "@/lib/auth";
@@ -28,8 +28,7 @@ export async function SiteHeader({
   collections: NavLink[];
 }) {
   const session = await auth();
-  const [cartCount, announcement, announcementEndsAt] = await Promise.all([
-    getCartCount(),
+  const [announcement, announcementEndsAt] = await Promise.all([
     getSetting("system.announcement"),
     getSetting("system.announcementEndsAt"),
   ]);
@@ -100,18 +99,7 @@ export async function SiteHeader({
                 </span>
               ) : null}
             </Link>
-            <Link
-              href="/cart"
-              aria-label={`Cart (${cartCount} items)`}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
-            >
-              <ShoppingBag className="size-6" aria-hidden="true" />
-              {cartCount > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              ) : null}
-            </Link>
+            <CartDrawerTrigger />
             <MobileMenu categories={categories} collections={collections} />
           </div>
         </div>

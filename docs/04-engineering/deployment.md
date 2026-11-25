@@ -1,7 +1,7 @@
 # Deployment & Operations
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-24
 
 Hosting: **Vercel** (Next.js) + **Neon** (Postgres) + **ImageKit** (media). Automated via Git;
 migrations handled in the pipeline; monitoring and rollback defined below.
@@ -56,8 +56,10 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 
 ## Domains & DNS
 
-- Apex + `www` both configured; 301 redirect to canonical host.
+- Domain **`onusri.in`** (`D-130`): registered by the **client at GoDaddy India** (client-owned); Vercel cannot sell `.in`.
+- Apex canonical + `www` configured with 301 redirect to canonical host; DNS at GoDaddy or Vercel nameservers (developer delegated access).
 - TLS via Vercel (auto), HSTS enabled.
+- After registration: set `NEXT_PUBLIC_SITE_URL=https://onusri.in`; add SPF/DKIM/DMARC before mailbox/ZeptoMail (`C-06`).
 - Existing domain/DNS access required from client (`Q-007`, `Q-008`).
 
 ## Monitoring & alerts

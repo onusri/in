@@ -7,11 +7,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { ChapterLabel } from "@/components/common/chapter-label";
 import { LookbookCarousel, type LookbookImage } from "@/components/common/lookbook-carousel";
 import { RotatingPhrase } from "@/components/common/rotating-phrase";
+import { TestimonialCarousel, type Testimonial } from "@/components/common/testimonial-carousel";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
 import { isAnnouncementLive } from "@/lib/announcement";
 import { brand, brandSeo } from "@/lib/brand";
 import { formatInr } from "@/lib/money";
+import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 import { getSetting } from "@/lib/settings";
 
 export const metadata: Metadata = {
@@ -46,7 +48,7 @@ const lookbookImages: LookbookImage[] = [
   {
     src: "/images/lookbook/bridal-hero.jpg",
     alt: "Red bridal textile with gold and Kundan detail",
-    caption: "The Kesaxun bride",
+    caption: "The bridal edit",
   },
   {
     src: "/images/products/bridal-red-detail.jpg",
@@ -62,6 +64,42 @@ const lookbookImages: LookbookImage[] = [
     src: "/images/products/bangles-polki-set.jpg",
     alt: "Stack of polki bangles in a warm gold-tone finish",
     caption: "Polki bangles",
+  },
+];
+
+/**
+ * DEMO TESTIMONIALS — sample quotes, names, and Pexels portrait photos.
+ * MUST be replaced with genuine verified customer reviews (with photo consent)
+ * before launch; publishing invented reviews as real breaches CCPA fake-review
+ * rules and house authenticity (`D-134`, client dependency `C-21`). Photo
+ * credits: Ravi Roshan, Thirdman, Sunannya Das via Pexels (Pexels License).
+ */
+const testimonials: Testimonial[] = [
+  {
+    src: "/images/testimonials/pexels-14062404.jpg",
+    alt: "Customer wearing layered gold bridal jewellery with red roses in her hair",
+    quote:
+      "My Dhulbiri layered exactly like my mother's did. The wedding photographs glow because of it.",
+    name: "Priyanka S.",
+    detail: "Bridal edit · Guwahati",
+    rating: 5,
+  },
+  {
+    src: "/images/testimonials/pexels-8489647.jpg",
+    alt: "Smiling customer wearing jhumkas, bangles, and henna",
+    quote:
+      "The Golpota set arrived in three days, packed like a gift to myself. Bihu felt complete.",
+    name: "Mitali D.",
+    detail: "Festive edit · Dibrugarh",
+    rating: 5,
+  },
+  {
+    src: "/images/testimonials/pexels-37538354.jpg",
+    alt: "Customer wearing a silver statement necklace and headpiece",
+    quote: "The silver earcuffs are my everyday now — light, honest metal, endless compliments.",
+    name: "Rituparna B.",
+    detail: "Silver edit · Jorhat",
+    rating: 4,
   },
 ];
 
@@ -89,10 +127,12 @@ export default async function HomePage() {
       <section className="relative isolate flex min-h-[68vh] items-end overflow-hidden bg-brand text-on-brand lg:min-h-[calc(100svh-6rem)] lg:items-center">
         <Image
           src="/images/lookbook/hero-assamese-bridal-v2.webp"
-          alt="Woman in a white and gold Mekhela Sador wearing green and pink Assamese jewellery, lit by candles"
+          alt="Bride wearing layered Assamese gold jewellery, lit by candles"
           fill
           priority
           sizes="100vw"
+          placeholder="blur"
+          blurDataURL={IMAGE_BLUR_PLACEHOLDER}
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand/85 via-brand/45 to-brand/10" />
@@ -215,6 +255,9 @@ export default async function HomePage() {
               alt="Kundan jhumka earrings with pearl drops"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
+              loading="lazy"
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_PLACEHOLDER}
               className="object-cover"
             />
           </div>
@@ -249,7 +292,18 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ChapterLabel index="05" label="Bespoke" />
+        <SectionHeading
+          index="05"
+          eyebrow="Happy customers"
+          title="What customers say"
+        />
+        <div className="mt-6">
+          <TestimonialCarousel items={testimonials} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ChapterLabel index="06" label="Bespoke" />
         <div className="mt-4 grid items-center gap-8 lg:grid-cols-[1fr_auto]">
           <div className="space-y-3">
             <h2 className="font-display text-h2 text-ink">A piece of your own.</h2>
@@ -266,7 +320,7 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Lookbook"
           title="The Onusri lookbook"
           href="/lookbook"
@@ -368,6 +422,9 @@ function CategoryCard({
         alt={imageAlt}
         fill
         sizes={imageSizes}
+        loading="lazy"
+        placeholder="blur"
+        blurDataURL={IMAGE_BLUR_PLACEHOLDER}
         className="object-cover object-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-brand/85 via-brand/30 to-transparent" />

@@ -1,7 +1,7 @@
 # Technology, Services & Integrations Inventory
 
 **Status:** LIVING (index)
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-25
 
 One at-a-glance list of every technology, approach, resource, external software, and API used on
 Onusri. This page is the **index** — deep detail lives in the linked docs, which remain the source of
@@ -29,7 +29,7 @@ truth. Do not duplicate detail here; add a row and link.
 | Forms & validation | **React Hook Form + Zod** | `coding-standards.md` |
 | Icons | **lucide-react** | `theme-instructions.md` |
 | ORM | **Prisma** | `data-model.md` |
-| Auth | **Auth.js** (phone/email OTP) | `security.md` |
+| Auth | **Auth.js** (OTP + optional password) | `security.md` |
 | Rich text editor | TBD at scaffold (e.g. TipTap) | `ui-inventory.md` |
 | Invoice PDF | TBD at scaffold (e.g. pdf-lib / react-pdf) | `integrations.md` |
 | Dates / money | date utilities + integer paise helpers | `coding-standards.md` |
@@ -58,6 +58,7 @@ truth. Do not duplicate detail here; add a row and link.
 | **Sentry** | Error & performance monitoring | SDK | Client |
 | **Google Search Console** | SEO monitoring | Domain verification | Client |
 | WhatsApp Business API | Order/status notifications (future) | Cloud API | Client |
+| **Firebase Cloud Messaging** | Browser push notifications (v1.1, `D-143b`) | Firebase JS SDK + FCM HTTP v1 + service worker | Client |
 
 > Integration behaviour, webhooks, and failure handling: `05-operations/integrations.md`.
 
@@ -109,14 +110,14 @@ truth. Do not duplicate detail here; add a row and link.
 | Config-first: code defaults + DB overrides, admin-editable | `D-031`, `configuration.md` |
 | Admin edits values, not logic/secrets; RBAC + audit | `D-032`, `configuration.md` |
 | Webhooks are authoritative for payment status | `integrations.md` |
-| Phone/email OTP auth (passwordless-first) | `D-010` |
+| Phone/email OTP + optional password auth | `D-010`, `D-145` |
 | Security-first, **no security debt** | `D-013`, `D-014` |
 | India/INR, English-only for v1 | `D-020`, `D-021` |
 
 ## 9. Accounts & ownership
 
 - **Client owns** all production accounts and billing (`D-015`); developer has delegated access.
-- Domain: to be registered (`D-022`); DNS/TLS configured at launch.
+- Domain: **`onusri.in`**, to be registered at GoDaddy (client-owned, `D-130`); DNS/TLS configured on Vercel at launch.
 - Secrets live in env/Vercel only — never in the repo or admin.
 
 ## 10. Resources & assets
