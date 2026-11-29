@@ -17,7 +17,7 @@ Here is exactly what happens next, and who does what.
 - **Language:** English.
 - **Contact:** both phones, WhatsApp, Duliajan address, store hours, Facebook; no public email.
 - **Launch offer:** 10% off selected bridal pieces, through 27 November 2026.
-- **Domain:** **onusri.in** — to be purchased by you at GoDaddy in your own account; we connect it to the site.
+- **Domain:** **onusri.in** — purchased by you at WordPress.com in your own account; we connect it to the site.
 - **Support:** an in-site support inbox and help centre at launch, run by your team during store hours; WhatsApp and phone for urgent queries.
 
 ## On your side (client)
@@ -32,9 +32,10 @@ Here is exactly what happens next, and who does what.
 | 6 | Complete **Razorpay KYC** | Online payments cannot go live without it | This week |
 | 7 | Review the **legal page drafts** (privacy, terms, shipping & returns) | Launch compliance | Before launch |
 | 8 | Share the **exact Google Maps place link** (optional) | We are using a map search link meanwhile | When available |
-| 9 | Buy **onusri.in** at GoDaddy (India) in your own account, then share DNS access | Your website address; needed for launch | Before launch |
+| 9 | Share DNS access for **onusri.in** (WordPress.com, your account) | Your website address; needed for launch | Before launch |
 | 10 | Provide your **grievance officer** name/designation/contact and approve the support policy | Consumer-protection compliance | Before launch |
 | 11 | Nominate **support staff** for training on the admin inbox | Your team will handle customer support | Before launch |
+| 12 | Create or authorize the free **Sentry** account and set a private shared alert email alias for owner + developer | Know about downtime quickly; email-only alerts | Before launch |
 
 ## On our side (developer)
 
@@ -52,7 +53,7 @@ Here is exactly what happens next, and who does what.
 - Final product photos, or approval to launch with what is ready.
 - Size charts, SKU data, GST table, and Shiprocket pan-India serviceability.
 - Razorpay KYC completed.
-- Domain **onusri.in** registered and DNS access shared.
+- Domain **onusri.in** purchased (WordPress.com) and DNS access shared.
 - Grievance officer details provided and support staff trained.
 - Legal pages reviewed and approved.
 

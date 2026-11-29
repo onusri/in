@@ -112,7 +112,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      description="Verify your phone or email with a one-time code. Existing accounts are signed in instead of duplicated; new accounts add name and password next."
+      description="Enter your phone or email to continue."
     >
       <form onSubmit={onSubmit} className="space-y-4">
         {step === "code" ? (
@@ -209,7 +209,7 @@ export default function RegisterPage() {
           disabled={isBusy}
           isLoading={step === "identifier" ? otp.isSending : isLoading}
         >
-          {step === "identifier" ? "Send code" : "Create account"}
+          {step === "identifier" ? "Send code" : "Verify & continue"}
         </Button>
 
         {step === "code" && process.env.NODE_ENV !== "production" ? (

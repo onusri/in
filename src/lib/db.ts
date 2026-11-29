@@ -1,14 +1,22 @@
 import { PrismaClient } from "@prisma/client";
 
-/**
- * Lazy Prisma singleton. Constructing lazily lets the app build without a
- * DATABASE_URL; any code path that actually queries the DB will fail fast.
- */
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+function databaseUrl(): string | undefined {
+  if (process.env.NODE_ENV === "development") {
+    return (
+      process.env.DATABASE_URL_UNPOOLED ??
+      process.env.DIRECT_URL ??
+      process.env.DATABASE_URL
+    );
+  }
+
+  return process.env.DATABASE_URL;
+}
 
 export function getDb(): PrismaClient {
   if (!globalForPrisma.prisma) {
-    globalForPrisma.prisma = new PrismaClient();
+    globalForPrisma.prisma = new PrismaClient({ datasourceUrl: databaseUrl() });
   }
   return globalForPrisma.prisma;
 }

@@ -27,9 +27,7 @@ export function CheckoutProfileForm() {
       <div>
         <p className="text-xs tracking-widest text-muted uppercase">First checkout</p>
         <h2 className="font-display text-2xl text-ink">Add your name</h2>
-        <p className="mt-1 text-sm text-muted">
-          We need your name for orders and invoices. It will be saved to your account for next time.
-        </p>
+        <p className="mt-1 text-sm text-muted">For orders and invoices — saved to your account.</p>
       </div>
 
       <div className="space-y-2">

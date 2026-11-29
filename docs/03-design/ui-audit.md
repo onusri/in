@@ -106,6 +106,8 @@
 | UI-57 | P1 | Auth | Registering with an existing email/phone silently signed into the existing account, looking like a new account was created | `register/page.tsx`, `account/page.tsx`, `lib/auth.ts` | DONE - one-session `isNewUser` claim; new accounts go to the profile prompt, existing accounts land on the account notice "already have an account" with no duplicate and unchanged details (`D-148`) |
 | UI-58 | P1 | Account | Old tab-bar account was a generic dashboard, not a boutique room | `account/layout.tsx`, `account-nav.tsx`, `account/page.tsx`, `account/profile`, `account/security`, `account/orders`, `account/returns`, `account/notifications` | DONE - two-column shell with grouped rail + mobile list, personalised overview, real-name profile, security page, status-filtered cards, honest returns desk + notifications register; no mocks (`D-149`) |
 | UI-59 | P1 | Auth | Wrong credentials/OTP appeared to reload with no message because Auth.js returns HTTP 200 + `error`; malformed phone/email was only rejected server-side | `login/page.tsx`, `register/page.tsx`, `forgot-password/page.tsx`, `auth-result.ts`, `identifier.ts` | DONE - `isSignInFailure` handles missing/error/session results; inline credential + code errors; shared identifier validation before send/sign-in with `aria-invalid` (`D-150`) |
+| UI-60 | P1 | Support | No dedicated support entry; contact page mixed store visits with order-support copy; no customer/guest ticket UI | `support/page.tsx`, `support/t/[token]/page.tsx`, `account/support/*`, `support-request-form.tsx`, support nav/footer links, `contact/page.tsx` | DONE - dedicated `/support` hub clearly split from `/contact`; signed-in/guest intake, order link, guest private link + copy, account history/thread/reply, nav/footer/sitemap links (`D-155`) |
+| UI-61 | P1 | Resilience | DB outage produced a Suspense-boundary 500 and console overlay; no degraded state in the shell | `(storefront)/layout.tsx`, `support/page.tsx`, `db-resilience.ts`, `/api/health` | DONE - 30s circuit breaker, visible degraded banner, support WhatsApp/call outage notice, sanitized transition logs, 503 health probe (`D-158`) |
 
 ## 4. Execution waves
 
@@ -456,6 +458,16 @@ feature-building session; the UI session only prepares layout space where nothin
   never hardcoded.
 - `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
   `npm run build` — pass. Browser feel pass belongs with the bridge person.
+
+### 2026-11-26 — Auth copy tightening (`D-161`, UI/UX polish, no behaviour change)
+
+- Register/login/forgot descriptions shortened to one line each; register step-2 is now
+  `Verify & continue`; existing-account notice keeps the explicit `D-148` sign-in notice with
+  shorter wording; profile welcome is `Add your name` / `Save your name to continue.`;
+  security page drops the `How sign-in works` mechanics block. No flow, schema, or validation
+  change (`D-145`–`D-148`, `D-150` intact); living copy deck updated.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 122/122 pass.
+  `npm run build` — pass. Browser copy pass belongs with the bridge person.
 
 ## 6. Definition of done (per fix)
 

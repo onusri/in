@@ -1,7 +1,12 @@
 # Customer Support
 
 **Status:** CONFIRMED (v1 model, `D-131`); operating targets to be tuned after launch
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-25
+
+> **Build status (`D-154`/`D-155`):** phase 1 backend core is built (ticket/message schema, guest token
+> hashing, status rules, internal-note filtering, rate limits, tests). Phase 2 is built: dedicated
+> `/support` intake, guest private link, `/account/support` history and thread/reply UI. Admin inbox,
+> attachments, email notifications, SLA timers and the help centre are not built yet.
 
 v1 support is **in-house**: a ticket inbox in the admin, a public help centre, and WhatsApp/phone
 during store hours. No live chat, WhatsApp Business API automation, or AI assistant in v1.

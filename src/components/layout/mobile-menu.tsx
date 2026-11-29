@@ -12,6 +12,7 @@ const links = [
   { label: "Lookbook", href: "/lookbook" },
   { label: "Journal", href: "/blog" },
   { label: "Our Story", href: "/about" },
+  { label: "Support", href: "/support" },
   { label: "Contact", href: "/contact" },
   { label: "Account", href: "/account" },
   { label: "Wishlist", href: "/account/wishlist" },

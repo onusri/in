@@ -143,6 +143,8 @@ Confirmed model (`D-143b`): Firebase Cloud Messaging web push, consent-first, af
 | NFR-SEC-03 | Passwords stored as scrypt hashes; constant-time verification; account lockout after 5 failures for 15 minutes; generic auth errors | — | CONFIRMED (`D-145`) |
 | NFR-SEC-04 | OTP challenges HMAC-hashed, 5-minute expiry, single-use, max 5 attempts, 30-second resend, max 5 sends/15 minutes per identifier; production delivery fails closed until configured | — | CONFIRMED (`D-147`) |
 | NFR-REL-01 | Checkout success path uptime | 99.9% (hosting SLA) | PROPOSED |
+| NFR-REL-02 | DB outage: storefront shell degrades with a visible notice after a 30s circuit opens; `/api/health` returns 503; no fake catalogue data | — | CONFIRMED (`D-158`) |
+| NFR-REL-03 | External uptime: Sentry single monitor on `/api/health` every 1 min, multi-region, email alert after 3 failures; errors/DB events email-alerted | — | CONFIRMED (`D-160`) |
 | NFR-SCALE-01 | Handle festive sale spikes (10× normal) without outage | — | PROPOSED |
 | NFR-DATA-01 | Daily DB backups with tested restore | 30-day retention | PROPOSED |
 | NFR-MAINT-01 | TypeScript strict; lint + typecheck pass in CI | — | PROPOSED |

@@ -26,11 +26,9 @@ export default async function AccountProfilePage({
       {welcome === "1" && incomplete ? (
         <section className="space-y-3 rounded-lg border border-brand/30 bg-brass-soft/20 p-6">
           <div>
-            <p className="text-xs tracking-widest text-muted uppercase">Welcome to Onusri</p>
-            <h2 className="font-display text-2xl text-ink">Complete your profile</h2>
-            <p className="mt-1 text-sm text-muted">
-              Add your name below so we can address your orders and invoices correctly.
-            </p>
+            <p className="text-xs tracking-widest text-muted uppercase">Welcome</p>
+            <h2 className="font-display text-2xl text-ink">Add your name</h2>
+            <p className="mt-1 text-sm text-muted">Save your name to continue.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <FocusNameButton />
@@ -48,8 +46,7 @@ export default async function AccountProfilePage({
         <p className="text-xs tracking-widest text-muted uppercase">My account</p>
         <h1 className="font-display text-h1 text-ink">Personal information</h1>
         <p className="text-sm text-muted">
-          Keep your name up to date. Your email and phone identify your account —
-          to change them, call or message us and we will verify the update.
+          Email and phone can&apos;t be changed here — message us and we&apos;ll help.
         </p>
       </div>
 

@@ -31,6 +31,7 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-020 | Notification operations: Firebase project creation/ownership, quiet-hours defaults, guest token retention, admin approval for marketing pushes, DPDP/privacy review of consent copy | Client / legal | v1.1 build | OPEN |
 | Q-021 | Auth production hardening: real OTP send/verify (MSG91/email), password-reset rate limits, JWT-session revocation on password reset, and the policy for changing verified identifiers | Client / Dev | Before OTP goes live | OPEN |
 | Q-022 | Account identity linking: a customer using both email and phone can create two separate accounts; define verification and merge policy | Client / Dev | Account consolidation, support | OPEN |
+| Q-023 | Monitoring: approve external uptime vendor, choose free email-only vs paid phone/SMS/on-call tier, confirm alert recipients/on-call owner and client-owned accounts | Client / bridge | Production monitoring, launch readiness | ANSWERED (Sentry-only free, `D-160`; account/alias `C-26`) |
 
 ---
 
@@ -72,9 +73,9 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 - **Commerce corrections — 2026-11-23** (`08-meetings/2026-11-23-cod-removal-pan-india.md`):
   - **COD is removed entirely**; Razorpay-only, checkout paused until Razorpay (`D-109`).
   - Shipping is **pan-India**, not Assam/Northeast-only (`D-110`).
-- **Domain — 2026-11-24** (`08-meetings/2026-11-24-domain-registrar.md`):
-  - `onusri.in` is the fixed domain; buy at **GoDaddy India** in the client's own account; Vercel
-    cannot sell `.in` (`D-130`). Registration remains a client deliverable (`C-02`).
+- **Domain — 2026-11-24** (`08-meetings/2026-11-24-domain-registrar.md`) + **2026-11-29 change** (`08-meetings/2026-11-29-domain-registrar-change.md`):
+  - `onusri.in` is the fixed domain; **purchased at WordPress.com** in the client's own account (`D-162`, supersedes GoDaddy plan in `D-130`); Vercel
+    cannot sell `.in`. DNS connection to Vercel remains (`C-02`).
 - **Customer support — 2026-11-24** (`08-meetings/2026-11-24-customer-support.md`):
   - In-house support inbox + help centre are **v1 Must**, staffed by the client team (`D-131`).
   - `Q-018` remains open for grievance-officer details, retention and legal sign-off.
@@ -95,5 +96,8 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 - **Existing identifier - 2026-11-25** (`08-meetings/2026-11-25-existing-account.md`):
   - Existing email/phone signs into the same account with a visible notice; no duplicate (`D-148`).
   - Email and phone are not linked yet (`Q-022`).
+- **Uptime monitoring - 2026-11-25** (`08-meetings/2026-11-25-uptime-monitoring-plan.md`):
+  - Sentry-only free tier chosen (`D-160`); UptimeRobot free rejected (one contact, 5-min checks).
+  - Sentry account + shared `ops@` email alias tracked as `C-26`; email-only at launch.
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

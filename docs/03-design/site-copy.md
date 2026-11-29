@@ -183,7 +183,7 @@ update this deck in the same session.
 - Cart: `Your bag`, empty `Your bag is empty`, body `Pieces you add will stay here for 30 days.`, CTA `Explore the collections`.
 - Checkout: `Checkout`, note `Delivery across India. Prices include GST.`, paused copy `Online payment is being enabled. Please check back soon or message us on WhatsApp.`
 - Order confirmation: `Your order is confirmed.` `We will pack it and share tracking when it ships. Save this page or WhatsApp us with your order number.`
-- Auth: full name `ONUSRI Axomiya Gohona` above the short wordmark; heading `Sign in to Onusri`, body `We will send a one-time code to your phone or email.` (`D-104`).
+- Auth: full name `ONUSRI Axomiya Gohona` above the short wordmark (`D-104`). Register: `Create your account` / `Enter your phone or email to continue.` + `Verify & continue`. Sign in: `Sign in` / `Welcome back.` Forgot: `Reset your password` / `Enter your phone or email — we'll send a reset code.` Existing sign-in notice on `/account`: `Welcome back — you're signed in.` / `This phone or email already had an account.` New-account prompt: `Add your name` / `Save your name to continue.`
 - Empty orders: `No orders yet`, CTA `Explore the collections`.
 - Empty wishlist: `Nothing saved yet. Tap the heart to save pieces you love.`
 

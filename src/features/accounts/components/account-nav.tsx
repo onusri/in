@@ -4,6 +4,7 @@ import {
   Bell,
   ChevronRight,
   Heart,
+  LifeBuoy,
   Lock,
   LogOut,
   MapPin,
@@ -49,6 +50,10 @@ const groups: NavGroup[] = [
     ],
   },
   {
+    label: "Help",
+    entries: [{ label: "Support", href: "/account/support", icon: LifeBuoy }],
+  },
+  {
     label: "Preferences",
     entries: [
       { label: "Notifications", href: "/account/notifications", icon: Bell },
@@ -65,7 +70,7 @@ function isActive(pathname: string, href: string) {
 /**
  * Account navigation (`D-145`): grouped rail on desktop (240px, icons,
  * active hairline, sign-out pinned at the bottom), clean vertical list on
- * mobile. New sections (returns, notifications, security) land here first.
+ * mobile. New sections (support, returns, notifications, security) land here first.
  */
 export function AccountNav() {
   const pathname = usePathname();

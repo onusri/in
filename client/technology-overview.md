@@ -26,23 +26,23 @@ over. It is one codebase (not a patchwork), and **you own it** — there is no p
 | **ZeptoMail** | Automated order/account emails | Verify your domain (we guide you) | Pay-as-you-go |
 | **ImageKit** | Stores and delivers product images fast | None — we set it up | Low monthly |
 | **Google Analytics** | Understand traffic and sales funnel | Provide Google account access | Free |
-| **Sentry** | Detects errors before customers complain | None | Free/low tier |
+| **Sentry** | Error alerts + one uptime monitor (free, email-only) | Own the account, grant access | Free |
 | **Vercel** | Hosting and global delivery | Own the account, grant access | ~₹1,700/month |
 | **Neon** | Managed database | Own the account, grant access | Usage-based |
 | **Firebase (Cloud Messaging)** | Browser notifications (v1.1) | Create a free project and grant access when we start v1.1 | Free |
-| **GoDaddy** | Your domain (`onusri.in`) | Buy it in your own account; share DNS access | ~₹1,100/year |
+| **WordPress.com** | Your domain (`onusri.in`) | Bought in your own account; share DNS access | Per renewal |
 
 ## 3. What you own
 
 - **All production accounts and billing** are in your name — Razorpay, Shiprocket, MSG91, ZeptoMail,
-  ImageKit, Google, Vercel, Neon, and your domain (`onusri.in`, bought at GoDaddy).
+  ImageKit, Google, Vercel, Neon, and Sentry, and your domain (`onusri.in`, bought at WordPress.com).
 - We receive **limited access** only to build and support the site.
 - At handover, access is revoked and keys are rotated. **The code and accounts are yours.**
 
 ## 4. What we need from you
 
 - Create the accounts above and complete **Razorpay KYC** (start early — it takes a few days).
-- Buy **`onusri.in`** at GoDaddy (your account) and share DNS access — Vercel cannot sell `.in`
+- **onusri.in** is purchased at WordPress.com (your account); share DNS access so we can connect it — Vercel cannot sell `.in`
   domains.
 - Provide **GSTIN** and **GST rates** for your product categories (your CA can advise).
 - Deliver the **brand kit** and **product photos** (see `content-checklist.md`).

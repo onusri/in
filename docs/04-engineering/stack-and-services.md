@@ -55,7 +55,7 @@ truth. Do not duplicate detail here; add a row and link.
 | **ImageKit** | Media storage & delivery | Upload API + URL transforms | Client |
 | **Google Analytics 4** | Traffic & funnel analytics | gtag / Measurement Protocol | Client |
 | **Vercel Analytics** | Real-user Core Web Vitals | Built-in | Client |
-| **Sentry** | Error & performance monitoring | SDK | Client |
+| **Sentry** | Error & performance monitoring; single uptime monitor + DB event alerts (free tier) | SDK | Client |
 | **Google Search Console** | SEO monitoring | Domain verification | Client |
 | WhatsApp Business API | Order/status notifications (future) | Cloud API | Client |
 | **Firebase Cloud Messaging** | Browser push notifications (v1.1, `D-143b`) | Firebase JS SDK + FCM HTTP v1 + service worker | Client |
@@ -117,7 +117,7 @@ truth. Do not duplicate detail here; add a row and link.
 ## 9. Accounts & ownership
 
 - **Client owns** all production accounts and billing (`D-015`); developer has delegated access.
-- Domain: **`onusri.in`**, to be registered at GoDaddy (client-owned, `D-130`); DNS/TLS configured on Vercel at launch.
+- Domain: **`onusri.in`**, purchased at WordPress.com (client-owned, `D-162`); DNS/TLS configured on Vercel at launch.
 - Secrets live in env/Vercel only — never in the repo or admin.
 
 ## 10. Resources & assets

@@ -169,6 +169,18 @@ the cursor, no scrollbars), tap/swipe on touch, arrow keys, Escape, and focus re
 - **`/account/returns`** honest desk: policy summary, eligible DELIVERED orders with WhatsApp/call initiation (no RMA backend — nothing is ever filed silently), past RETURNED/REFUNDED history.
 - **`/account/notifications`** honest register: always-on transactional list, newsletter path via footer/email links. No toggles (no prefs backend — never fake a save).
 
+### Support
+
+- **`/support`** dedicated hub: signed-in/guest request form, optional order link for signed-in
+  customers, quick help, and a clear "Support or Contact?" split. During a DB outage the form is
+  replaced by a WhatsApp/call notice.
+- **`/support/t/[token]`** guest private ticket (`noindex`): save-link notice + copy, thread, reply.
+- **`/account/support`** signed-in request list; **`/account/support/[id]`** thread + reply.
+- `/contact` keeps visits/calls/WhatsApp/bespoke and links to Support for order issues; Support links
+  back to Contact.
+- **Degraded shell:** a slim status banner appears above the header when storefront reads are
+  circuit-broken; it uses existing tokens and does not fake catalogue data.
+
 ### Auth
 - **`/register`** OTP-only account creation; **`/login`** password or one-time-code tabs for returning users; **`/forgot-password`** reset via code; all OTP flows use **send code → verify** with resend cooldown and change-identifier; existing identifiers sign in with a visible notice on `/account`; post-create profile prompt (name + optional password); inline credential/format errors; account banners.
 

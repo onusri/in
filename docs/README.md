@@ -73,7 +73,7 @@ Use these consistently at the top of any document:
 - Checkout: **paused until Razorpay** — COD removed entirely (`D-109`); cart/quote logic retained; Razorpay next
 - Admin: **orders, products/inventory, collections, categories, size guides, settings built** — dashboard, order flow, product/variant/stock editor, collection editor (hero/schedule/archive), category editor with SEO/sort/archive guard, size-guide grid editor, settings hub with audit/restore and announcement auto-expiry (`D-067`/`D-072`/`D-105`-`D-108`); storefront navigation reads the same categories/collections; coupons and content next
 - Accounts: **orders/tracking, wishlist, addresses, profile + optional password built** (`D-068`/`D-070`/`D-145`); profile completion prompt and checkout name gate
-- Support: **scoped for v1** — in-house order-linked ticket inbox, help centre, WhatsApp/phone routing, grievance contact; build pending (`D-131`; `05-operations/support.md`)
+- Support: **phase 2 built** — dedicated `/support` hub (guest + signed-in intake, order link, private guest link, account history/replies; `D-155`); admin inbox, help centre, email, attachments/SLA pending (`D-131`; `05-operations/support.md`)
 - Notifications: **planned for v1.1** - consent-first browser push via Firebase Cloud Messaging for stock/offer/order updates (`D-143b`; `05-operations/notifications.md`)
 - Search: **built** — header search icon morphs the header into the search form (`D-080`), keyword results, noindex (`D-069`)
 - UI/UX: **workstream active** — design tokens, primitives, a11y nav, mobile filter sheet,

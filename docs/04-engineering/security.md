@@ -17,7 +17,7 @@ change**, not a phase.
 
 - **Secure by default:** least privilege; admin is deny-by-default; validate every input; fail closed on payments.
 - **No secrets in the repo:** keys/tokens live only in env vars or a secret manager; `.env.example` documents names only.
-- **No sensitive data in logs/analytics:** mask phone/email; never log OTPs, tokens, or payment credentials.
+- **No sensitive data in logs/analytics:** mask phone/email; never log OTPs, tokens, or payment credentials. DB outage logs are sanitized to an event/label/error code only — never the full Prisma error or query values.
 - **Dependencies:** lockfile committed and audited; no unreviewed additions.
 - **Review gate:** the pre-launch checklist below plus secret scanning applies to every change, not just release.
 - **No security debt:** every security item is fixed immediately or raised as a blocking question. Nothing is carried as "pending later."
@@ -118,6 +118,18 @@ change**, not a phase.
 - Service worker scope is minimal; CSP/Permissions-Policy allow only required FCM endpoints.
 - Campaign sends are admin-authorized and confirmed; quiet hours and frequency caps are enforced
   server-side.
+
+## Support tickets (`D-131`, `D-154`)
+
+- Guest access tokens are 32-byte random values; only the SHA-256 hash is stored and the raw token is
+  returned once. Guest read/reply is scoped by the token hash.
+- Customer access is scoped by `customerId`; staff access requires an active `AdminUser` and role
+  checks in the admin actions. Internal notes are filtered server-side for customer/guest reads.
+- Intake is rate-limited per contact/customer; IP-based limits are still pending. Bodies are plain
+  text rendered escaped; tickets must never ask for payment credentials or OTPs.
+- Guest links are shown once on screen until email delivery exists; they are `noindex`, never logged,
+  and only the token hash is stored. Status, assignment and priority changes create system messages;
+  the ticket thread is the audit trail.
 
 ## Transport & headers
 

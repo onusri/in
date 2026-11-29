@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell
       title="Reset your password"
-      description="Confirm your phone or email with a one-time code, then choose a new password."
+      description="Enter your phone or email — we'll send a reset code."
     >
       {state.status === "success" ? (
         <div className="space-y-4">

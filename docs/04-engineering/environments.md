@@ -80,7 +80,8 @@ Rules:
 
 - Project `onusri-ecommerce`, Postgres **18**, region **aws-ap-southeast-1 (Singapore)**, branch `production` (`D-059`).
 - `neon deploy` pulls `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED`, `NEON_BRANCH`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX` into `.env.local`.
-- Prisma uses pooled `DATABASE_URL` for the app and `DIRECT_URL` (mirror of `DATABASE_URL_UNPOOLED`) for migrations; `prisma.config.ts` loads `.env.local`.
+- Prisma uses pooled `DATABASE_URL` in preview/production; **local development uses `DATABASE_URL_UNPOOLED`** (falling back to `DIRECT_URL`) via `src/lib/db.ts`. Migrations always use `DIRECT_URL`; `prisma.config.ts` loads `.env.local`.
+- If both Neon endpoints are intermittently unreachable, the storefront shell degrades gracefully (empty nav, zero bag count, code-default settings) and logs the failure; pages that need live DB data still fail. This is not a substitute for fixing connectivity/alerting.
 - Initial migration applied; seed verified; `/api/health` returns `{ ok: true, db: "up" }`.
 - `.neon` (local project/branch context) is git-ignored; `neon.ts` is committed as policy.
 

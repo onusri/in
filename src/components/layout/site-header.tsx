@@ -7,6 +7,7 @@ import { CartDrawerTrigger } from "@/features/cart/components/cart-drawer";
 import type { NavLink } from "@/features/catalog/lib/nav";
 import { isAnnouncementLive } from "@/lib/announcement";
 import { auth } from "@/lib/auth";
+import { withDbRead } from "@/lib/db-resilience";
 import { getSetting } from "@/lib/settings";
 
 import { HeaderSearchProvider, HeaderSearchTrigger } from "./header-search";
@@ -33,7 +34,10 @@ export async function SiteHeader({
     getSetting("system.announcementEndsAt"),
   ]);
   const liveAnnouncement = isAnnouncementLive(announcement, announcementEndsAt) ? announcement : "";
-  const wishlistCount = session?.user?.id ? await getWishlistCount(session.user.id) : 0;
+  const customerId = session?.user?.id;
+  const wishlistCount = customerId
+    ? await withDbRead("wishlist count", () => getWishlistCount(customerId), 0)
+    : 0;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">

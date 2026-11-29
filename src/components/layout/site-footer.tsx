@@ -7,6 +7,7 @@ import type { NavLink } from "@/features/catalog/lib/nav";
 import { brand } from "@/lib/brand";
 
 const helpLinks = [
+  { label: "Support", href: "/support" },
   { label: "Contact", href: "/contact" },
   { label: "FAQ", href: "/faq" },
   { label: "Size Guide", href: "/faq#sizing" },

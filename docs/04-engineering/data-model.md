@@ -167,6 +167,19 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 
 ---
 
+## Support (`D-131`, `D-154`)
+
+- `SupportTicket`: id, customerId (nullable), orderId (nullable), contactName/email/phone snapshot,
+  category (`ORDER_DELIVERY|PRODUCT_SIZING|RETURNS_EXCHANGE|PAYMENT|BESPOKE|OTHER`), subject,
+  status (`NEW|OPEN|AWAITING_CUSTOMER|RESOLVED|CLOSED`), priority (`NORMAL|HIGH|URGENT`),
+  assignedToId (AdminUser), guestTokenHash (unique, SHA-256), lastMessageAt, timestamps.
+- `SupportMessage`: id, ticketId, authorType (`CUSTOMER|STAFF|SYSTEM`), authorCustomerId/authorAdminId
+  (nullable), body, isInternal, createdAt. Customers and guests never see internal messages.
+- Guest access token is 32 random bytes; only its hash is stored (raw token returned once). Intake
+  limits: 3 guest tickets/10 min per contact, 5 customer tickets/10 min.
+
+---
+
 ## Content
 
 - `BlogPost`: id, title, slug, excerpt, coverImage, body, category, seo*, status, publishedAt.

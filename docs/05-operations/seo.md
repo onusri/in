@@ -19,7 +19,9 @@ content are fully indexable.
 - **robots.txt:** allow crawl of storefront; disallow `/admin`, `/account`, `/checkout`, `/cart`, `/order/`, `/search`, `/api/` (`D-073`).
 - **Search pages** are `noindex, follow` to avoid thin/duplicate results.
 - **Canonicals:** self-referencing; `/shop` is the all-products catalog canonical, while filtered/sorted catalog URLs canonicalise to their base page (category, collection or `/shop`) to avoid duplicate content.
-- **Noindex:** auth, account, cart, checkout, order confirmation, search, and coming-soon placeholders; only indexable storefront pages enter the sitemap.
+- **Noindex:** auth, account, cart, checkout, order confirmation, search, guest support tickets
+  (`/support/t/*`), and coming-soon placeholders; only indexable storefront pages enter the sitemap.
+  `/support` itself is indexable and in the sitemap.
 - **Pagination:** `rel` semantics handled; each page indexable but canonical to base for sorted/filtered variants.
 - **Removed URLs:** the retired outfit routes (`/shop/mekhela-sador`, `/shop/bridal-outfits`, and
   the three outfit product URLs) permanently redirect to the closest jewellery page (`D-103`).

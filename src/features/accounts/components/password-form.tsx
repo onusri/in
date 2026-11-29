@@ -24,9 +24,7 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
           {hasPassword ? "Change password" : "Add a password"}
         </h2>
         <p className="mt-1 text-sm text-muted">
-          {hasPassword
-            ? "Use your current password to set a new one. One-time code sign-in still works."
-            : "Add a password for faster sign-in. One-time codes still work."}
+          {hasPassword ? "Enter your current password to change it." : "Codes will still work."}
         </p>
       </div>
 

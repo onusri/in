@@ -12,6 +12,7 @@ import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getNewArrivals } from "@/features/catalog/queries";
 import { isAnnouncementLive } from "@/lib/announcement";
 import { brand, brandSeo } from "@/lib/brand";
+import { withDbRead } from "@/lib/db-resilience";
 import { formatInr } from "@/lib/money";
 import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 import { getSetting } from "@/lib/settings";
@@ -106,8 +107,8 @@ const testimonials: Testimonial[] = [
 export default async function HomePage() {
   const [newArrivals, featured, announcement, announcementEndsAt, freeShippingPaise] =
     await Promise.all([
-      getNewArrivals(4),
-      getFeaturedProducts(4),
+      withDbRead("home new arrivals", () => getNewArrivals(4), []),
+      withDbRead("home featured", () => getFeaturedProducts(4), []),
       getSetting("system.announcement"),
       getSetting("system.announcementEndsAt"),
       getSetting("commerce.freeShippingThresholdPaise"),

@@ -54,6 +54,7 @@
 | ImageKit | ~₹0–2,000/mo |
 | ZeptoMail email | ~₹0–1,500/mo |
 | Domain | ~₹1,100/yr (₹899 + 18% GST renewal) |
+| Monitoring (Sentry Free) | $0; email-only; paid Team/phone upgrade optional |
 | Firebase Cloud Messaging (browser push, v1.1) | free (Spark; client-owned project) |
 | SMS/OTP | per-message |
 | Razorpay | ~2% per transaction |

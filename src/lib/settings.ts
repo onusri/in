@@ -1,12 +1,18 @@
 import { settingDefinitions, type SettingKey, type SettingValue } from "@/config/settings";
 import { getDb } from "@/lib/db";
+import { withDbRead } from "@/lib/db-resilience";
 
 /**
  * Read a single setting: DB override → code default, validated by its schema.
+ * Transient DB failures fall back to the code default so public pages survive.
  */
 export async function getSetting<K extends SettingKey>(key: K): Promise<SettingValue<K>> {
   const definition = settingDefinitions[key];
-  const row = await getDb().setting.findUnique({ where: { key } });
+  const row = await withDbRead(
+    `setting:${key}`,
+    () => getDb().setting.findUnique({ where: { key } }),
+    null,
+  );
   const parsed = definition.schema.safeParse(row?.value);
 
   return (parsed.success ? parsed.data : definition.defaultValue) as SettingValue<K>;

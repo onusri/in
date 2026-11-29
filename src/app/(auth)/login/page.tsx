@@ -158,8 +158,8 @@ export default function LoginPage() {
 
   return (
     <AuthShell
-      title="Sign in to Onusri"
-      description="Sign in with your password or a one-time code."
+      title="Sign in"
+      description="Welcome back."
     >
       <div
         role="group"
@@ -314,9 +314,7 @@ export default function LoginPage() {
         ) : null}
 
         {mode === "password" ? (
-          <p className="text-xs text-muted">
-            No password yet? Sign in with a one-time code, then add one from your profile.
-          </p>
+          <p className="text-xs text-muted">No password? Use a one-time code instead.</p>
         ) : null}
 
         <p className="text-center text-sm text-muted">

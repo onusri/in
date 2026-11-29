@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { brand } from "@/lib/brand";
@@ -7,7 +8,7 @@ import { ChapterLabel } from "@/components/common/chapter-label";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact ONUSRI Axomiya Gohona in Duliajan, Assam for orders, Assamese jewellery questions, sizing, and bespoke pieces. Call or WhatsApp 6002169326.",
+    "Visit, call, or WhatsApp ONUSRI Axomiya Gohona in Duliajan, Assam. Store hours, location, bespoke consultations, and general jewellery enquiries.",
   alternates: { canonical: "/contact" },
 };
 
@@ -80,9 +81,24 @@ export default function ContactPage() {
         </ContactCard>
       </div>
 
-      <div className="mt-6 rounded-lg border border-border bg-brass-soft/20 p-6 text-sm text-muted">
-        For order support, keep your order number ready. For jewellery and bespoke enquiries, tell
-        us the occasion, date, and budget so we can guide you properly.
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-border bg-brass-soft/20 p-6">
+          <h2 className="font-display text-xl text-ink">Need help with an order?</h2>
+          <p className="mt-2 text-sm text-muted">
+            Delivery, payment, product, return, or account issue? Send a written request through
+            Support so our team can follow it properly.
+          </p>
+          <Link href="/support" className="mt-3 inline-block text-sm text-accent underline">
+            Open Support
+          </Link>
+        </div>
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <h2 className="font-display text-xl text-ink">Visiting or buying advice?</h2>
+          <p className="mt-2 text-sm text-muted">
+            This page is for visits, calls, WhatsApp, bespoke consultations, and general store
+            questions. Tell us the occasion, date, and budget so we can guide you properly.
+          </p>
+        </div>
       </div>
     </div>
   );

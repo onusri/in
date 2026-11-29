@@ -49,18 +49,16 @@ export default async function AccountOverviewPage({
           {firstName ? `Welcome back, ${firstName}` : "Welcome to your account"}
         </h1>
         <p className="mt-2 max-w-xl text-sm text-muted">
-          Your orders, wishlist, and saved details live here — everything exactly
-          as you left it.
+          Orders, wishlist and saved details.
         </p>
       </div>
 
       {existing === "1" ? (
         <section className="space-y-3 rounded-lg border border-border bg-surface p-5">
           <div>
-            <h2 className="font-display text-xl text-ink">You already have an account</h2>
+            <h2 className="font-display text-xl text-ink">Welcome back — you&apos;re signed in</h2>
             <p className="mt-1 text-sm text-muted">
-              This phone or email was already registered, so we signed you in instead of creating a
-              duplicate. Your orders, wishlist, and saved details are unchanged.
+              This phone or email already had an account.
             </p>
           </div>
           <Link
@@ -78,10 +76,8 @@ export default async function AccountOverviewPage({
             <UserRound className="size-4 text-muted" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-lg text-ink">Complete your profile</h2>
-            <p className="mt-0.5 text-sm text-muted">
-              Add your name so we can address your orders and invoices correctly.
-            </p>
+            <h2 className="font-display text-lg text-ink">Add your name</h2>
+            <p className="mt-0.5 text-sm text-muted">For orders and invoices.</p>
           </div>
           <Link
             href="/account/profile?welcome=1"

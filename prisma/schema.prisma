@@ -82,6 +82,35 @@ enum OtpChannel {
   PHONE
 }
 
+enum SupportCategory {
+  ORDER_DELIVERY
+  PRODUCT_SIZING
+  RETURNS_EXCHANGE
+  PAYMENT
+  BESPOKE
+  OTHER
+}
+
+enum SupportStatus {
+  NEW
+  OPEN
+  AWAITING_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum SupportPriority {
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum SupportAuthorType {
+  CUSTOMER
+  STAFF
+  SYSTEM
+}
+
 // ───────────────────────────── Catalog ─────────────────────────────
 
 model Category {
@@ -292,6 +321,8 @@ model Customer {
   reviews       Review[]
   designRequests DesignRequest[]
   redemptions   CouponRedemption[]
+  supportTickets  SupportTicket[]
+  supportMessages SupportMessage[]
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
 }
@@ -332,6 +363,8 @@ model AdminUser {
   name      String?
   role      AdminRole @default(STAFF)
   isActive  Boolean   @default(true)
+  assignedSupportTickets SupportTicket[] @relation("SupportAssignee")
+  supportMessages        SupportMessage[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 }
@@ -415,6 +448,7 @@ model Order {
   shipment            Shipment?
   invoice             Invoice?
   redemptions         CouponRedemption[]
+  supportTickets      SupportTicket[]
   createdAt           DateTime       @default(now())
   updatedAt           DateTime       @updatedAt
 
@@ -626,6 +660,50 @@ model DesignRequest {
   updatedAt   DateTime            @updatedAt
 
   @@index([status, createdAt])
+}
+
+// ───────────────────────────── Support ─────────────────────────────
+
+model SupportTicket {
+  id             String          @id @default(cuid())
+  customerId     String?
+  customer       Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderId        String?
+  order          Order?          @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  contactName    String
+  contactEmail   String?
+  contactPhone   String?
+  category       SupportCategory
+  subject        String
+  status         SupportStatus   @default(NEW)
+  priority       SupportPriority @default(NORMAL)
+  assignedToId   String?
+  assignedTo     AdminUser?      @relation("SupportAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  guestTokenHash String?         @unique
+  lastMessageAt  DateTime        @default(now())
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  messages       SupportMessage[]
+
+  @@index([status, lastMessageAt])
+  @@index([customerId, createdAt])
+  @@index([assignedToId, status])
+}
+
+model SupportMessage {
+  id               String            @id @default(cuid())
+  ticketId         String
+  ticket           SupportTicket     @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorType       SupportAuthorType
+  authorCustomerId String?
+  authorCustomer   Customer?         @relation(fields: [authorCustomerId], references: [id], onDelete: SetNull)
+  authorAdminId    String?
+  authorAdmin      AdminUser?        @relation(fields: [authorAdminId], references: [id], onDelete: SetNull)
+  body             String
+  isInternal       Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+
+  @@index([ticketId, createdAt])
 }
 
 // ───────────────────────────── Configuration ─────────────────────────────

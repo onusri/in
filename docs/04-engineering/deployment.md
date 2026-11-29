@@ -56,8 +56,8 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 
 ## Domains & DNS
 
-- Domain **`onusri.in`** (`D-130`): registered by the **client at GoDaddy India** (client-owned); Vercel cannot sell `.in`.
-- Apex canonical + `www` configured with 301 redirect to canonical host; DNS at GoDaddy or Vercel nameservers (developer delegated access).
+- Domain **`onusri.in`** (`D-162`): purchased by the **client at WordPress.com** (client-owned); Vercel cannot sell `.in`.
+- Apex canonical + `www` configured with 301 redirect to canonical host; DNS at WordPress.com or Vercel nameservers (developer delegated access). Copy existing MX/TXT before any nameserver switch.
 - TLS via Vercel (auto), HSTS enabled.
 - After registration: set `NEXT_PUBLIC_SITE_URL=https://onusri.in`; add SPF/DKIM/DMARC before mailbox/ZeptoMail (`C-06`).
 - Existing domain/DNS access required from client (`Q-007`, `Q-008`).
@@ -70,7 +70,10 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 | Webhook failures | custom logs + Sentry | Any failed Razorpay webhook |
 | 5xx rate | Vercel | Threshold breach |
 | Core Web Vitals | Vercel Analytics | Regression vs budget |
-| DB health | Neon | Connection/storage alarms |
+| DB health | Neon + `/api/health` | Connection alarms; **503 from external uptime monitor** |
+| DB degradation | app logs (`db_unavailable`/`db_recovered`) + Sentry | Email on event (free tier) |
+| Uptime / 503 | Sentry uptime monitor (free) | **Email** after 3 failed 1-min checks on `/api/health` |
+| App errors | Sentry (free) | Email on new issue/spike |
 | Order anomalies | scheduled reconciliation job | Payment captured without order, etc. |
 
 ## Backups & restore
