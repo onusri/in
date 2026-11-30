@@ -209,6 +209,27 @@ open questions, dependencies).
 
 **Still open (client-side / tracked):** A9 client accounts (Razorpay KYC, MSG91+DLT, ZeptoMail
 DNS, ImageKit, Sentry `C-26`, GitHub backup secret `C-27`, DNS connect), `Q-021` remainder (real
-OTP delivery, JWT revocation on password reset, identifier-change policy), Neon PITR window
+OTP delivery, JWT revocation on password reset, verified-identifier change policy), Neon PITR window
 console check, coupons/checkout rate limits with their features, Sentry install. No commit/push
 was performed (not instructed).
+
+## 9. Post-push incident — first CI/Vercel run (same day)
+
+Bridge reported two failures on the first pipeline run after `c450ee3`:
+
+1. **Vercel build failed** — `P1001 Can't reach database server at localhost:5432` in the new
+   `buildCommand`. Cause: `DIRECT_URL` was absent from the Vercel project env, so the
+   `prisma.config.ts` placeholder resolved to localhost. Fixed: `DIRECT_URL` added as a
+   Preview+Production secret via the Vercel CLI (value piped from `.env.local`, never printed);
+   `DATABASE_URL`/`AUTH_SECRET` also extended to the Preview scope. Docs note added to
+   `deployment.md`. Also discovered the project had been renamed (`in`, prod
+   `https://in-onusriit-4873.vercel.app`) — stale URLs fixed in `README`, `lighthouserc.json`,
+   `lighthouse.yml`, `infrastructure-status.md`.
+2. **CI e2e guest journey failed** (`a[href^="/product/"]` not found) — CI order was
+   `build → seed`, so the ISR prerender captured an **empty catalogue** and the 60s window was
+   still fresh during the tests (dynamic pages like `/search` passed — consistent). Fixed: CI now
+   seeds **before** `next build`.
+
+**Lesson (recorded in `deployment.md`):** ISR makes build-time data presence part of the test
+fixture — seed before build in every pipeline that prerenders. `vercel link` rewrites/merges
+`.env.local`; verified local keys survived. Redeploy happens automatically on the next push.

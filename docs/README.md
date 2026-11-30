@@ -63,7 +63,7 @@ Use these consistently at the top of any document:
   palette is **gold and silver tones** (`D-084`–`D-090`, `D-103`/`D-104`, `D-110`/`D-120`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
-- Infra: **Neon ✅; GitHub ✅ (`onusri/in`, `master`); Vercel preview ✅ (`https://in-delta-snowy.vercel.app/`, `/api/health` DB up)**; production + custom domain pending (see `06-project/infrastructure-status.md`)
+- Infra: **Neon ✅; GitHub ✅ (`onusri/in`, `master`); Vercel ✅ (project `in`; prod `https://in-onusriit-4873.vercel.app/`; env `DATABASE_URL`/`DIRECT_URL`/`AUTH_SECRET` in Preview+Production)**; custom domain pending (see `06-project/infrastructure-status.md`)
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); **optional password added** (`D-145`); **dedicated OTP-only register** (`D-146`); **two-step send/verify OTP challenges** (`D-147`); **existing identifiers sign in with a notice, no duplicate** (`D-148`); dev OTP scaffold; real MSG91/email OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; **Assamese
   jewellery-only** sample catalogue and taxonomy (`D-089`/`D-103`); real SKU data/photography pending

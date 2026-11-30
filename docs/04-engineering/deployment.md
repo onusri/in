@@ -49,6 +49,11 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
   the build retry covers it.
 - **Additive-first** migrations (expand → migrate → contract) to avoid downtime; destructive changes need a backup + logged decision.
 - Never edit applied migrations; add a new one.
+- **Build environment variables** (Preview + Production scopes on Vercel): `DATABASE_URL` (pooled,
+  runtime), `DIRECT_URL` (direct — required by the build's `prisma migrate deploy` and CI seed),
+  `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`. A missing `DIRECT_URL` fails the build with P1001.
+- **CI ordering:** seed the Postgres service **before** `next build`, or the ISR prerender captures
+  an empty catalogue and the e2e guest journey fails against fresh cache.
 
 ## Build & release checklist
 

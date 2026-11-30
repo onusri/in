@@ -73,3 +73,6 @@ desktop.ini
 dist/
 build/
 .neon
+
+.vercel
+.env*

@@ -2,9 +2,9 @@
   "ci": {
     "collect": {
       "url": [
-        "https://in-delta-snowy.vercel.app/",
-        "https://in-delta-snowy.vercel.app/shop",
-        "https://in-delta-snowy.vercel.app/collections"
+        "https://in-onusriit-4873.vercel.app/",
+        "https://in-onusriit-4873.vercel.app/shop",
+        "https://in-onusriit-4873.vercel.app/collections"
       ],
       "numberOfRuns": 3
     },

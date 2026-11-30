@@ -6,7 +6,7 @@ on:
       base_url:
         description: "Base URL to audit (preview or production)"
         required: false
-        default: "https://in-delta-snowy.vercel.app"
+        default: "https://in-onusriit-4873.vercel.app"
   schedule:
     - cron: "30 2 * * 1"
 
@@ -23,7 +23,7 @@ jobs:
           node-version: 24
       - name: Prepare config for target origin
         run: |
-          BASE="${{ github.event.inputs.base_url || 'https://in-delta-snowy.vercel.app' }}"
+          BASE="${{ github.event.inputs.base_url || 'https://in-onusriit-4873.vercel.app' }}"
           node -e '
             const fs = require("fs");
             const config = JSON.parse(fs.readFileSync("lighthouserc.json", "utf8"));
