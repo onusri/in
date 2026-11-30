@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { useCustomer } from "@/features/accounts/components/customer-provider";
 import { cn } from "@/lib/cn";
 
 import type { ProductCardData } from "../queries";
@@ -10,27 +11,16 @@ import { ProductQuickView } from "./product-quick-view";
 
 export function ProductGridClient({
   products,
-  wishlistedIds,
   className,
 }: {
   products: ProductCardData[];
-  wishlistedIds: string[];
   className?: string;
 }) {
-  const [wishlisted, setWishlisted] = useState(() => new Set(wishlistedIds));
+  const { wishlistIds, setWishlisted } = useCustomer();
   const [quickView, setQuickView] = useState<{
     product: ProductCardData;
     trigger: HTMLElement;
   } | null>(null);
-
-  function updateWishlist(productId: string, next: boolean) {
-    setWishlisted((current) => {
-      const copy = new Set(current);
-      if (next) copy.add(productId);
-      else copy.delete(productId);
-      return copy;
-    });
-  }
 
   return (
     <>
@@ -39,8 +29,8 @@ export function ProductGridClient({
           <ProductCard
             key={product.id}
             product={product}
-            wishlisted={wishlisted.has(product.id)}
-            onWishlistChange={(next) => updateWishlist(product.id, next)}
+            wishlisted={wishlistIds.has(product.id)}
+            onWishlistChange={(next) => setWishlisted(product.id, next)}
             onQuickView={(trigger) => setQuickView({ product, trigger })}
           />
         ))}
@@ -49,8 +39,8 @@ export function ProductGridClient({
       {quickView ? (
         <ProductQuickView
           product={quickView.product}
-          wishlisted={wishlisted.has(quickView.product.id)}
-          onWishlistChange={(next) => updateWishlist(quickView.product.id, next)}
+          wishlisted={wishlistIds.has(quickView.product.id)}
+          onWishlistChange={(next) => setWishlisted(quickView.product.id, next)}
           returnFocusTo={quickView.trigger}
           onClose={() => setQuickView(null)}
         />

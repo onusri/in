@@ -8,12 +8,21 @@ import { ChapterLabel } from "@/components/common/chapter-label";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { VariantSelector } from "@/features/catalog/components/variant-selector";
-import { getProductBySlug } from "@/features/catalog/queries";
+import { getProductBySlug, getPublishedProductSlugs } from "@/features/catalog/queries";
 import { WishlistButton } from "@/features/accounts/components/wishlist-button";
-import { isWishlisted } from "@/features/accounts/queries";
-import { auth } from "@/lib/auth";
 import { brand } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site";
+
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const slugs = await getPublishedProductSlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -41,9 +50,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
-
-  const session = await auth();
-  const wishlisted = session?.user?.id ? await isWishlisted(session.user.id, product.id) : false;
 
   const guide = product.category.sizeGuides[0];
   const guideRows = Array.isArray(guide?.rows)
@@ -114,7 +120,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           />
           <WishlistButton
             productId={product.id}
-            initialWishlisted={wishlisted}
             className="h-12"
           />
 

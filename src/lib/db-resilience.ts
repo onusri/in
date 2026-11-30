@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { unstable_rethrow } from "next/navigation";
 
 type CircuitState = {
@@ -25,7 +25,7 @@ export function isTransientDbError(error: unknown): boolean {
   }
 
   if (error instanceof Prisma.PrismaClientInitializationError) {
-    return /can't reach database server|timed out|connection/i.test(error.message);
+    return true;
   }
 
   return false;

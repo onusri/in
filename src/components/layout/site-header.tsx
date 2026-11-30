@@ -1,16 +1,14 @@
-import { Heart, User } from "lucide-react";
+import { User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getWishlistCount } from "@/features/accounts/queries";
 import { CartDrawerTrigger } from "@/features/cart/components/cart-drawer";
 import type { NavLink } from "@/features/catalog/lib/nav";
 import { isAnnouncementLive } from "@/lib/announcement";
-import { auth } from "@/lib/auth";
-import { withDbRead } from "@/lib/db-resilience";
 import { getSetting } from "@/lib/settings";
 
 import { HeaderSearchProvider, HeaderSearchTrigger } from "./header-search";
+import { HeaderWishlistLink } from "./header-wishlist-link";
 import { MobileMenu } from "./mobile-menu";
 import { ShopMenu } from "./shop-menu";
 import { TopBar } from "./top-bar";
@@ -28,20 +26,15 @@ export async function SiteHeader({
   categories: NavLink[];
   collections: NavLink[];
 }) {
-  const session = await auth();
   const [announcement, announcementEndsAt] = await Promise.all([
     getSetting("system.announcement"),
     getSetting("system.announcementEndsAt"),
   ]);
   const liveAnnouncement = isAnnouncementLive(announcement, announcementEndsAt) ? announcement : "";
-  const customerId = session?.user?.id;
-  const wishlistCount = customerId
-    ? await withDbRead("wishlist count", () => getWishlistCount(customerId), 0)
-    : 0;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
-      <TopBar signedIn={Boolean(session?.user?.id)} announcement={liveAnnouncement} />
+      <TopBar announcement={liveAnnouncement} />
 
       <HeaderSearchProvider>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
@@ -91,18 +84,7 @@ export async function SiteHeader({
             >
               <User className="size-6" aria-hidden="true" />
             </Link>
-            <Link
-              href="/account/wishlist"
-              aria-label={`Wishlist (${wishlistCount} items)`}
-              className="relative hidden h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover sm:inline-flex"
-            >
-              <Heart className="size-6" aria-hidden="true" />
-              {wishlistCount > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold text-on-brand">
-                  {wishlistCount > 99 ? "99+" : wishlistCount}
-                </span>
-              ) : null}
-            </Link>
+            <HeaderWishlistLink />
             <CartDrawerTrigger />
             <MobileMenu categories={categories} collections={collections} />
           </div>

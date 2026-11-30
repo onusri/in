@@ -28,8 +28,14 @@ CI runs unit tests on every PR; e2e runs on PRs and before releases.
 - Webhook signature verification (valid/invalid) + idempotency.
 - Auth/authorization on admin actions (deny non-admin).
 - Use a disposable Neon branch or local Postgres; wrap tests in transactions/rollbacks.
-
 ### E2E (Playwright)
+
+**Implemented (`D-170`):** `tests/e2e/guest.spec.ts` (browse → PDP → bag → paused checkout, header
+search, URL filters) runs on Chromium + Pixel 5 against the production build; CI runs it after
+seeding the disposable Postgres. `tests/e2e/auth.spec.ts` (register with dev OTP, admin OTP sign-in)
+runs against the dev server only (`npm run test:e2e:auth`) — production builds fail OTP closed until
+MSG91 (`C-05`), so CI auth e2e waits on real delivery or a test-mode decision.
+
 Critical journeys from `02-product/user-journeys.md`:
 1. **J1 Browse → PDP → cart → checkout paused (until Razorpay)**
 2. **J1** online payment path (Razorpay test mode; mock redirect)
@@ -60,9 +66,10 @@ Critical journeys from `02-product/user-journeys.md`:
 
 | Stage | Runs |
 |---|---|
-| PR | lint, typecheck, unit, integration (smoke), build |
+| PR | lint, typecheck, unit, integration (smoke), build — against a disposable `postgres:18` service with `prisma migrate deploy` (`D-165`) |
 | Pre-release | full e2e, Lighthouse budgets, a11y scan |
 | Post-deploy | production smoke (home, PLP, PDP, health endpoint) |
+| Weekly/manual | Lighthouse CI vs preview/production (`lighthouse.yml`, warn-first; `D-164`) |
 
 ## Definition of done (testing)
 

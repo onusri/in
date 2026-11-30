@@ -8,10 +8,10 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 
 import { toggleWishlist } from "../wishlist-actions";
+import { useCustomer } from "./customer-provider";
 
 export function WishlistButton({
   productId,
-  initialWishlisted = false,
   wishlisted: controlledWishlisted,
   onWishlistChange,
   fullWidth = true,
@@ -20,7 +20,6 @@ export function WishlistButton({
   announce = true,
 }: {
   productId: string;
-  initialWishlisted?: boolean;
   wishlisted?: boolean;
   onWishlistChange?: (wishlisted: boolean) => void;
   fullWidth?: boolean;
@@ -31,10 +30,10 @@ export function WishlistButton({
 }) {
   const router = useRouter();
   const { toast } = useToast();
-  const [localWishlisted, setLocalWishlisted] = useState(initialWishlisted);
+  const { wishlistIds, setWishlisted } = useCustomer();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const wishlisted = controlledWishlisted ?? localWishlisted;
+  const wishlisted = controlledWishlisted ?? wishlistIds.has(productId);
 
   function toggle() {
     setError(null);
@@ -55,7 +54,7 @@ export function WishlistButton({
         if (onWishlistChange) {
           onWishlistChange(result.wishlisted);
         } else {
-          setLocalWishlisted(result.wishlisted);
+          setWishlisted(productId, result.wishlisted);
         }
         if (announce) {
           if (result.wishlisted) {

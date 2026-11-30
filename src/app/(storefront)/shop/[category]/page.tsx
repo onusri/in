@@ -3,8 +3,20 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ShopCatalogPage } from "@/features/catalog/components/shop/shop-catalog-page";
-import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
-import { getShopProductsByCategory } from "@/features/catalog/queries";
+import { getCategoriesWithCounts, getShopProductsByCategory } from "@/features/catalog/queries";
+
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const categories = await getCategoriesWithCounts();
+    return categories
+      .filter((category) => category._count.products > 0)
+      .map((category) => ({ category: category.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -33,13 +45,10 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ category: string }>;
-  searchParams: Promise<ShopFilterQuery>;
 }) {
   const { category: slug } = await params;
-  const query = await searchParams;
   const data = await getShopProductsByCategory(slug);
   if (!data || data.category._count.products === 0) notFound();
 
@@ -57,7 +66,6 @@ export default async function CategoryPage({
       <ShopCatalogPage
         key={category.slug}
         products={products}
-        initialQuery={query}
         basePath={`/shop/${category.slug}`}
         title={category.name}
         hiddenGroups={["categories"]}

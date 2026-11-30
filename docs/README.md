@@ -63,7 +63,7 @@ Use these consistently at the top of any document:
   palette is **gold and silver tones** (`D-084`–`D-090`, `D-103`/`D-104`, `D-110`/`D-120`)
 - Code: **started** (Next.js scaffold); photography/SKU/GST deferred
 - Database: **Neon Postgres 18 connected + seeded** (`D-059`)
-- Infra: **Neon ✅**; GitHub remote + Vercel pending (see `06-project/infrastructure-status.md`)
+- Infra: **Neon ✅; GitHub ✅ (`onusri/in`, `master`); Vercel preview ✅ (`https://in-delta-snowy.vercel.app/`, `/api/health` DB up)**; production + custom domain pending (see `06-project/infrastructure-status.md`)
 - Auth: **OTP sign-in/sign-up merged** (`D-066`); **optional password added** (`D-145`); **dedicated OTP-only register** (`D-146`); **two-step send/verify OTP challenges** (`D-147`); **existing identifiers sign in with a notice, no duplicate** (`D-148`); dev OTP scaffold; real MSG91/email OTP pending
 - Catalogue: **Phase 2 core built** — PLP, PDP, collections, variants, placeholder images; **Assamese
   jewellery-only** sample catalogue and taxonomy (`D-089`/`D-103`); real SKU data/photography pending
@@ -80,4 +80,6 @@ Use these consistently at the top of any document:
   sticky PDP CTA, loading/empty/error states; rules: `03-design/ui-guardrails.md`
   (`D-074`/`D-075`/`D-076`; `03-design/ui-audit.md`)
 - SEO: **foundations built** - sitemap, robots, canonicals, noindex hygiene (`D-073`); GSC/Bing + analytics pending
+- Performance: **caching + measurement built** — ISR + `bom1` region pin + settings cache + client-side bag/wishlist (`D-164`), Speed Insights + Lighthouse CI (`D-164`/`D-165`), trigram search indexes (`D-171`), hero LCP delivered 57 KB (`D-164` session)
+- Security/ops: **headers live** (`D-167`), **per-IP rate limits** (`D-168`), **daily backups + drill** (`D-169`, secret `C-27` pending), **Prisma 7, audit clean** (`D-166`); e2e guest journeys in CI (`D-170`); Sentry install, Neon PITR check, `Q-021` remainder pending (see `08-meetings/2026-11-30-technical-gap-analysis.md`)
 - Open items: client deliveries for later phases (see `06-project/client-dependencies.md`)

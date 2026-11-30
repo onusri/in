@@ -1,0 +1,41 @@
+name: lighthouse
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Base URL to audit (preview or production)"
+        required: false
+        default: "https://in-delta-snowy.vercel.app"
+  schedule:
+    - cron: "30 2 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare config for target origin
+        run: |
+          BASE="${{ github.event.inputs.base_url || 'https://in-delta-snowy.vercel.app' }}"
+          node -e '
+            const fs = require("fs");
+            const config = JSON.parse(fs.readFileSync("lighthouserc.json", "utf8"));
+            config.ci.collect.url = config.ci.collect.url.map((url) =>
+              new URL(new URL(url).pathname, process.argv[1]).toString(),
+            );
+            fs.writeFileSync("lighthouserc.ci.json", JSON.stringify(config));
+          ' "$BASE"
+      - name: Run Lighthouse CI (warn-first budgets)
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=lighthouserc.ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-results
+          path: .lighthouseci

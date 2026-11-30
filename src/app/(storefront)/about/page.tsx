@@ -7,6 +7,8 @@ import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
 import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Our Story",
   description:

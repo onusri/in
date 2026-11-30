@@ -1,7 +1,7 @@
 # Open Questions
 
 **Status:** OPEN (living document)
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-30
 
 Status values: `OPEN` · `ANSWERED` · `BLOCKING` (stops work) · `DEFERRED`.
 Owner is who must answer. When answered, record the answer inline and also log the
@@ -32,6 +32,7 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-021 | Auth production hardening: real OTP send/verify (MSG91/email), password-reset rate limits, JWT-session revocation on password reset, and the policy for changing verified identifiers | Client / Dev | Before OTP goes live | OPEN |
 | Q-022 | Account identity linking: a customer using both email and phone can create two separate accounts; define verification and merge policy | Client / Dev | Account consolidation, support | OPEN |
 | Q-023 | Monitoring: approve external uptime vendor, choose free email-only vs paid phone/SMS/on-call tier, confirm alert recipients/on-call owner and client-owned accounts | Client / bridge | Production monitoring, launch readiness | ANSWERED (Sentry-only free, `D-160`; account/alias `C-26`) |
+| Q-024 | Prisma 6 CLI dev-dependency advisories (`deepmerge-ts` stack exhaustion GHSA-ggr8-5vv4-36mx, `effect` ReDoS GHSA-7589-6fvf-x4pw; 4 high via `@prisma/config`): approve a Prisma 7 upgrade session (breaking major) or document an accepted dev-only risk with compensating controls. Dev/build-time only — not in the production runtime bundle. | Dev / bridge | Dependency upgrade decision (`D-014` no-security-debt) | ANSWERED (`D-166`: Prisma 7 + `effect` override; `npm audit` 0) |
 
 ---
 
@@ -74,8 +75,8 @@ resulting decision in `docs/07-decisions/decision-log.md`.
   - **COD is removed entirely**; Razorpay-only, checkout paused until Razorpay (`D-109`).
   - Shipping is **pan-India**, not Assam/Northeast-only (`D-110`).
 - **Domain — 2026-11-24** (`08-meetings/2026-11-24-domain-registrar.md`) + **2026-11-29 change** (`08-meetings/2026-11-29-domain-registrar-change.md`):
-  - `onusri.in` is the fixed domain; **purchased at WordPress.com** in the client's own account (`D-162`, supersedes GoDaddy plan in `D-130`); Vercel
-    cannot sell `.in`. DNS connection to Vercel remains (`C-02`).
+   - `onusri.in` is the fixed domain; **purchased at WordPress.com** in the client's own account (`D-162b`, supersedes GoDaddy plan in `D-130`); Vercel
+     cannot sell `.in`. DNS connection to Vercel remains (`C-02`).
 - **Customer support — 2026-11-24** (`08-meetings/2026-11-24-customer-support.md`):
   - In-house support inbox + help centre are **v1 Must**, staffed by the client team (`D-131`).
   - `Q-018` remains open for grievance-officer details, retention and legal sign-off.
@@ -99,5 +100,9 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 - **Uptime monitoring - 2026-11-25** (`08-meetings/2026-11-25-uptime-monitoring-plan.md`):
   - Sentry-only free tier chosen (`D-160`); UptimeRobot free rejected (one contact, 5-min checks).
   - Sentry account + shared `ops@` email alias tracked as `C-26`; email-only at launch.
+- **Gap closure - 2026-11-30** (`08-meetings/2026-11-30-technical-gap-analysis.md`):
+  - `Q-024` answered: Prisma 7 + `effect@3.22.5` override, audit clean (`D-166`).
+  - `Q-021` per-IP limits done (`D-168`): OTP send, password sign-in, support intake. Remaining:
+    real OTP delivery (`C-05`), JWT revocation on password reset, verified-identifier change policy.
 - Assumptions made in the meantime are recorded in `docs/01-discovery/requirements.md` →
   *Assumptions*. If an assumption is later invalidated, it is logged as a decision.

@@ -1,4 +1,4 @@
-import type { OrderStatus, PaymentMethod, Prisma } from "@prisma/client";
+import type { OrderStatus, PaymentMethod, Prisma } from "@/generated/prisma/client";
 
 import { getDb } from "@/lib/db";
 

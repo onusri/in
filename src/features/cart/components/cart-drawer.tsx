@@ -74,20 +74,19 @@ const CartDrawerContext = createContext<CartDrawerContextValue | null>(null);
  * refresh. Steppers apply `useOptimistic` updates first and converge on the
  * server truth afterwards — taps feel instant with zero full-page refreshes.
  * The header count is driven from here too, so cart ops never re-render the
- * whole page via `router.refresh()`.
+ * whole page via `router.refresh()`. The bag loads once on mount (D-164) so
+ * the public shell stays ISR-cacheable; guests resolve without a DB query.
  */
 export function CartDrawerProvider({
   children,
-  initialCount,
   freeShippingThresholdPaise,
 }: {
   children: React.ReactNode;
-  initialCount: number;
   freeShippingThresholdPaise: number;
 }) {
   const [open, setOpen] = useState(false);
   const [cart, setCart] = useState<CartData | null>(null);
-  const [count, setCount] = useState(initialCount);
+  const [count, setCount] = useState(0);
   const [status, setStatus] = useState<CartDrawerStatus>("idle");
   const [optimisticCart, dispatchOptimistic] = useOptimistic(cart, applyCartAction);
   const hasCartRef = useRef(false);
@@ -104,6 +103,27 @@ export function CartDrawerProvider({
     } catch {
       if (!silent) setStatus("error");
     }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void (async () => {
+      try {
+        const data = await fetchCart();
+        if (cancelled) return;
+        hasCartRef.current = true;
+        setCart(data);
+        setCount(data.itemCount);
+        setStatus("ready");
+      } catch {
+        // Count stays 0; opening the drawer retries with visible loading/error.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const openDrawer = useCallback(() => {

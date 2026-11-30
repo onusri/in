@@ -1,5 +1,7 @@
 import { ComingSoon } from "@/components/common/coming-soon";
 
+export const revalidate = 60;
+
 export const metadata = {
   title: "Journal",
   robots: { index: false, follow: true },

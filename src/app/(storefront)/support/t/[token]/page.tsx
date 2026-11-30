@@ -8,7 +8,10 @@ import { SupportMessageThread } from "@/features/support/components/support-mess
 import { SupportReplyForm } from "@/features/support/components/support-reply-form";
 import { SupportStatusBadge } from "@/features/support/components/support-status-badge";
 import { getSupportTicketForGuest } from "@/features/support/support-service";
-import { supportCategoryLabels } from "@/features/support/support-status";
+import {
+  supportCategoryLabels,
+  supportStatusNote,
+} from "@/features/support/support-status";
 
 export const metadata: Metadata = {
   title: "Support request",
@@ -60,12 +63,16 @@ export default async function GuestSupportTicketPage({
       ) : null}
 
       <div className="mt-6 space-y-3">
-        <h1 className="font-display text-h1 text-ink">{ticket.subject}</h1>
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <h1 className="font-display text-h1 break-words text-ink text-balance">
+          {ticket.subject}
+        </h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
           <SupportStatusBadge status={ticket.status} />
           <span>{supportCategoryLabels[ticket.category]}</span>
           <span aria-hidden="true">·</span>
           <span>Opened {dateFormatter.format(ticket.createdAt)}</span>
+          <span aria-hidden="true">·</span>
+          <span>Last activity {dateFormatter.format(ticket.lastMessageAt)}</span>
           {ticket.order ? (
             <>
               <span aria-hidden="true">·</span>
@@ -73,6 +80,9 @@ export default async function GuestSupportTicketPage({
             </>
           ) : null}
         </div>
+        {supportStatusNote[ticket.status] ? (
+          <p className="text-sm text-muted">{supportStatusNote[ticket.status]}</p>
+        ) : null}
       </div>
 
       <div className="mt-6">

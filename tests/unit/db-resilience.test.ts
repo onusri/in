@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { describe, expect, it } from "vitest";
 
 import { isTransientDbError } from "../../src/lib/db-resilience";
@@ -9,6 +9,15 @@ describe("db resilience", () => {
       code: "P1001",
       clientVersion: "6.19.3",
     });
+
+    expect(isTransientDbError(error)).toBe(true);
+  });
+
+  it("treats initialization failures as transient", () => {
+    const error = new Prisma.PrismaClientInitializationError(
+      "Environment variable not found: DATABASE_URL",
+      "6.19.3",
+    );
 
     expect(isTransientDbError(error)).toBe(true);
   });

@@ -4,6 +4,8 @@ import { PolicyPage, PolicySection } from "@/components/common/policy-page";
 import { formatInr } from "@/lib/money";
 import { getSetting } from "@/lib/settings";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Shipping & Returns",
   description:

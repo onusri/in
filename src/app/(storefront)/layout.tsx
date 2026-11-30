@@ -4,10 +4,10 @@ import { SkipLink } from "@/components/common/skip-link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { settingDefinitions } from "@/config/settings";
+import { CustomerProvider } from "@/features/accounts/components/customer-provider";
 import { pickCollectionNavLinks, toCategoryNavLinks } from "@/features/catalog/lib/nav";
 import { getCategoriesWithCounts, getCollections } from "@/features/catalog/queries";
 import { CartDrawer, CartDrawerProvider } from "@/features/cart/components/cart-drawer";
-import { getCartCount } from "@/features/cart/queries";
 import { brand, brandSeo } from "@/lib/brand";
 import { isDatabaseDegraded, withDbRead } from "@/lib/db-resilience";
 import { getSetting } from "@/lib/settings";
@@ -15,10 +15,9 @@ import { getSiteUrl } from "@/lib/site";
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
   const siteUrl = getSiteUrl();
-  const [categories, collections, bagCount, freeShippingThresholdPaise] = await Promise.all([
+  const [categories, collections, freeShippingThresholdPaise] = await Promise.all([
     withDbRead("categories", getCategoriesWithCounts, []),
     withDbRead("collections", getCollections, []),
-    withDbRead("bag count", getCartCount, 0),
     withDbRead(
       "free-shipping threshold",
       () => getSetting("commerce.freeShippingThresholdPaise"),
@@ -49,31 +48,33 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   };
 
   return (
-    <CartDrawerProvider initialCount={bagCount} freeShippingThresholdPaise={freeShippingThresholdPaise}>
-      <div className="flex min-h-dvh flex-col">
-        <SkipLink />
-        {degraded ? (
-          <p
-            role="status"
-            className="border-b border-border bg-brass-soft/20 px-4 py-2 text-center text-xs text-ink"
-          >
-            Some store data is temporarily unavailable. Cart, account and support actions may be
-            limited. Please try again shortly.
-          </p>
-        ) : null}
-        <SiteHeader categories={categoryLinks} collections={collectionLinks} />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter categories={categoryLinks} />
-        <CartDrawer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      </div>
-    </CartDrawerProvider>
+    <CustomerProvider>
+      <CartDrawerProvider freeShippingThresholdPaise={freeShippingThresholdPaise}>
+        <div className="flex min-h-dvh flex-col">
+          <SkipLink />
+          {degraded ? (
+            <p
+              role="status"
+              className="border-b border-border bg-brass-soft/20 px-4 py-2 text-center text-xs text-ink"
+            >
+              Some store data is temporarily unavailable. Cart, account and support actions may be
+              limited. Please try again shortly.
+            </p>
+          ) : null}
+          <SiteHeader categories={categoryLinks} collections={collectionLinks} />
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <SiteFooter categories={categoryLinks} />
+          <CartDrawer />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        </div>
+      </CartDrawerProvider>
+    </CustomerProvider>
   );
 }

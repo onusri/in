@@ -17,6 +17,8 @@ import { formatInr } from "@/lib/money";
 import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 import { getSetting } from "@/lib/settings";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: { absolute: brandSeo.title },
   description: brandSeo.description,

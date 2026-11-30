@@ -1,13 +1,14 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import type {
   SupportAuthorType,
   SupportCategory,
   SupportPriority,
   SupportStatus,
-} from "@prisma/client";
+} from "@/generated/prisma/client";
 
 import { normalizeIdentifier } from "@/features/accounts/lib/identifier";
 import { getDb } from "@/lib/db";
+import { consumeRateLimit } from "@/lib/rate-limit";
 
 import {
   createSupportTicketSchema,
@@ -29,6 +30,7 @@ import { visibleSupportMessages } from "./support-visibility";
 const SUPPORT_RATE_WINDOW_MS = 10 * 60 * 1000;
 const SUPPORT_GUEST_RATE_MAX = 3;
 const SUPPORT_CUSTOMER_RATE_MAX = 5;
+const SUPPORT_IP_RATE_MAX = 5;
 
 export type SupportErrorCode =
   | "INVALID_INPUT"
@@ -115,6 +117,9 @@ export async function createSupportTicket(
   });
 
   if (!parsed.success) throw new SupportError("INVALID_INPUT");
+
+  const ipLimit = await consumeRateLimit("support-intake", SUPPORT_IP_RATE_MAX, SUPPORT_RATE_WINDOW_MS);
+  if (!ipLimit.allowed) throw new SupportError("RATE_LIMITED");
 
   const db = getDb();
   const now = new Date();

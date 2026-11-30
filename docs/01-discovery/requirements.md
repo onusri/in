@@ -136,18 +136,19 @@ Confirmed model (`D-143b`): Firebase Cloud Messaging web push, consent-first, af
 |---|---|---|---|
 | NFR-PERF-01 | Mobile Lighthouse performance | ≥ 90 | PROPOSED |
 | NFR-PERF-02 | Core Web Vitals | LCP < 2.5s, CLS < 0.1, INP < 200ms (p75 mobile) | PROPOSED |
+| NFR-PERF-03 | Public catalogue/home/PDP served from ISR cache (≤60s staleness, revalidated on admin save); bag/account data never publicly cached; functions pinned near users/DB; TTFB < 800ms p75 | — | CONFIRMED (`D-164`) |
 | NFR-A11Y-01 | Accessibility | WCAG 2.1 AA | PROPOSED |
 | NFR-SEO-01 | Server-rendered, indexable product/collection pages, structured data | — | CONFIRMED |
 | NFR-SEC-01 | OWASP Top 10 mitigated; secrets never in repo | — | PROPOSED |
 | NFR-SEC-02 | Payment PCI scope minimised via Razorpay hosted checkout | SAQ-A | PROPOSED |
 | NFR-SEC-03 | Passwords stored as scrypt hashes; constant-time verification; account lockout after 5 failures for 15 minutes; generic auth errors | — | CONFIRMED (`D-145`) |
-| NFR-SEC-04 | OTP challenges HMAC-hashed, 5-minute expiry, single-use, max 5 attempts, 30-second resend, max 5 sends/15 minutes per identifier; production delivery fails closed until configured | — | CONFIRMED (`D-147`) |
+| NFR-SEC-04 | OTP challenges HMAC-hashed, 5-minute expiry, single-use, max 5 attempts, 30-second resend, max 5 sends/15 minutes per identifier + **10/15 minutes per IP** (`D-168`); production delivery fails closed until configured | — | CONFIRMED (`D-147`/`D-168`) |
 | NFR-REL-01 | Checkout success path uptime | 99.9% (hosting SLA) | PROPOSED |
 | NFR-REL-02 | DB outage: storefront shell degrades with a visible notice after a 30s circuit opens; `/api/health` returns 503; no fake catalogue data | — | CONFIRMED (`D-158`) |
 | NFR-REL-03 | External uptime: Sentry single monitor on `/api/health` every 1 min, multi-region, email alert after 3 failures; errors/DB events email-alerted | — | CONFIRMED (`D-160`) |
 | NFR-SCALE-01 | Handle festive sale spikes (10× normal) without outage | — | PROPOSED |
-| NFR-DATA-01 | Daily DB backups with tested restore | 30-day retention | PROPOSED |
-| NFR-MAINT-01 | TypeScript strict; lint + typecheck pass in CI | — | PROPOSED |
+| NFR-DATA-01 | Daily DB backups with tested restore | 30-day retention | CONFIRMED (`D-169`: daily Actions dump, 30-day artifacts, restore drill passed; `NEON_DIRECT_URL` secret `C-27` pending) |
+| NFR-MAINT-01 | TypeScript strict; lint + typecheck pass in CI | — | CONFIRMED (`D-165` CI: lint/typecheck/unit/build/e2e on Postgres 18) |
 | NFR-SUP-01 | Support ticket security — server-side role checks, audited staff actions, rate-limited/spam-protected intake, private signed attachment URLs, no card/OTP/bank secrets in tickets | — | CONFIRMED (`D-131`) |
 | NFR-NTF-01 | Push security & privacy - FCM service credentials server-only, token registration rate-limited and authenticated where applicable, consent recorded and revocable, no PII/payment data in payloads, tokens invalidated on unsubscribe/deletion | - | CONFIRMED (`D-143b`) |
 

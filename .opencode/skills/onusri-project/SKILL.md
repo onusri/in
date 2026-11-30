@@ -189,15 +189,21 @@ Status markers on docs: `DRAFT · PROPOSED · CONFIRMED · SUPERSEDED · OPEN`. 
 
 ## 10. Current snapshot (verify against the decision log — it may have moved)
 
-- Decisions logged: `D-001`…`D-110`; ADR-0001 accepted (Next.js full-stack).
+- Decisions logged: `D-001`…`D-165` (duplicate IDs `D-089`/`D-120`/`D-121`/`D-143`/`D-162` have
+  a/b errata in the log); ADR-0001 accepted (Next.js full-stack).
 - **Workstreams:** feature build and UI/UX polish run in parallel (`D-074`); UI rules are binding
   on both (`D-076`).
 - **Built:** storefront catalogue/PLP/PDP, guest cart, checkout paused for Razorpay, OTP accounts,
   orders/tracking, wishlist, addresses, search, admin orders and product/inventory CRUD, admin
   collections (hero/schedule/archive), admin categories (SEO/sort/archive guard), admin size guides
   (grid editor), settings hub with audit/restore and announcement expiry, DB-driven
-  category/collection navigation, newsletter capture/admin list, SEO foundations; seeded Assamese
-  jewellery catalogue with placeholder imagery.
+  category/collection navigation, newsletter capture/admin list, SEO foundations, support hub +
+  guest/customer tickets (`D-154`–`D-156`), account portal (`D-149`); seeded Assamese
+  jewellery catalogue with placeholder imagery. **Performance:** ISR caching + `bom1` region pin +
+  settings cache + client-side bag/wishlist personalisation (`D-164`), Speed Insights + Lighthouse
+  CI + CI database (`D-165`), trigram search (`D-171`). **Security/ops:** Prisma 7 audit clean
+  (`D-166`), security headers + CSP report-only (`D-167`), per-IP rate limits (`D-168`), daily
+  backups + tested restore (`D-169`), Playwright e2e guest journeys in CI (`D-170`).
 - **Brand/catalogue:** **jewellery only** — Mekhela Sador/outfits removed from docs, code, seed, and
   database (`D-103`). Full name ONUSRI Axomiya Gohona, short ONUSRI (`D-104`). **COD removed and
   checkout paused until Razorpay** (`D-109`); **pan-India shipping** (`D-110`); launch promo 10% off

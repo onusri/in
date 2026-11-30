@@ -5,17 +5,11 @@ import { requireCustomer } from "@/features/accounts/auth";
 import { getWishlistProducts } from "@/features/accounts/queries";
 import { ShopCatalog } from "@/features/catalog/components/shop/shop-catalog";
 import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
-import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
 
 export const metadata = { title: "Wishlist" };
 
-export default async function AccountWishlistPage({
-  searchParams,
-}: {
-  searchParams: Promise<ShopFilterQuery>;
-}) {
+export default async function AccountWishlistPage() {
   const session = await requireCustomer();
-  const query = await searchParams;
   const products = await getWishlistProducts(session.user.id);
 
   if (products.length === 0) {
@@ -40,8 +34,6 @@ export default async function AccountWishlistPage({
   return (
     <ShopCatalog
       products={products}
-      wishlistedIds={products.map((product) => product.id)}
-      initialQuery={query}
       basePath="/account/wishlist"
       title="Wishlist"
       headingAs="h2"

@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 

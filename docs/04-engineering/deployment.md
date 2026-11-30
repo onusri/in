@@ -4,7 +4,8 @@
 **Last updated:** 2026-11-24
 
 Hosting: **Vercel** (Next.js) + **Neon** (Postgres) + **ImageKit** (media). Automated via Git;
-migrations handled in the pipeline; monitoring and rollback defined below.
+migrations handled in the pipeline; monitoring and rollback defined below. Functions are pinned to
+**`bom1` (Mumbai)** via `vercel.json` (`D-164`) — closest region to the audience and the Singapore DB.
 
 > **Portability (`D-033`/`D-034`):** Vercel + Neon is the recommended default, **not a requirement**.
 > The app is standard Next.js + PostgreSQL and can move to any Node.js host + managed Postgres
@@ -40,8 +41,12 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 
 ## Database migrations
 
-- Develop with `prisma migrate dev` locally.
+- Develop with `prisma migrate dev` locally (Prisma 7: run `prisma generate` explicitly afterwards).
 - In CI/production: `prisma migrate deploy` as a **pre-build/release step** (run once, not per request).
+  **Implemented:** CI runs it against the disposable Postgres (`D-165`); Vercel `buildCommand` runs
+  `prisma generate && prisma migrate deploy && next build` (`vercel.json`, retried once for Neon cold
+  starts). Note: when Neon compute is suspended, CLI connections can hit P1001 on the first attempt;
+  the build retry covers it.
 - **Additive-first** migrations (expand → migrate → contract) to avoid downtime; destructive changes need a backup + logged decision.
 - Never edit applied migrations; add a new one.
 
@@ -56,7 +61,7 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 
 ## Domains & DNS
 
-- Domain **`onusri.in`** (`D-162`): purchased by the **client at WordPress.com** (client-owned); Vercel cannot sell `.in`.
+- Domain **`onusri.in`** (`D-162b`): purchased by the **client at WordPress.com** (client-owned); Vercel cannot sell `.in`.
 - Apex canonical + `www` configured with 301 redirect to canonical host; DNS at WordPress.com or Vercel nameservers (developer delegated access). Copy existing MX/TXT before any nameserver switch.
 - TLS via Vercel (auto), HSTS enabled.
 - After registration: set `NEXT_PUBLIC_SITE_URL=https://onusri.in`; add SPF/DKIM/DMARC before mailbox/ZeptoMail (`C-06`).
@@ -78,9 +83,13 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 
 ## Backups & restore
 
-- Neon automated PITR (daily + continuous).
-- Weekly logical dump to object storage; 30-day retention.
-- **Quarterly restore drill** into a scratch branch; verify data + app boot.
+- Neon automated PITR (verify the retained window on the client's plan in the Neon console).
+- **Implemented (`D-169`):** daily logical dump (`pg_dump --format=custom`, verified with
+  `pg_restore --list`) via GitHub Actions into 30-day artifacts; requires the `NEON_DIRECT_URL`
+  repo secret (`C-27`). Object storage replaces artifacts when media infra exists.
+- **Restore drill executed 2026-11-30:** dump restored into a disposable `postgres:18` container;
+  row counts matched production; teardown clean.
+- **Quarterly restore drill** into a scratch target; verify data + app boot.
 
 ## Rollback
 

@@ -15,7 +15,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
 | C-01 | Razorpay account, KYC complete, live keys, settlement account | Before M3 (start at M0) | Yes |
-| C-02 | Domain — **fixed: `onusri.in`**, **purchased at WordPress.com** in the client's own account (`D-162`, supersedes GoDaddy plan in `D-130`). Client keeps the invoice/receipt, then grants DNS access; developer connects it to Vercel. Vercel cannot sell `.in`. Needed for final canonical/sitemap URLs | Before M6 | Yes |
+| C-02 | Domain — **fixed: `onusri.in`**, **purchased at WordPress.com** in the client's own account (`D-162b`, supersedes GoDaddy plan in `D-130`). Client keeps the invoice/receipt, then grants DNS access; developer connects it to Vercel. Vercel cannot sell `.in`. Needed for final canonical/sitemap URLs | Before M6 | Yes |
 | C-03 | Account ownership — **decided**: client owns Vercel/Neon/ImageKit/ZeptoMail/Razorpay/SMS; developer has delegated access (`D-015`) | M1 | No |
 | C-04 | GSTIN + registered business details for invoices | M3 | Yes |
 | C-05 | **MSG91** account + DLT registration (`D-026`) | M1 | **Yes — auth OTP** (COD OTP removed, `D-109`) |
@@ -23,6 +23,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | C-21 | **Zoho Mail** mailbox (support@/orders@) + **ZeptoMail** account (`D-036`) | M1 | No |
 | C-25 | **Firebase** project (client-owned, Spark/free) with web app + Web Push certificate/service account for FCM browser notifications (`D-143b`) | v1.1 | No |
 | C-26 | **Monitoring** — client-owned **Sentry Free** account, private shared `ops@` email alias forwarding to owner + developer, on-call owner and access; email-only tier (`D-160`) | Before M6 | Yes — launch monitoring |
+| C-27 | **GitHub Actions backup secret** — repository admin adds `NEON_DIRECT_URL` (client-owned Neon direct connection string) so the daily backup workflow can run (`D-169`). Repo secret only; never in code or docs | Before the backup schedule goes live | Yes — backups |
 
 ## Catalogue & content
 

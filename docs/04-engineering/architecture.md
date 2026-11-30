@@ -36,6 +36,13 @@ third-party services. Goal: simple to operate, fast storefront, safe order handl
 
 ## Rendering strategy
 
+**Implemented 2026-11-30 (`D-164`):** public shell is cookie-free; bag count, wishlist state and
+sign-in links load client-side (`CustomerProvider`, cart provider mount fetch). Public pages use
+ISR `revalidate = 60` with `generateStaticParams` for PDP/category/collection; settings reads are
+deduped + 60s-cached and invalidated on save. Functions pinned to `bom1` (`vercel.json`).
+Invalidation currently uses `revalidatePath` from admin mutations (tag-based revalidation is a
+future refinement).
+
 | Surface | Strategy | Why |
 |---|---|---|
 | Home | Static + ISR (`revalidate`) | Content changes rarely; fast |

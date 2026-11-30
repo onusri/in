@@ -1,11 +1,17 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { config as loadEnv } from "dotenv";
 
-import { AdminRole, PrismaClient, ProductStatus, ProductType } from "@prisma/client";
+import { AdminRole, PrismaClient, ProductStatus, ProductType } from "../src/generated/prisma/client";
 
 loadEnv({ path: ".env.local" });
 loadEnv();
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({
+  adapter: new PrismaPg({
+    connectionString:
+      process.env.DATABASE_URL_UNPOOLED ?? process.env.DIRECT_URL ?? process.env.DATABASE_URL,
+  }),
+});
 
 type SeedImage = { url: string; alt: string };
 

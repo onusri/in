@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { OrderStatus } from "@prisma/client";
+import type { OrderStatus } from "@/generated/prisma/client";
 
 import { OrderStatusBadge } from "@/components/common/order-status-badge";
 import { buttonVariants } from "@/components/ui/button";

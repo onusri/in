@@ -1,4 +1,4 @@
-import { OrderStatus, ShipmentStatus } from "@prisma/client";
+import { OrderStatus, ShipmentStatus } from "@/generated/prisma/client";
 
 import { getDb } from "@/lib/db";
 

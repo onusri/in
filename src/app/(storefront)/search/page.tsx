@@ -7,11 +7,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ShopCatalogPage } from "@/features/catalog/components/shop/shop-catalog-page";
 import { CatalogTitleBar } from "@/features/catalog/components/shop/catalog-title-bar";
-import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
 import { normalizeSearchTerm } from "@/features/catalog/lib/search";
 import { getCategoriesWithCounts, searchProducts } from "@/features/catalog/queries";
 
-type SearchParams = ShopFilterQuery & {
+type SearchParams = {
   q?: string | string[];
 };
 
@@ -109,7 +108,6 @@ export default async function SearchPage({
       <ShopCatalogPage
         key={query}
         products={products}
-        initialQuery={params}
         basePath="/search"
         preserveParams={{ q: query }}
         title={`Results for “${query}”`}

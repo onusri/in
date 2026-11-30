@@ -1,4 +1,6 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+
+import { PrismaClient } from "@/generated/prisma/client";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -16,7 +18,11 @@ function databaseUrl(): string | undefined {
 
 export function getDb(): PrismaClient {
   if (!globalForPrisma.prisma) {
-    globalForPrisma.prisma = new PrismaClient({ datasourceUrl: databaseUrl() });
+    const adapter = new PrismaPg({
+      connectionString: databaseUrl(),
+      connectionTimeoutMillis: 5000,
+    });
+    globalForPrisma.prisma = new PrismaClient({ adapter });
   }
   return globalForPrisma.prisma;
 }

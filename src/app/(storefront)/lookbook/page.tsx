@@ -10,6 +10,8 @@ import { IMAGE_BLUR_PLACEHOLDER } from "@/lib/image-placeholder";
 
 import { LookbookGallery, type LookbookFigure } from "./lookbook-gallery";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Lookbook",
   description:

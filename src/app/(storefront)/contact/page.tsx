@@ -5,6 +5,8 @@ import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { ChapterLabel } from "@/components/common/chapter-label";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Contact",
   description:

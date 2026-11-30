@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
 
 import { getDb } from "@/lib/db";
 
@@ -184,6 +184,22 @@ export async function getCategoriesWithCounts() {
       },
     },
   });
+}
+
+export async function getPublishedProductSlugs(): Promise<string[]> {
+  const rows = await getDb().product.findMany({
+    where: { status: "PUBLISHED", deletedAt: null },
+    select: { slug: true },
+  });
+  return rows.map((row) => row.slug);
+}
+
+export async function getVisibleCollectionSlugs(): Promise<string[]> {
+  const rows = await getDb().collection.findMany({
+    where: visibleCollectionWhere(),
+    select: { slug: true },
+  });
+  return rows.map((row) => row.slug);
 }
 
 export function visibleCollectionWhere(now = new Date()): Prisma.CollectionWhereInput {

@@ -1,10 +1,19 @@
 # Performance Budget
 
-**Status:** PROPOSED
-**Last updated:** 2026-11-20
+**Status:** PROPOSED (budgets); caching + measurement implemented 2026-11-30 (`D-164`/`D-165`)
+**Last updated:** 2026-11-30
 
 Performance is a conversion and SEO lever. These budgets are enforced in CI (Lighthouse CI) and
 monitored in production (Vercel Analytics/Core Web Vitals).
+
+**Implementation status (2026-11-30):** public pages are ISR-cached (`revalidate = 60`,
+`generateStaticParams` for PDP/category/collection), functions pinned to `bom1`, settings reads
+cached 60s, bag/wishlist/session personalisation loads client-side (`D-164`). Measurement:
+`@vercel/speed-insights` (real-user CWV) + `lighthouse.yml` (weekly/manual, warn-first budgets
+below). Lighthouse enforcement flips from warn to fail after the first clean baseline on the
+production domain. **Measured:** hero LCP delivered at **57 KB (1920w AVIF) / 23 KB (1080w)** —
+within the 200 KB budget without recompressing the 214 KB source. Search is index-assisted
+(`pg_trgm` GIN, `D-171`).
 
 ---
 

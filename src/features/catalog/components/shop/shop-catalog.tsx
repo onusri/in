@@ -19,7 +19,6 @@ import {
   toggleShopFilterValue,
   type ShopAvailability,
   type ShopFilterGroup,
-  type ShopFilterQuery,
   type ShopFilterState,
   type ShopSort,
 } from "@/features/catalog/lib/shop-filter";
@@ -30,8 +29,6 @@ import { ShopFilterSidebar } from "./shop-filter-sidebar";
 
 export type ShopCatalogProps = {
   products: ShopProduct[];
-  wishlistedIds: string[];
-  initialQuery: ShopFilterQuery;
   basePath?: string;
   preserveParams?: Record<string, string | undefined>;
   title?: string;
@@ -45,8 +42,6 @@ export type ShopCatalogProps = {
 
 export function ShopCatalog({
   products,
-  wishlistedIds,
-  initialQuery,
   basePath = "/shop",
   preserveParams = {},
   title = "All jewellery",
@@ -58,7 +53,7 @@ export function ShopCatalog({
 }: ShopCatalogProps) {
   const options = useMemo(() => buildShopFilterOptions(products), [products]);
   const [filters, setFilters] = useState<ShopFilterState>(() =>
-    parseShopFilterQuery(initialQuery, products),
+    parseShopFilterQuery({}, products),
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -76,13 +71,14 @@ export function ShopCatalog({
   const chips = getActiveShopFilterChips(filters, options);
 
   useEffect(() => {
-    function onPopState() {
+    function readUrlFilters() {
       const query = Object.fromEntries(new URLSearchParams(window.location.search));
       setFilters(parseShopFilterQuery(query, products));
     }
 
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    readUrlFilters();
+    window.addEventListener("popstate", readUrlFilters);
+    return () => window.removeEventListener("popstate", readUrlFilters);
   }, [products]);
 
   useEffect(() => {
@@ -235,7 +231,6 @@ export function ShopCatalog({
             {visibleProducts.length > 0 ? (
               <ProductGridClient
                 products={visibleProducts}
-                wishlistedIds={wishlistedIds}
                 className={gridClassName}
               />
             ) : (

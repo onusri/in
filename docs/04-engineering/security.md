@@ -125,7 +125,7 @@ change**, not a phase.
   returned once. Guest read/reply is scoped by the token hash.
 - Customer access is scoped by `customerId`; staff access requires an active `AdminUser` and role
   checks in the admin actions. Internal notes are filtered server-side for customer/guest reads.
-- Intake is rate-limited per contact/customer; IP-based limits are still pending. Bodies are plain
+- Intake is rate-limited per contact/customer **and per IP (5/10 min, `D-168`)**. Bodies are plain
   text rendered escaped; tickets must never ask for payment credentials or OTPs.
 - Guest links are shown once on screen until email delivery exists; they are `noindex`, never logged,
   and only the token hash is stored. Status, assignment and priority changes create system messages;
@@ -135,23 +135,35 @@ change**, not a phase.
 
 - HTTPS everywhere (HSTS). CSP (report-only first, then enforce), `X-Content-Type-Options: nosniff`,
   `Referrer-Policy`, `X-Frame-Options`/frame-ancestors, Permissions-Policy.
+- **Implemented (`D-167`, production builds):** HSTS (2y, preload), nosniff, strict-origin-when-cross-origin,
+  `X-Frame-Options: DENY`, `Permissions-Policy: camera/microphone/geolocation=()`, and CSP
+  **report-only**. CSP keeps `script-src 'unsafe-inline'` deliberately — a per-request nonce forces
+  dynamic rendering and would break ISR (`D-164`); enforcement/nonce is a documented future trade-off.
 - Restrict image/script/frame sources to known providers (ImageKit, Razorpay, GA, Sentry).
+  Current report-only policy: `img-src` self/data/blob/ImageKit; `connect-src 'self'`.
 - **Fonts are self-hosted**; CSP uses `font-src 'self'` — no external font CDN or third-party font tracking.
 
 ## Rate limiting & abuse
 
 - OTP, login, coupon apply, checkout submit, design-request, contact form.
+- **Implemented (`D-168`):** shared fixed-window per-IP limiter (`RateLimitBucket`, HMAC IP keys,
+  never raw IPs) — OTP send 10/15 min, password sign-in 20/15 min, support intake 5/10 min; fails
+  closed on DB errors. Per-identifier/per-account limits unchanged (`D-147`/`D-145`). Coupon/checkout
+  limits land with their features.
 - Basic bot deterrence on public forms (honeypot + rate limit; captcha if abuse observed).
 
 ## Dependency & supply chain
 
 - Lockfile committed; Dependabot/Renovate alerts; audit before releases.
+- **Status (`D-166`):** Prisma 7 + `effect` override; `npm audit` = 0 vulnerabilities (2026-11-30).
 - Pin major versions; review new dependencies for maintenance/security.
 
 ## Backups & recovery
 
 - Neon automated backups + PITR; scheduled logical dumps to object storage (30-day retention).
-- Quarterly restore drill; documented in `deployment.md`.
+- **Implemented (`D-169`):** daily `pg_dump` via GitHub Actions into 30-day artifacts (object storage
+  pending); restore drill executed 2026-11-30 with matching row counts. Neon PITR window to verify in
+  the console. Quarterly restore drill documented in `deployment.md`.
 
 ## Monitoring & incident response
 
@@ -172,8 +184,8 @@ change**, not a phase.
 - [ ] Secrets rotated, none in git history
 - [ ] Admin routes + actions guarded and tested
 - [ ] Webhook signature verification tested (valid + invalid)
-- [ ] Rate limits active on sensitive endpoints
-- [ ] CSP/security headers set
-- [ ] Dependencies audited; no criticals
-- [ ] Backups configured and restore tested
+- [x] Rate limits active on sensitive endpoints (`D-168`: OTP, password sign-in, support intake; coupon/checkout pending their features)
+- [x] CSP/security headers set (`D-167`)
+- [x] Dependencies audited; no criticals (`D-166`: `npm audit` 0)
+- [x] Backups configured and restore tested (`D-169`: daily dump + drill; secret `C-27` pending)
 - [ ] PII logging review complete

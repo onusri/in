@@ -1,12 +1,11 @@
 // Onusri data model — see docs/04-engineering/data-model.md
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "postgresql"
 }
 
 enum ProductStatus {
@@ -194,6 +193,8 @@ model Product {
 
   @@index([categoryId, status])
   @@index([isFeatured])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([shortDescription(ops: raw("gin_trgm_ops"))], type: Gin)
 }
 
 model ProductOption {
@@ -339,6 +340,18 @@ model OtpChallenge {
 
   @@index([identifier, createdAt])
   @@index([expiresAt])
+}
+
+model RateLimitBucket {
+  id          String   @id @default(cuid())
+  key         String
+  scope       String
+  windowStart DateTime
+  count       Int      @default(1)
+  createdAt   DateTime @default(now())
+
+  @@unique([key, scope, windowStart])
+  @@index([windowStart])
 }
 
 model NewsletterSubscriber {

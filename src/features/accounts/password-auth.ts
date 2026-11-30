@@ -1,12 +1,15 @@
-import type { Customer } from "@prisma/client";
+import type { Customer } from "@/generated/prisma/client";
 
 import { getDb } from "@/lib/db";
+import { consumeRateLimit } from "@/lib/rate-limit";
 
 import { normalizeIdentifier } from "./lib/identifier";
 import { consumePasswordCheck, verifyPassword } from "./lib/password";
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
+const IP_ATTEMPTS_PER_WINDOW = 20;
+const IP_WINDOW_MINUTES = 15;
 
 async function recordFailure(customerId: string): Promise<void> {
   const db = getDb();
@@ -31,6 +34,16 @@ export async function authenticatePassword(
   identifier: string,
   password: string,
 ): Promise<Customer | null> {
+  const ipLimit = await consumeRateLimit(
+    "password-login",
+    IP_ATTEMPTS_PER_WINDOW,
+    IP_WINDOW_MINUTES * 60_000,
+  );
+  if (!ipLimit.allowed) {
+    await consumePasswordCheck(password);
+    return null;
+  }
+
   const normalized = normalizeIdentifier(identifier);
 
   if (!normalized) {

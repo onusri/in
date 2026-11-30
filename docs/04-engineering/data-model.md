@@ -107,6 +107,7 @@ Normalised options keep variants flexible across product types (Size/Length/Meta
 ### Customer / AdminUser / Address
 - `Customer`: id, phone (unique, nullable), email (unique, nullable), name, passwordHash (nullable, scrypt), failedLoginAttempts, lockedUntil, emailVerified.
 - `OtpChallenge`: id, identifier, channel (`EMAIL|PHONE`), codeHash (HMAC-SHA256), attempts, expiresAt, consumedAt, createdAt; one active challenge per identifier (`D-147`).
+- `RateLimitBucket` (`D-168`): id, key (HMAC-SHA256 of scope+IP — raw IPs never stored), scope, windowStart, count, createdAt; unique (key, scope, windowStart); aligned fixed windows; buckets older than 24h cleaned up opportunistically.
 - Email and phone are separate unique identifiers. The same person may hold two `Customer` rows (one per identifier) until an identity-linking policy exists (`Q-022`).
 - `AdminUser`: id, email (unique), name, role (`OWNER|STAFF`), isActive.
 - `Address`: id, customerId, name, phone, line1, line2, city, state, pincode, country (IN), isDefault.

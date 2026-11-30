@@ -1,4 +1,4 @@
-import type { SupportStatus } from "@prisma/client";
+import type { SupportStatus } from "@/generated/prisma/client";
 
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 

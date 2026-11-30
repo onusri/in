@@ -5,6 +5,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { ChapterLabel } from "@/components/common/chapter-label";
 import { brand } from "@/lib/brand";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Shipping, Payment & Returns FAQ",
   description:

@@ -1,17 +1,41 @@
 "use server";
 
-import { Prisma } from "@prisma/client";
-import { revalidatePath } from "next/cache";
+import { Prisma } from "@/generated/prisma/client";
 import { z } from "zod";
 
 import { auth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
+import { withDbRead } from "@/lib/db-resilience";
 
 const schema = z.object({ productId: z.string().min(1).max(64) });
 
 export type WishlistResult =
   | { ok: true; wishlisted: boolean }
   | { ok: false; error: string };
+
+export type WishlistState = { signedIn: boolean; productIds: string[] };
+
+/**
+ * Client-side personalisation fetch (D-164): the public shell is cached, so
+ * session presence and wishlist ids load on mount instead of during SSR.
+ */
+export async function fetchWishlistState(): Promise<WishlistState> {
+  const session = await auth();
+  const customerId = session?.user?.id;
+  if (!customerId) return { signedIn: false, productIds: [] };
+
+  const rows = await withDbRead(
+    "wishlist state",
+    () =>
+      getDb().wishlistItem.findMany({
+        where: { customerId },
+        select: { productId: true },
+      }),
+    [],
+  );
+
+  return { signedIn: true, productIds: rows.map((row) => row.productId) };
+}
 
 export async function toggleWishlist(input: { productId: string }): Promise<WishlistResult> {
   const session = await auth();
@@ -23,7 +47,7 @@ export async function toggleWishlist(input: { productId: string }): Promise<Wish
   const db = getDb();
   const product = await db.product.findFirst({
     where: { id: parsed.data.productId, status: "PUBLISHED", deletedAt: null },
-    select: { id: true, slug: true },
+    select: { id: true },
   });
   if (!product) return { ok: false, error: "NOT_FOUND" };
 
@@ -50,11 +74,6 @@ export async function toggleWishlist(input: { productId: string }): Promise<Wish
       }
     }
   }
-
-  revalidatePath("/", "layout");
-  revalidatePath("/account");
-  revalidatePath("/account/wishlist");
-  revalidatePath(`/product/${product.slug}`);
 
   return { ok: true, wishlisted };
 }

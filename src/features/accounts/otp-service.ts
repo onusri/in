@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { getDb } from "@/lib/db";
+import { cleanupRateLimitBuckets, consumeRateLimit } from "@/lib/rate-limit";
 
 import { normalizeIdentifier, type NormalizedIdentifier } from "./lib/identifier";
 
@@ -9,6 +10,7 @@ const RESEND_COOLDOWN_SECONDS = 30;
 const MAX_SENDS_PER_WINDOW = 5;
 const SEND_WINDOW_MINUTES = 15;
 const MAX_ATTEMPTS = 5;
+const IP_SENDS_PER_WINDOW = 10;
 
 export type RequestOtpResult =
   | { ok: true }
@@ -39,6 +41,11 @@ export async function requestOtp(identifierInput: string): Promise<RequestOtpRes
   // OTP delivery is not configured in production yet (MSG91/email pending, D-026).
   // Fail closed rather than pretending a code was sent.
   if (process.env.NODE_ENV === "production") return { ok: false, error: "UNAVAILABLE" };
+
+  const ipLimit = await consumeRateLimit("otp-send", IP_SENDS_PER_WINDOW, SEND_WINDOW_MINUTES * 60_000);
+  if (!ipLimit.allowed) {
+    return { ok: false, error: "RATE_LIMITED", retryAfterSeconds: ipLimit.retryAfterSeconds };
+  }
 
   const identifier = identifierValue(normalized);
   const db = getDb();
@@ -74,6 +81,7 @@ export async function requestOtp(identifierInput: string): Promise<RequestOtpRes
   await db.otpChallenge.deleteMany({
     where: { expiresAt: { lt: new Date(now.getTime() - 24 * 60 * 60 * 1000) } },
   });
+  await cleanupRateLimitBuckets();
 
   const code = process.env.DEV_OTP_CODE ?? "000000";
   let codeHash: Buffer;

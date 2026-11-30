@@ -459,6 +459,25 @@ feature-building session; the UI session only prepares layout space where nothin
 - `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
   `npm run build` — pass. Browser feel pass belongs with the bridge person.
 
+### 2026-11-26 — Support conversation section (`D-163`, UI/UX polish, detail scope only)
+
+- Headers (account + guest): arrow back-link, wrapping balanced subject, last-activity
+  date, honest per-status note; no invented reference/SLA/staff names. Timeline: avatar
+  rows, brand monogram + `brass-soft/20` for Onusri, centered system dividers.
+  Composer: heading, 5 rows, live count, empty-submit guard, `key`-remount clearing.
+  Badge/list/sidebar/header/footer untouched; attachments deferred (no backend).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 122/122 pass.
+  `npm run build` — pass. Bridge thread/reply/responsive pass pending.
+
+### 2026-11-26 — Support page polish (`D-162`, UI/UX polish, no palette/behaviour change)
+
+- Hero rhythm + `max-w-2xl` readability; signed-in banner stacks on mobile; form grouped
+  into `Your details` / `Request details`; topic full-width when unlinked; `lg` full-width-mobile
+  submit; sidebar dividers + focus rings + 44px rows. No new colours/fonts/routes; attachments
+  omitted (no backend — see `UI-24`).
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 122/122 pass.
+  `npm run build` — pass. Bridge visual pass at 360/768/1280 pending.
+
 ### 2026-11-26 — Auth copy tightening (`D-161`, UI/UX polish, no behaviour change)
 
 - Register/login/forgot descriptions shortened to one line each; register step-2 is now
@@ -468,6 +487,24 @@ feature-building session; the UI session only prepares layout space where nothin
   change (`D-145`–`D-148`, `D-150` intact); living copy deck updated.
 - `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 122/122 pass.
   `npm run build` — pass. Browser copy pass belongs with the bridge person.
+
+### 2026-11-30 — Cached public shell, client-side personalisation (`D-164`, feature session)
+
+- Public pages (home/shop/category/collections/PDP/content) are now ISR-cacheable
+  (`revalidate = 60`, PDP/category/collection `generateStaticParams`); Vercel functions
+  pinned to `bom1`. Personalisation moved off the server shell: bag count loads on mount
+  through the existing drawer provider, wishlist hearts/badge and the utility-bar
+  sign-in state load via one `fetchWishlistState` action in a new `CustomerProvider`.
+- Visual system unchanged (same tokens/primitives/targets). Timing trade-off accepted in
+  `D-164`: the bag/wishlist badges and "My account" appear after a ~100–300ms client fetch
+  on full page loads; a boolean sessionStorage hint keeps the utility bar stable for
+  returning signed-in visitors (no PII stored). Badges are absolutely positioned — no CLS.
+  Filter deep-links apply URL state on mount (one-frame default-filter flash on filtered
+  deep links only). Wishlist toggles no longer purge public page caches.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 123/123 pass.
+  `npm run build` — pass; public routes prerender/ISR, personal routes stay dynamic.
+  Prod smoke: home/shop/PDP/category served `x-nextjs-cache: HIT`, `/api/health` DB up.
+  Signed-in browser feel pass (badge timing, utility-bar swap) belongs with the bridge person.
 
 ## 6. Definition of done (per fix)
 

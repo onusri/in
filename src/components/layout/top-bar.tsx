@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 
+import { useCustomer } from "@/features/accounts/components/customer-provider";
 import { cn } from "@/lib/cn";
 
 const secondaryLinks = [
@@ -11,7 +14,9 @@ const secondaryLinks = [
 const linkClassName =
   "h-full items-center whitespace-nowrap px-2 text-on-brand/80 hover:bg-brand-hover hover:text-on-brand active:bg-brand-hover";
 
-export function TopBar({ signedIn, announcement }: { signedIn: boolean; announcement?: string }) {
+export function TopBar({ announcement }: { announcement?: string }) {
+  const { signedIn } = useCustomer();
+
   return (
     <div className="bg-brand text-on-brand">
       <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-3 px-4 text-[11px] tracking-wide sm:px-6 lg:px-8">

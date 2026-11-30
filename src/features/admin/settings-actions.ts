@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { auth } from "@/lib/auth";
+import { invalidateSettingsCache } from "@/lib/settings";
 
 import { isAdminRole } from "./auth";
 import { revertSetting, saveSettings } from "./settings-service";
@@ -25,6 +26,7 @@ const revertEnvelopeSchema = z.object({
 });
 
 function revalidateSettings() {
+  invalidateSettingsCache();
   revalidatePath("/", "layout");
   revalidatePath("/admin/settings");
   revalidatePath("/admin/settings/audit");

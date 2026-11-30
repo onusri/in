@@ -1,4 +1,4 @@
-import type { SupportCategory, SupportPriority, SupportStatus } from "@prisma/client";
+import type { SupportCategory, SupportPriority, SupportStatus } from "@/generated/prisma/client";
 
 export const supportStatusLabels: Record<SupportStatus, string> = {
   NEW: "New",
@@ -12,6 +12,19 @@ export const supportPriorityLabels: Record<SupportPriority, string> = {
   NORMAL: "Normal",
   HIGH: "High",
   URGENT: "Urgent",
+};
+
+/**
+ * One-line contextual note per status for the ticket detail header (`D-163`).
+ * Honest only: no response-time promises. `CLOSED` returns `null` because the
+ * detail page already renders a dedicated closed panel.
+ */
+export const supportStatusNote: Record<SupportStatus, string | null> = {
+  NEW: "We've received your request — we'll reply in this thread.",
+  OPEN: "This request is open — we'll reply in this thread.",
+  AWAITING_CUSTOMER: "We've replied — please share more detail below.",
+  RESOLVED: "Marked as resolved — reply below if you still need help.",
+  CLOSED: null,
 };
 
 export const supportCategoryLabels: Record<SupportCategory, string> = {

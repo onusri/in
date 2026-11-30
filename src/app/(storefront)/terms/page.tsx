@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { PolicyPage, PolicySection } from "@/components/common/policy-page";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:

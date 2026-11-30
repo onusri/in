@@ -3,10 +3,18 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
 import { ShopCatalogPage } from "@/features/catalog/components/shop/shop-catalog-page";
-import type { ShopFilterQuery } from "@/features/catalog/lib/shop-filter";
-import { getCollectionBySlug } from "@/features/catalog/queries";
+import { getCollectionBySlug, getVisibleCollectionSlugs } from "@/features/catalog/queries";
 
 export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const slugs = await getVisibleCollectionSlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -30,13 +38,10 @@ export async function generateMetadata({
 
 export default async function CollectionPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<ShopFilterQuery>;
 }) {
   const { slug } = await params;
-  const query = await searchParams;
   const data = await getCollectionBySlug(slug);
   if (!data) notFound();
 
@@ -54,7 +59,6 @@ export default async function CollectionPage({
       <ShopCatalogPage
         key={collection.slug}
         products={products}
-        initialQuery={query}
         basePath={`/collections/${collection.slug}`}
         title={collection.name}
         hiddenGroups={["collections"]}

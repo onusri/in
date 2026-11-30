@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated Prisma client
+    "src/generated/**",
     // Vendored third-party skills
     ".opencode/skills/frontend-design/**",
     ".opencode/skills/vercel-*/**",
