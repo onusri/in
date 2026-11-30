@@ -459,6 +459,14 @@ feature-building session; the UI session only prepares layout space where nothin
 - `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — pass.
   `npm run build` — pass. Browser feel pass belongs with the bridge person.
 
+### 2026-11-26 — Mobile menu refinement (`D-172`, UI/UX polish, drawer only)
+
+- Two-column Jewellery/Collections (live data) + single-column Explore/Support/Account;
+  all URLs preserved. `surface-hover` tap states, focus rings, `drawer-in` entrance,
+  notch insets, `overscroll-contain`. Trigger/portal/trap/ESC/scroll-lock unchanged.
+- `npm run typecheck` — pass. `npm run lint` — pass. `npm test` — 128/128 pass.
+  `npm run build` — pass. Bridge device pass pending.
+
 ### 2026-11-26 — Support conversation section (`D-163`, UI/UX polish, detail scope only)
 
 - Headers (account + guest): arrow back-link, wrapping balanced subject, last-activity

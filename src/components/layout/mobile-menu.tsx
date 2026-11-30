@@ -5,21 +5,31 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { cn } from "@/lib/cn";
 import type { NavLink } from "@/features/catalog/lib/nav";
 
-const links = [
+const exploreLinks = [
   { label: "Custom Design", href: "/custom-design" },
   { label: "Lookbook", href: "/lookbook" },
   { label: "Journal", href: "/blog" },
   { label: "Our Story", href: "/about" },
+];
+
+const supportLinks = [
   { label: "Support", href: "/support" },
   { label: "Contact", href: "/contact" },
+];
+
+const accountLinks = [
   { label: "Account", href: "/account" },
   { label: "Wishlist", href: "/account/wishlist" },
 ];
 
 const focusableSelector =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const linkClasses =
+  "inline-flex min-h-11 items-center rounded-md px-2 text-sm leading-snug break-words transition-colors hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 export function MobileMenu({
   categories,
@@ -93,7 +103,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls={open ? "mobile-menu-panel" : undefined}
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <Menu className="size-6" aria-hidden="true" />
       </button>
@@ -106,41 +116,51 @@ export function MobileMenu({
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="fixed inset-0 z-50 flex flex-col bg-bg"
+              className="fixed inset-0 z-50 flex flex-col bg-bg motion-safe:animate-drawer-in"
             >
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <p className="font-display text-lg tracking-[0.18em] text-ink">ONUSRI</p>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  aria-label="Close menu"
-                  onClick={close}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-surface-hover"
-                >
-                  <X className="size-6" aria-hidden="true" />
-                </button>
+              <div className="border-b border-border pt-[env(safe-area-inset-top)]">
+                <div className="flex h-16 items-center justify-between px-5">
+                  <p className="font-display text-xl tracking-[0.18em] text-ink">ONUSRI</p>
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    aria-label="Close menu"
+                    onClick={close}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-surface-hover active:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    <X className="size-6" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-6 py-6">
-                <div className="space-y-7">
+              <div className="flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
+                <nav aria-label="Mobile" className="space-y-7 px-5 py-6">
                   {jewelleryLinks.length > 0 ? (
                     <MenuGroup title="Jewellery" links={jewelleryLinks} onNavigate={close} />
                   ) : null}
                   <MenuGroup title="Collections" links={collectionLinks} onNavigate={close} />
 
-                  <div className="grid gap-1 border-t border-border pt-6 text-sm">
-                    {links.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={close}
-                        className="inline-flex min-h-11 items-center rounded-md text-ink hover:text-accent"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                  <div className="space-y-6 border-t border-border pt-6">
+                    <MenuGroup
+                      title="Explore"
+                      links={exploreLinks}
+                      layout="single"
+                      onNavigate={close}
+                    />
+                    <MenuGroup
+                      title="Support"
+                      links={supportLinks}
+                      layout="single"
+                      onNavigate={close}
+                    />
+                    <MenuGroup
+                      title="Account"
+                      links={accountLinks}
+                      layout="single"
+                      onNavigate={close}
+                    />
                   </div>
-                </div>
+                </nav>
               </div>
             </div>,
             document.body,
@@ -153,27 +173,34 @@ export function MobileMenu({
 function MenuGroup({
   title,
   links,
+  layout = "double",
   onNavigate,
 }: {
   title: string;
   links: { label: string; href: string }[];
+  layout?: "double" | "single";
   onNavigate: () => void;
 }) {
   return (
-    <div>
-      <p className="text-xs tracking-widest text-muted uppercase">{title}</p>
-      <div className="mt-2 grid grid-cols-2 gap-1 text-sm">
+    <section aria-label={title}>
+      <p className="text-xs font-medium tracking-widest text-muted uppercase">{title}</p>
+      <div
+        className={cn(
+          "mt-1",
+          layout === "double" ? "grid grid-cols-2 gap-x-4" : "grid gap-0.5",
+        )}
+      >
         {links.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             onClick={onNavigate}
-            className="inline-flex min-h-11 items-center rounded-md text-ink hover:text-accent"
+            className={cn(linkClasses, "-mx-2")}
           >
             {item.label}
           </Link>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
