@@ -233,3 +233,43 @@ Bridge reported two failures on the first pipeline run after `c450ee3`:
 **Lesson (recorded in `deployment.md`):** ISR makes build-time data presence part of the test
 fixture — seed before build in every pipeline that prerenders. `vercel link` rewrites/merges
 `.env.local`; verified local keys survived. Redeploy happens automatically on the next push.
+
+## 10. Second-pass sweep — gaps neither built nor planned (bridge asked "any more?")
+
+Verified against code + docs; these are in **neither** the build **nor** the plan:
+
+**Launch-impacting**
+1. **Staff account management UI** — `AdminUser` + RBAC exist, but no admin screen to
+   create/deactivate staff; owner can't onboard support staff (`C-24`) without developer help. → `Q-025`.
+2. **Order/invoice number generation** — schema has unique `Order.orderNumber` /
+   `Invoice.invoiceNumber` columns but **no code writes them** (order creation left with COD removal;
+   Razorpay checkout must add it). GST invoices legally need sequential numbering + series — format
+   and fiscal-year policy undecided. → `Q-026`.
+3. **Preview isolation gap** — every preview deploy runs `prisma migrate deploy` **against the
+   production Neon branch** (`NEON_BRANCH=production`; the ephemeral-branch preview from
+   `deployment.md` was never built). Additive-first is the only guard. → `Q-028`.
+4. **Slug-rename URL breaks** — renaming a category/collection/product slug in admin silently
+   404s live URLs (accepted in `D-107`); `next.config` redirects are hardcoded one-offs. With
+   ISR + sitemap this becomes a real SEO risk at 30–60 SKUs. → `Q-029`.
+
+**Compliance (DPDP / India)**
+5. **No data-rights mechanism** — account deletion request flow, `deletedAt` purge job, ticket/
+   subscriber retention — nothing planned. → `Q-027` (with `Q-018`).
+
+**Scale/reliability**
+6. **Neon launch tier + pool strategy undefined** — each serverless instance holds a pg pool
+   (default max 10) against the pooler; NFR-SCALE-01 (10× festive spike) could exhaust connections;
+   cold compute still hits write paths (cart, auth). No plan/ADR. → `Q-030`, `R-020`.
+7. **No load testing** — nothing in the plan makes NFR-SCALE-01 testable. → part of `Q-030`.
+
+**Ops quality-of-life (small, worth scheduling)**
+8. Order export CSV for fulfilment/Shiprocket workflow. 9. Low-stock alerts to owner (thresholds
+   exist; no notification). 10. Node version drift: Vercel builds on Node 26.x, CI/local on 24,
+   no `engines` in package.json — pin. 11. Admin 2FA — never discussed; accept risk or decide.
+
+Not gaps (checked): cookie consent (only essential cookies; analytics consent already planned),
+CSRF (Auth.js), money rounding (paise ints), IST expiry, backups (done), rate limits (done),
+e2e auth (waits on real OTP, planned), integration tests + axe (planned, unbuilt — tracked).
+
+Actions: `Q-025`–`Q-030` + `R-020`/`R-021` registered; numbering folds into the Razorpay checkout
+milestone; staff UI recommended next after support inbox.
