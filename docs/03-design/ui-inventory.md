@@ -45,6 +45,14 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 - Section rhythm is 48–64px (`D-115`); no dead bands. The footer carries the monogram watermark at
   low opacity, and the full-bleed hero remains the one large brand moment.
 
+### Global touch feedback (`D-174`)
+- Touch/hybrid controls get a site-wide pressed state from `globals.css`: links, buttons, input
+  buttons, `[role="button"]`, summaries and checkbox/radio labels dim to 75% opacity; images inside
+  controls dim to 90% brightness; controls scale to 98% only when reduced motion is not requested.
+- `components/common/touch-feedback.tsx` mounts once in the root layout and adds a passive
+  `touchstart` listener so iOS Safari applies `:active`. `data-no-press` is the opt-out for a
+  component that supplies its own feedback. Desktop hover states are unchanged.
+
 ### Footer
 - **Layout (`D-099`/`D-143`):** six columns at `lg+` — brand + newsletter · Shop · Help · Policies · About · Contact.
   Contact moved out of the brand column so the right side is used; padding/gaps tightened.

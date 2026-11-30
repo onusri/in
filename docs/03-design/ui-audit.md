@@ -109,6 +109,7 @@
 | UI-60 | P1 | Support | No dedicated support entry; contact page mixed store visits with order-support copy; no customer/guest ticket UI | `support/page.tsx`, `support/t/[token]/page.tsx`, `account/support/*`, `support-request-form.tsx`, support nav/footer links, `contact/page.tsx` | DONE - dedicated `/support` hub clearly split from `/contact`; signed-in/guest intake, order link, guest private link + copy, account history/thread/reply, nav/footer/sitemap links (`D-155`) |
 | UI-61 | P1 | Resilience | DB outage produced a Suspense-boundary 500 and console overlay; no degraded state in the shell | `(storefront)/layout.tsx`, `support/page.tsx`, `db-resilience.ts`, `/api/health` | DONE - 30s circuit breaker, visible degraded banner, support WhatsApp/call outage notice, sanitized transition logs, 503 health probe (`D-158`) |
 | UI-63 | P2 | Header/mobile menu | Mobile menu was a plain full-screen link list: cramped two-column category/collection grids, small uppercase groups, and no brand hierarchy or editorial moment | `components/layout/mobile-menu.tsx` | DONE - editorial index (`D-173`): wordmark lockup + round close, brass-ruled Shop lead with circular arrow, numbered category rows, 2×2 serif collection tiles, balanced Discover/Help/Account grid, quiet location/delivery footer, 200ms fade-rise; all URLs and focus/ESC/scroll behaviour preserved |
+| UI-64 | P2 | Interaction | Hover affordances had no touch counterpart: tapping buttons, links and product cards produced no visible response; iOS Safari also suppresses `:active` without a touch listener | `src/app/globals.css`, `src/components/common/touch-feedback.tsx`, `src/app/layout.tsx` | DONE - universal touch press (`D-174`): 75% opacity on controls, 90% image brightness inside controls, 98% scale when motion is allowed, `data-no-press` opt-out, one passive `touchstart` unlock; desktop hover unchanged |
 
 ## 4. Execution waves
 
@@ -528,6 +529,20 @@ feature-building session; the UI session only prepares layout space where nothin
 - `npm run typecheck` - pass. `npm run lint` - pass. `npm test` - 128/128 pass.
   `npm run build` - pass. Prod screenshots at 360/390/768 verified the layout, empty-data
   fallback and no horizontal overflow.
+
+### 2026-12-01 - Universal touch press feedback (`D-174`, UI/UX polish, global interaction)
+
+- Added a touch/hybrid media block in `globals.css`: `:active` dims links, buttons, input buttons,
+  `[role="button"]`, summaries and checkbox/radio labels to 75% opacity; images inside controls dim
+  to 90% brightness; controls scale to 98% only under `prefers-reduced-motion: no-preference`.
+  `data-no-press` opts a component out.
+- `components/common/touch-feedback.tsx` (mounted once in the root layout) adds a passive
+  `touchstart` listener so iOS Safari applies `:active`. No per-component tap handlers.
+- Desktop hover behaviour and existing component active styles are unchanged. Playwright mobile
+  emulation (390px) verified link 0.75 opacity, button 0.75 + 0.98 scale, summary/checkbox label
+  0.75, image brightness 0.9; reduced motion keeps opacity/filter and drops scale; desktop stays
+  opacity 1. `npm run typecheck` - pass. `npm run lint` - pass. `npm test` - 128/128 pass.
+  `npm run build` - pass after a transient DB retry.
 
 ## 6. Definition of done (per fix)
 

@@ -52,6 +52,9 @@ the decision log, the decision log wins — flag the conflict and update this fi
 - Async screens: a route `loading.tsx` or skeleton; lists: an empty state; failures: an error state.
 - Forms: inline field errors **and** a summary with anchors on submit failure.
 - Overlays/drawers/menus: ESC, close control, focus management/trap, scroll lock, `aria-*`.
+- Touch/hybrid devices use the universal press state (`D-174`); do not rely on the browser tap
+  highlight or add per-component tap handlers. Use `data-no-press` only when a component supplies
+  its own feedback.
 - Render full-screen overlays (mobile menu, sheets) in a **portal to `document.body`**. Never nest
   a `position: fixed` overlay inside an element with `backdrop-filter`, `filter`, or `transform` —
   that element becomes the containing block and traps the overlay (see ledger).
@@ -97,6 +100,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 |---|---|---|
 | Desktop Shop dropdown | `components/layout/shop-menu.tsx` (button, ESC, outside-close) | bare `<details>`/hover CSS menu |
 | Mobile navigation | `components/layout/mobile-menu.tsx` (full-screen editorial index: wordmark lockup, brass-ruled Shop lead, numbered category rows, 2×2 serif collection tiles, Discover/Help/Account grid, `menu-in` entrance; dialog, focus trap, scroll lock, `D-173`) | plain fixed `<div>` with links |
+| Touch press feedback | `src/app/globals.css` touch media block + `components/common/touch-feedback.tsx` (75% opacity, 90% image brightness, 98% scale only when motion is allowed, `data-no-press` opt-out; one passive `touchstart` listener for iOS, `D-174`) | hover-only feedback, per-component tap handlers, or relying on the browser tap highlight |
 | Catalog filters (all listing routes) | `features/catalog/components/shop/*` (shared Refine header, sort, dual price slider + inputs, availability/categories/collections/occasion checkboxes with counts, chips, full-height mobile drawer; context facets hidden on locked category/collection pages; `D-123`/`D-124`) | single-select link rows, price buckets, hidden counts, route-specific filter skins, or a filter sheet without live results/Clear/Apply |
 | Header utility bar | `components/layout/top-bar.tsx` (32px, square full-height hover, `D-078`) | adding utility links back into the main nav |
 | Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |
@@ -161,6 +165,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Quick view without focus/scroll handling | One shared native `<dialog>` portalled to body, `showModal`, body lock, focus return | UI-37 |
 | Multi-variant card add guessed a variant | Single variant adds directly; multiple variants open quick view for an explicit choice | UI-37 |
 | Default arrow cursor on enabled buttons/links | Global base rule sets `cursor: pointer` on enabled interactive controls | UI-38 |
+| Hover-only affordances left touch taps with no visual response | Universal `:active` press feedback + iOS `touchstart` unlock (`D-174`) | UI-64 |
 
 Any change that reintroduces a ledger issue is a **regression** and must be fixed in the same
 session that introduces it.

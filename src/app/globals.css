@@ -162,7 +162,63 @@
     cursor: pointer;
   }
 
-  /* Iconography spec — design-language §7 */
+  /* Touch press feedback: hover is unavailable, so every control gets a
+     visible pressed state. Opacity is motion-free; the scale is gated to
+     users who have not asked for reduced motion. */
+  @media (hover: none), (any-pointer: coarse) {
+    :is(
+      a[href]:not([aria-disabled="true"]),
+      button:not(:disabled),
+      input[type="button"]:not(:disabled),
+      input[type="reset"]:not(:disabled),
+      input[type="submit"]:not(:disabled),
+      [role="button"]:not([aria-disabled="true"]),
+      summary:not([aria-disabled="true"]),
+      label:has(input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled))
+    ):not([data-no-press]) {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :is(
+        a[href]:not([aria-disabled="true"]),
+        button:not(:disabled),
+        input[type="button"]:not(:disabled),
+        input[type="reset"]:not(:disabled),
+        input[type="submit"]:not(:disabled),
+        [role="button"]:not([aria-disabled="true"]),
+        summary:not([aria-disabled="true"]),
+        label:has(input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled))
+      ):not([data-no-press]):active {
+      opacity: 0.75;
+    }
+
+    :is(
+        a[href]:not([aria-disabled="true"]),
+        button:not(:disabled),
+        [role="button"]:not([aria-disabled="true"])
+      ):not([data-no-press]):active
+      img {
+      filter: brightness(0.9);
+    }
+  }
+
+  @media (hover: none) and (prefers-reduced-motion: no-preference),
+    (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    :is(
+        a[href]:not([aria-disabled="true"]),
+        button:not(:disabled),
+        input[type="button"]:not(:disabled),
+        input[type="reset"]:not(:disabled),
+        input[type="submit"]:not(:disabled),
+        [role="button"]:not([aria-disabled="true"]),
+        summary:not([aria-disabled="true"]),
+        label:has(input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled))
+      ):not([data-no-press]):active {
+      scale: 0.98;
+    }
+  }
+
+  /* Iconography spec - design-language §7 */
   svg.lucide {
     stroke-width: 1.5;
   }
