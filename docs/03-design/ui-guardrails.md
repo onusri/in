@@ -1,7 +1,7 @@
 # UI Guardrails (All Sessions)
 
 **Status:** CONFIRMED — standing rule across feature and UI/UX sessions (`D-076`).
-**Last updated:** 2026-11-22
+**Last updated:** 2026-12-01
 **Applies to:** every session that adds, changes, or reviews UI.
 
 `theme-instructions.md` defines **what** the UI is. This document defines **how to build or change
@@ -96,7 +96,7 @@ the decision log, the decision log wins — flag the conflict and update this fi
 | Concern | Canonical implementation | Do not |
 |---|---|---|
 | Desktop Shop dropdown | `components/layout/shop-menu.tsx` (button, ESC, outside-close) | bare `<details>`/hover CSS menu |
-| Mobile navigation | `components/layout/mobile-menu.tsx` (dialog, focus trap, scroll lock) | plain fixed `<div>` with links |
+| Mobile navigation | `components/layout/mobile-menu.tsx` (full-screen editorial index: wordmark lockup, brass-ruled Shop lead, numbered category rows, 2×2 serif collection tiles, Discover/Help/Account grid, `menu-in` entrance; dialog, focus trap, scroll lock, `D-173`) | plain fixed `<div>` with links |
 | Catalog filters (all listing routes) | `features/catalog/components/shop/*` (shared Refine header, sort, dual price slider + inputs, availability/categories/collections/occasion checkboxes with counts, chips, full-height mobile drawer; context facets hidden on locked category/collection pages; `D-123`/`D-124`) | single-select link rows, price buckets, hidden counts, route-specific filter skins, or a filter sheet without live results/Clear/Apply |
 | Header utility bar | `components/layout/top-bar.tsx` (32px, square full-height hover, `D-078`) | adding utility links back into the main nav |
 | Header search | `components/layout/header-search.tsx` (search icon morphs the header row into one contained field; icon-only submit/clear, back-arrow close; `D-080`/`D-083`) | a separate search row, text submit button, search-icon link, page-level form, or duplicate clear/close icons |

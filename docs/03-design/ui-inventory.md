@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED — implemented screens audited 2026-11-22 (`ui-audit.md`);
 remaining screens build as features land.
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-01
 
 Each screen lists its purpose, key components, states, and acceptance notes. Component behaviour
 is specified in `theme-instructions.md`. Journey references point to `02-product/user-journeys.md`.
@@ -12,7 +12,7 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
 
 ## Global chrome
 
-### Header (utility bar + main nav + search) — `D-077`/`D-078`/`D-079`/`D-095`
+### Header (utility bar + main nav + search) — `D-077`/`D-078`/`D-079`/`D-095`/`D-173`
 - **Logo lockup (`D-112`):** ONUSRI wordmark with a small `Axomiya gohona` subtitle centred
   beneath it; muted uppercase, width matched to the wordmark; left-aligned in the header.
 - **Utility bar:** 32px tall; Home/About/Blog (left) · shipping note (center, `md+`) ·
@@ -30,6 +30,11 @@ Current gaps and priorities: [`ui-audit.md`](ui-audit.md). Build rules: [`ui-gua
   No separate search row, no search icon link, no page/menu search form.
 - **Icons:** search trigger, account, wishlist (`sm+`), cart; mobile menu trigger (`<lg`). 24px
   lucide glyphs inside 44px targets; `surface-hover` icon cells (no brass tint).
+- **Mobile menu (`D-173`):** full-screen editorial index — wordmark lockup + round close; a
+  brass-ruled **Shop all jewellery** lead with a circular arrow; numbered category rows from the
+  live DB; 2×2 Cinzel collection tiles; a balanced Discover/Help/Account grid; and a quiet
+  Duliajan/Pan-India footer line. All existing URLs; focus trap, ESC + focus return, scroll lock,
+  safe-area insets and 44px targets preserved. Desktop header unchanged.
 - **Mobile:** About/Blog/Register and the center note collapse; the mobile menu carries the full
   navigation. Register uses the shared OTP flow (`D-066`).
 

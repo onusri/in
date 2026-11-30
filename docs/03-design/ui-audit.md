@@ -1,7 +1,7 @@
 # UI Audit — Storefront & Admin
 
 **Status:** CONFIRMED — Waves A–D executed 2026-11-22; remaining items and dependencies tracked below.
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-01
 **Scope:** storefront + admin, docs-to-code comparison against `theme-instructions.md`,
 `design-language.md`, `brand-guidelines.md`, and `ui-inventory.md`.
 
@@ -108,6 +108,7 @@
 | UI-59 | P1 | Auth | Wrong credentials/OTP appeared to reload with no message because Auth.js returns HTTP 200 + `error`; malformed phone/email was only rejected server-side | `login/page.tsx`, `register/page.tsx`, `forgot-password/page.tsx`, `auth-result.ts`, `identifier.ts` | DONE - `isSignInFailure` handles missing/error/session results; inline credential + code errors; shared identifier validation before send/sign-in with `aria-invalid` (`D-150`) |
 | UI-60 | P1 | Support | No dedicated support entry; contact page mixed store visits with order-support copy; no customer/guest ticket UI | `support/page.tsx`, `support/t/[token]/page.tsx`, `account/support/*`, `support-request-form.tsx`, support nav/footer links, `contact/page.tsx` | DONE - dedicated `/support` hub clearly split from `/contact`; signed-in/guest intake, order link, guest private link + copy, account history/thread/reply, nav/footer/sitemap links (`D-155`) |
 | UI-61 | P1 | Resilience | DB outage produced a Suspense-boundary 500 and console overlay; no degraded state in the shell | `(storefront)/layout.tsx`, `support/page.tsx`, `db-resilience.ts`, `/api/health` | DONE - 30s circuit breaker, visible degraded banner, support WhatsApp/call outage notice, sanitized transition logs, 503 health probe (`D-158`) |
+| UI-63 | P2 | Header/mobile menu | Mobile menu was a plain full-screen link list: cramped two-column category/collection grids, small uppercase groups, and no brand hierarchy or editorial moment | `components/layout/mobile-menu.tsx` | DONE - editorial index (`D-173`): wordmark lockup + round close, brass-ruled Shop lead with circular arrow, numbered category rows, 2×2 serif collection tiles, balanced Discover/Help/Account grid, quiet location/delivery footer, 200ms fade-rise; all URLs and focus/ESC/scroll behaviour preserved |
 
 ## 4. Execution waves
 
@@ -513,6 +514,20 @@ feature-building session; the UI session only prepares layout space where nothin
   `npm run build` — pass; public routes prerender/ISR, personal routes stay dynamic.
   Prod smoke: home/shop/PDP/category served `x-nextjs-cache: HIT`, `/api/health` DB up.
   Signed-in browser feel pass (badge timing, utility-bar swap) belongs with the bridge person.
+
+### 2026-12-01 - Mobile menu editorial index (`D-173`, UI/UX polish, drawer only)
+
+- Rebuilt the panel as a boutique index: wordmark lockup + round close, brass-ruled
+  "Shop all jewellery" lead with a circular arrow, numbered category rows, 2×2 Cinzel
+  collection tiles, a balanced Discover/Help/Account grid, and a quiet
+  "Designed in Duliajan, Assam · Pan-India delivery" footer line. Added a `menu-in`
+  entrance token (200ms fade + 8px rise) to `globals.css`.
+- Live `categories`/`collections` props and every URL preserved; trigger, portal, focus trap,
+  ESC + focus return, body scroll lock, safe-area insets, `surface-hover` states and 44px
+  targets unchanged. Desktop header/footer untouched; no new colours, fonts, routes or data.
+- `npm run typecheck` - pass. `npm run lint` - pass. `npm test` - 128/128 pass.
+  `npm run build` - pass. Prod screenshots at 360/390/768 verified the layout, empty-data
+  fallback and no horizontal overflow.
 
 ## 6. Definition of done (per fix)
 
