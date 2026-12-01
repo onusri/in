@@ -3,9 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
-
-import { isAdminRole } from "./auth";
+import { getAdminActor } from "./auth";
 import { advanceOrder } from "./orders-service";
 
 const updateOrderSchema = z.object({
@@ -21,10 +19,8 @@ export type UpdateOrderInput = z.infer<typeof updateOrderSchema>;
 export async function updateOrderStatus(
   input: UpdateOrderInput,
 ): Promise<{ ok: boolean; error?: string }> {
-  const session = await auth();
-  if (!session?.user || !isAdminRole(session.user.role)) {
-    return { ok: false, error: "UNAUTHORIZED" };
-  }
+  const admin = await getAdminActor();
+  if (!admin) return { ok: false, error: "UNAUTHORIZED" };
 
   const parsed = updateOrderSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "INVALID_INPUT" };

@@ -118,7 +118,11 @@ export async function createSupportTicket(
 
   if (!parsed.success) throw new SupportError("INVALID_INPUT");
 
-  const ipLimit = await consumeRateLimit("support-intake", SUPPORT_IP_RATE_MAX, SUPPORT_RATE_WINDOW_MS);
+  const ipLimit = await consumeRateLimit(
+    "support-intake",
+    SUPPORT_IP_RATE_MAX,
+    SUPPORT_RATE_WINDOW_MS,
+  );
   if (!ipLimit.allowed) throw new SupportError("RATE_LIMITED");
 
   const db = getDb();
@@ -340,14 +344,9 @@ export async function updateSupportTicket(input: UpdateSupportTicketInput): Prom
     });
   }
 
-  if (
-    parsed.data.assignedToId !== undefined &&
-    parsed.data.assignedToId !== ticket.assignedToId
-  ) {
+  if (parsed.data.assignedToId !== undefined && parsed.data.assignedToId !== ticket.assignedToId) {
     systemMessages.push({
-      body: parsed.data.assignedToId
-        ? `Assigned to ${assigneeLabel ?? "staff"}.`
-        : "Unassigned.",
+      body: parsed.data.assignedToId ? `Assigned to ${assigneeLabel ?? "staff"}.` : "Unassigned.",
       isInternal: true,
     });
   }
@@ -434,8 +433,15 @@ export async function getSupportTicketForStaff(ticketId: string, adminId: string
   const ticket = await getDb().supportTicket.findUnique({
     where: { id: ticketId },
     include: {
-      messages: { orderBy: { createdAt: "asc" } },
+      messages: {
+        orderBy: { createdAt: "asc" },
+        include: {
+          authorAdmin: { select: { name: true, email: true } },
+          authorCustomer: { select: { name: true } },
+        },
+      },
       customer: { select: { id: true, name: true, email: true, phone: true } },
+      assignedTo: { select: { id: true, name: true, email: true } },
       order: { select: { id: true, orderNumber: true, status: true, placedAt: true } },
     },
   });

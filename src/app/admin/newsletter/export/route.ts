@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 
-import { isAdminRole } from "@/features/admin/auth";
+import { getAdminActor } from "@/features/admin/auth";
 import { newsletterCsv } from "@/features/newsletter/csv";
 import { listActiveNewsletterSubscribers } from "@/features/newsletter/queries";
-import { auth } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const session = await auth();
-  if (!session?.user || !isAdminRole(session.user.role)) {
+  const admin = await getAdminActor();
+  if (!admin) {
     return new NextResponse("Forbidden", { status: 403 });
   }
 

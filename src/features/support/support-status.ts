@@ -48,6 +48,10 @@ export function canTransitionSupportStatus(from: SupportStatus, to: SupportStatu
   return from !== to && transitions[from].includes(to);
 }
 
+export function nextSupportStatuses(from: SupportStatus): SupportStatus[] {
+  return transitions[from];
+}
+
 export function statusAfterCustomerMessage(status: SupportStatus): SupportStatus {
   return status === "AWAITING_CUSTOMER" || status === "RESOLVED" ? "OPEN" : status;
 }

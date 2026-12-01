@@ -3,10 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
 import { invalidateSettingsCache } from "@/lib/settings";
 
-import { isAdminRole } from "./auth";
+import { getAdminActor } from "./auth";
 import { revertSetting, saveSettings } from "./settings-service";
 import type {
   RevertSettingResult,
@@ -36,19 +35,15 @@ function revalidateSettings() {
 export async function saveSettingsAction(input: {
   values: SettingsFormPayload;
 }): Promise<SaveSettingsResult> {
-  const session = await auth();
-  if (!session?.user || !isAdminRole(session.user.role)) {
-    return { ok: false, error: "UNAUTHORIZED" };
-  }
-  const actorId = session.user.id;
-  if (!actorId) return { ok: false, error: "UNAUTHORIZED" };
+  const admin = await getAdminActor();
+  if (!admin) return { ok: false, error: "UNAUTHORIZED" };
 
   const parsed = saveEnvelopeSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "INVALID_INPUT" };
 
   const result = await saveSettings({
-    actorId,
-    role: session.user.role as "OWNER" | "STAFF",
+    actorId: admin.id,
+    role: admin.role,
     values: parsed.data.values,
   });
 
@@ -60,19 +55,17 @@ export async function saveSettingsAction(input: {
 export async function revertSettingAction(input: {
   auditId: string;
 }): Promise<RevertSettingResult> {
-  const session = await auth();
-  if (!session?.user || session.user.role !== "OWNER") {
+  const admin = await getAdminActor();
+  if (!admin || admin.role !== "OWNER") {
     return { ok: false, error: "UNAUTHORIZED" };
   }
-  const actorId = session.user.id;
-  if (!actorId) return { ok: false, error: "UNAUTHORIZED" };
 
   const parsed = revertEnvelopeSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "INVALID_INPUT" };
 
   const result = await revertSetting({
     auditId: parsed.data.auditId,
-    actorId,
+    actorId: admin.id,
   });
 
   if (result.ok) revalidateSettings();

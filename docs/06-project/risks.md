@@ -28,7 +28,7 @@ Review weekly; update status.
 | R-018 | Browser/platform constraints and FCM changes (iOS Home Screen only, permission requires a gesture, token expiry) | M | M | Consent UI only on gesture, honest iOS guidance, feature flag, stale-token cleanup, email/account remain authoritative | Dev | Open |
 | R-019 | Password auth raises brute-force and reset-abuse risk; production reset is disabled until real OTP ships | M | H | scrypt hashes, constant-time verify, 5-failure/15-minute lockout, generic errors, dev-only reset gate; complete `Q-021` (rate limits + session revocation) before enabling reset | Dev | Open |
 | R-020 | Festive 10× spike (NFR-SCALE-01) exhausts Neon connections/plan — every serverless instance holds a pg pool against the pooler; cold compute adds write latency | M | H | `Q-030`: launch-tier decision + pool sizing + load test before bridal season; ISR absorbs read traffic (`D-164`) | Dev + Client | Open |
-| R-021 | Preview deploys run migrations against the production Neon branch — a bad migration in a preview hits live data | M | H | `Q-028`: preview isolation or production-only migrate; additive-first rule meanwhile; daily backup + drill (`D-169`) softens worst case | Dev | Open |
+| R-021 | Preview deploys run migrations against the production Neon branch — a bad migration in a preview hits live data | M | H | `D-177`: Neon-Managed integration branch-per-preview chosen; preview build/runtime fail closed without injected DB vars; installation pending (`C-28`), so previews are blocked (not unsafe) meanwhile; daily backup + drill (`D-169`) softens worst case | Bridge + Dev | Open |
 
 ## Review cadence
 

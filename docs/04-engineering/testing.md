@@ -32,9 +32,11 @@ CI runs unit tests on every PR; e2e runs on PRs and before releases.
 
 **Implemented (`D-170`):** `tests/e2e/guest.spec.ts` (browse → PDP → bag → paused checkout, header
 search, URL filters) runs on Chromium + Pixel 5 against the production build; CI runs it after
-seeding the disposable Postgres. `tests/e2e/auth.spec.ts` (register with dev OTP, admin OTP sign-in)
-runs against the dev server only (`npm run test:e2e:auth`) — production builds fail OTP closed until
-MSG91 (`C-05`), so CI auth e2e waits on real delivery or a test-mode decision.
+seeding the disposable Postgres. `tests/e2e/auth.spec.ts` (register with dev OTP; admin OTP sign-in
+-> support inbox reply/internal note/status -> create staff -> deactivate -> deactivated staff
+blocked from `/admin`) runs against the dev server only (`npm run test:e2e:auth`) - production builds
+fail OTP closed until MSG91 (`C-05`), so CI auth e2e waits on real delivery or a test-mode decision.
+Test rows are removed through direct SQL in `finally`.
 
 Critical journeys from `02-product/user-journeys.md`:
 1. **J1 Browse → PDP → cart → checkout paused (until Razorpay)**

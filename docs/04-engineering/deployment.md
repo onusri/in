@@ -44,14 +44,30 @@ feature branch ──PR──▶ Vercel Preview (Neon branch, test keys)
 - Develop with `prisma migrate dev` locally (Prisma 7: run `prisma generate` explicitly afterwards).
 - In CI/production: `prisma migrate deploy` as a **pre-build/release step** (run once, not per request).
   **Implemented:** CI runs it against the disposable Postgres (`D-165`); Vercel `buildCommand` runs
-  `prisma generate && prisma migrate deploy && next build` (`vercel.json`, retried once for Neon cold
-  starts). Note: when Neon compute is suspended, CLI connections can hit P1001 on the first attempt;
-  the build retry covers it.
+  `node scripts/assert-preview-db.mjs && prisma generate && prisma migrate deploy && next build`
+  (`vercel.json`, retried once for Neon cold starts). Note: when Neon compute is suspended, CLI
+  connections can hit P1001 on the first attempt; the build retry covers it. Direct migrations use
+  `DATABASE_URL_UNPOOLED` first, then the local/CI `DIRECT_URL` fallback (`D-177`).
 - **Additive-first** migrations (expand → migrate → contract) to avoid downtime; destructive changes need a backup + logged decision.
 - Never edit applied migrations; add a new one.
-- **Build environment variables** (Preview + Production scopes on Vercel): `DATABASE_URL` (pooled,
-  runtime), `DIRECT_URL` (direct — required by the build's `prisma migrate deploy` and CI seed),
-  `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`. A missing `DIRECT_URL` fails the build with P1001.
+- **Vercel database envs (`D-177`):** the **Neon-Managed Vercel integration** injects `DATABASE_URL`
+  (pooled runtime) and `DATABASE_URL_UNPOOLED` (direct, migrations) for Production and each preview
+  branch. Do **not** add manual `DATABASE_URL`/`DIRECT_URL` in Vercel — remove them from both scopes
+  so the integration can manage them. `AUTH_SECRET` and `NEXT_PUBLIC_SITE_URL` stay manual; set a
+  **Preview-only `AUTH_SECRET`** so preview sessions cannot be replayed in production.
+- **Preview database isolation (`D-177`):** branch-per-preview via the Neon-Managed integration.
+  Preview branches are named `preview/<git-branch>`, parented from the Neon default (`production`),
+  and deleted when the git branch is deleted (enable auto-delete). `scripts/assert-preview-db.mjs`
+  runs before `prisma generate` and fails the build if the injected `DATABASE_URL`/
+  `DATABASE_URL_UNPOOLED` are missing; `lib/db.ts` also fails closed at preview runtime. A
+  misconfigured preview therefore cannot migrate, read, or write production. Until the integration
+  is installed, **preview builds fail safely**; production keeps the `DIRECT_URL` fallback.
+- **Manual install (`C-28`, bridge/client):** Neon Console → Integrations → Vercel (or Vercel
+  Marketplace → Connectable Accounts → Neon) → link Vercel project `in` to Neon project
+  `winter-credit-53366442`, production branch `production`, enable **Automatically delete obsolete
+  Neon branches**, remove conflicting DB env vars, then redeploy production once. Preview branches
+  clone production data (PII): enable Vercel deployment protection and never use live provider keys
+  in preview.
 - **CI ordering:** seed the Postgres service **before** `next build`, or the ISR prerender captures
   an empty catalogue and the e2e guest journey fails against fresh cache.
 

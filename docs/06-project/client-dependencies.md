@@ -1,7 +1,7 @@
 # Client Dependencies
 
 **Status:** OPEN — items must be supplied to hit the timeline
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-30
 
 Everything here is the **client's responsibility**. Each item unblocks a specific part of the build.
 Items marked **[BLOCKING]** stop progress or launch.
@@ -25,6 +25,9 @@ Items marked **[BLOCKING]** stop progress or launch.
 | C-26 | **Monitoring** — client-owned **Sentry Free** account, private shared `ops@` email alias forwarding to owner + developer, on-call owner and access; email-only tier (`D-160`) | Before M6 | Yes — launch monitoring |
 | C-27 | **GitHub Actions backup secret** — repository admin adds `NEON_DIRECT_URL` (client-owned Neon direct connection string) so the daily backup workflow can run (`D-169`). Repo secret only; never in code or docs | Before the backup schedule goes live | Yes — backups |
 
+| C-28 | **Neon-Managed Vercel integration** — bridge/client installs from Neon Console → Integrations → Vercel (or Vercel Marketplace → Connectable Accounts → Neon): link Vercel project `in` to Neon project `winter-credit-53366442`, production branch `production`, enable auto-delete of obsolete branches, remove manual `DATABASE_URL`/`DIRECT_URL` from Preview+Production, set a Preview-only `AUTH_SECRET`, redeploy production. Preview builds fail closed until installed (`D-177`) | Before the next preview deploy | Yes - safe previews |
+| C-29 | **Vercel deployment protection (recommended)** — restrict preview URLs; preview Neon branches clone production data (PII) (`D-177`) | Before sharing previews | No - strongly recommended |
+
 ## Catalogue & content
 
 | # | Item | Needed by | Blocking |
@@ -42,7 +45,7 @@ Items marked **[BLOCKING]** stop progress or launch.
 | # | Item | Needed by | Blocking |
 |---|---|---|---|
 | C-23 | Support operations — grievance officer name/designation/contact, approve support policy/response targets, confirm support hours; legal review of the policy (`Q-018`) | Before M6 | Yes |
-| C-24 | Support staffing — client staff nominated for training; staff accounts created for the support inbox | Before M6 | Yes |
+| C-24 | Support staffing — client staff nominated for training; owner creates their accounts via `/admin/staff` (`D-176`) | Before M6 | Yes |
 
 ## Commerce rules
 

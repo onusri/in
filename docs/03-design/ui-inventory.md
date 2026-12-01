@@ -226,6 +226,25 @@ the cursor, no scrollbars), tap/swipe on touch, arrow keys, Escape, and focus re
 - **List:** filter by status/date/payment, search by order/phone.
 - **Detail:** customer, items, payment (Razorpay), addresses, timeline, actions (confirm, mark packed, ship + tracking, cancel, refund), print invoice/packing slip.
 
+### Support (`D-175`)
+- **List:** status/priority/assignee filters (including unassigned), search by subject/contact/order,
+  newest activity first, message count, empty state.
+- **Detail:** conversation with internal notes marked and staff authors named; guest/registered
+  contact block; linked order; public/internal reply composer; status (allowed transitions only),
+  priority and assignee controls. Closed tickets take internal notes only until reopened.
+- **Audit:** staff replies store the `AdminUser` author; status/priority/assignment changes appear on
+  the ticket timeline. Email/SLA/attachments/canned replies not built (`D-131` later phases).
+
+### Staff (`D-176`)
+- **Owner-only list:** name, email, role, active status, added date; "You" marker for the signed-in
+  owner; owner-only nav entry hidden from staff.
+- **Add:** email, optional name, role (Staff/Owner). No password UI — the person signs in with an
+  OTP to that email; email is unique and immutable after create.
+- **Change:** role select and activate/deactivate per row with confirmation; self role/deactivation
+  and last-active-owner demotion/deactivation are blocked with an explanation.
+- **Access:** admin authorization is database-backed, so deactivation/demotion revokes admin access
+  immediately (not at JWT expiry).
+
 ### Newsletter
 - Subscriber list (email, status, source, joined), subscribed/total counts, active-subscriber CSV
   export. Sending campaigns and double opt-in await ZeptoMail (`D-098`, `UI-35`).

@@ -3,9 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
-
-import { isAdminRole } from "./auth";
+import { getAdminActor } from "./auth";
 import { archiveCollection, restoreCollection, saveCollection } from "./collections-service";
 import { collectionInputSchema } from "./collections-schema";
 import type { AdminCollectionFormPayload } from "./collection-types";
@@ -25,8 +23,7 @@ export type SaveCollectionActionResult =
 export type CollectionActionResult = { ok: true } | { ok: false; error: string };
 
 async function isAuthorized(): Promise<boolean> {
-  const session = await auth();
-  return Boolean(session?.user && isAdminRole(session.user.role));
+  return Boolean(await getAdminActor());
 }
 
 function revalidateCollections(collectionId?: string) {

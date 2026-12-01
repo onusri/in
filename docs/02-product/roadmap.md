@@ -38,7 +38,7 @@ assume the flexible, focused schedule from the kickoff (see `docs/06-project/tim
 ## Phase 4 — Accounts & admin (IN PROGRESS — admin orders + products/inventory + customer account built)
 
 **Goal:** Customers self-serve; owner operates.
-**Includes:** accounts, order history/tracking, wishlist, **profile completion + editing, optional password auth**, admin products/inventory/orders/categories, design-request inbox, **customer support inbox** (tickets, SLA timers, canned replies, attachments). **Support phase 2 done (`D-154`/`D-155`): `/support` intake + guest/customer ticket UI; admin inbox next.**
+**Includes:** accounts, order history/tracking, wishlist, **profile completion + editing, optional password auth**, admin products/inventory/orders/categories, design-request inbox, **customer support inbox** (tickets, SLA timers, canned replies, attachments). **Support phases 2–3 done (`D-154`/`D-155`/`D-175`): `/support` intake + guest/customer ticket UI + admin inbox; owner-only staff accounts (`D-176`); SLA timers, canned replies, attachments and email notifications remain.**
 **Exit criteria:** owner completes "add product → receive order → fulfil → mark shipped" unassisted; tracking visible to customer; owner resolves a support ticket with order context unassisted; customer updates their name and password unassisted.
 
 ## Phase 5 — Content & bespoke

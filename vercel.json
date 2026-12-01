@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["bom1"],
-  "buildCommand": "prisma generate && (prisma migrate deploy || prisma migrate deploy) && next build"
+  "buildCommand": "node scripts/assert-preview-db.mjs && prisma generate && (prisma migrate deploy || prisma migrate deploy) && next build"
 }

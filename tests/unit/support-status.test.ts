@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   canTransitionSupportStatus,
   isCustomerMessageStatusAllowed,
+  nextSupportStatuses,
   statusAfterCustomerMessage,
   statusAfterStaffMessage,
 } from "../../src/features/support/support-status";
@@ -19,6 +20,14 @@ describe("support status rules", () => {
     expect(canTransitionSupportStatus("RESOLVED", "OPEN")).toBe(true);
     expect(canTransitionSupportStatus("CLOSED", "OPEN")).toBe(true);
     expect(canTransitionSupportStatus("OPEN", "OPEN")).toBe(false);
+  });
+
+  it("lists the statuses the inbox may move a ticket to", () => {
+    expect(nextSupportStatuses("NEW")).toEqual(["OPEN", "RESOLVED"]);
+    expect(nextSupportStatuses("OPEN")).toEqual(["AWAITING_CUSTOMER", "RESOLVED"]);
+    expect(nextSupportStatuses("AWAITING_CUSTOMER")).toEqual(["OPEN", "RESOLVED"]);
+    expect(nextSupportStatuses("RESOLVED")).toEqual(["CLOSED", "OPEN"]);
+    expect(nextSupportStatuses("CLOSED")).toEqual(["OPEN"]);
   });
 
   it("reopens awaiting/resolved tickets when the customer replies", () => {

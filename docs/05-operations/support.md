@@ -1,12 +1,15 @@
 # Customer Support
 
 **Status:** CONFIRMED (v1 model, `D-131`); operating targets to be tuned after launch
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-30
 
-> **Build status (`D-154`/`D-155`):** phase 1 backend core is built (ticket/message schema, guest token
-> hashing, status rules, internal-note filtering, rate limits, tests). Phase 2 is built: dedicated
-> `/support` intake, guest private link, `/account/support` history and thread/reply UI. Admin inbox,
-> attachments, email notifications, SLA timers and the help centre are not built yet.
+> **Build status (`D-154`/`D-155`/`D-175`):** phase 1 backend core is built (ticket/message schema,
+> guest token hashing, status rules, internal-note filtering, rate limits, tests). Phase 2 is built:
+> dedicated `/support` intake, guest private link, `/account/support` history and thread/reply UI.
+> Phase 3 admin inbox is built (`D-175`): filtered `/admin/support` list, ticket thread with internal
+> notes, public/internal replies, status/priority/assignment controls. Staff actions are audited on
+> the ticket timeline (status public; priority/assignment internal). Attachments, email
+> notifications, SLA timers, canned responses and the help centre are not built yet.
 
 v1 support is **in-house**: a ticket inbox in the admin, a public help centre, and WhatsApp/phone
 during store hours. No live chat, WhatsApp Business API automation, or AI assistant in v1.
@@ -19,7 +22,7 @@ during store hours. No live chat, WhatsApp Business API automation, or AI assist
 | Urgent / offline | WhatsApp click-to-chat and phone during store hours; staff log a ticket after the conversation |
 | Email | Transactional notifications only — new ticket, replies, status changes (ZeptoMail). No public email required (`D-088`) |
 | Self-serve | Help centre articles, FAQ, order tracking |
-| Staff | Client team, Mon–Sat 10:00–19:00 (store hours, `D-088`), using the admin support inbox |
+| Staff | Client team, Mon–Sat 10:00–19:00 (store hours, `D-088`), using the admin support inbox; the owner creates/deactivates their accounts at `/admin/staff` (`D-176`) |
 | Developer | Builds and trains; fixes technical defects during hypercare — not first-line customer support |
 
 ## 2. Response targets
@@ -51,7 +54,9 @@ during store hours. No live chat, WhatsApp Business API automation, or AI assist
 
 ## 4. Permissions, privacy & security
 
-- Staff access is role-based (`FR-ADM-08`); ticket actions are audited (`FR-ADM-11`).
+- Staff access is role-based (`FR-ADM-08`) and owner-managed (`D-176`); deactivation revokes admin
+  access immediately. Ticket actions are captured on the ticket timeline (`D-175`); a global admin
+  audit log remains open (`FR-ADM-11`).
 - Public intake is rate-limited and spam-protected; validation is server-side.
 - Never request card/UPI credentials, OTPs or bank details in a ticket; such knowledge is never
   stored.

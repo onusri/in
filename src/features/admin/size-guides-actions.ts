@@ -3,9 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
-
-import { isAdminRole } from "./auth";
+import { getAdminActor } from "./auth";
 import { sizeGuideInputSchema } from "./size-guides-schema";
 import { deleteSizeGuide, saveSizeGuide } from "./size-guides-service";
 import type { AdminSizeGuideFormPayload } from "./size-guide-types";
@@ -25,8 +23,7 @@ export type SaveSizeGuideActionResult =
 export type SizeGuideActionResult = { ok: true } | { ok: false; error: string };
 
 async function isAuthorized(): Promise<boolean> {
-  const session = await auth();
-  return Boolean(session?.user && isAdminRole(session.user.role));
+  return Boolean(await getAdminActor());
 }
 
 function revalidateSizeGuides(sizeGuideId?: string) {

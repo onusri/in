@@ -1,7 +1,7 @@
 # Security
 
 **Status:** PROPOSED
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-30
 
 Security posture for a store handling personal data, OTPs, and payments. Threat model: opportunistic
 abuse, payment fraud, credential stuffing, payment tampering. This is a small-business store — controls
@@ -44,11 +44,19 @@ change**, not a phase.
 
 ## Authentication & sessions
 
-- Phone/email OTP via Auth.js; codes are requested first, HMAC-hashed at rest, expire in 5 minutes, single-use, max 5 attempts, 30-second resend cooldown, 5 sends per 15 minutes per identifier (per-IP limiting pending `Q-021`).
+- Phone/email OTP via Auth.js; codes are requested first, HMAC-hashed at rest, expire in 5 minutes, single-use, max 5 attempts, 30-second resend cooldown, 5 sends per 15 minutes per identifier plus **10 per 15 minutes per IP** (`D-168`).
 - **Challenge-based OTP (`D-147`):** an `OtpChallenge` row is created by the send step and consumed on verify; submitting a code without a request fails. Development delivery uses `DEV_OTP_CODE` (default `000000`) outside production; production delivery is not configured, so requests fail closed until MSG91/email ships.
 - **Existing identifiers (`D-148`):** register/sign-in resolves to the existing `Customer` (unique email/phone; P2002 handled), so no duplicates are created. Existing-account status is shown only after OTP proof, and OTP sign-in never resets an existing password.
 - Session cookies: `HttpOnly`, `Secure`, `SameSite=Lax`; reasonable expiry; rotate on privilege change.
-- Admin uses same auth with role `OWNER|STAFF`; **every** admin action re-checks role server-side.
+- Admin uses the same auth with role `OWNER|STAFF`. **Every** admin page, server action and export
+  route resolves the active `AdminUser` row from the database and re-checks the live role
+  server-side; the JWT role is only a hint (`D-176`).
+- **Admin accounts (`D-176`):** owner-only `/admin/staff` creates/deactivates `AdminUser` rows and
+  changes roles. OTP-first — no password is set from the admin UI; the person signs in with that
+  email. Emails are lowercased, unique and immutable after create. Guards: no self role change or
+  self-deactivation; the last active owner cannot be demoted or deactivated. Because authority is
+  database-backed per request, deactivation/demotion revokes admin access immediately rather than
+  at JWT expiry. Staff changes are not yet in a global audit log (`FR-ADM-11` remains open).
 - **Cart cookie (`D-064`):** opaque random token, httpOnly, SameSite=Lax, Secure on HTTPS, 30-day
   expiry; cart contents and prices are server-authoritative.
 - **OTP-first + optional password (`D-145`):** sign-in and sign-up share the OTP flow; the first verified OTP creates a `Customer`. Customers may add a password; passwords are stored only as scrypt hashes (16-byte salt, N=16384/r=8/p=1, 64-byte key), verified in constant time (unknown identifiers run a dummy check), 8–72 chars. Password sign-in locks an account for 15 minutes after 5 failures; errors are generic. Forgot-password uses a one-time code (dev scaffold; production reset waits on real OTP) and clears the lockout.
@@ -58,7 +66,8 @@ change**, not a phase.
 
 ## Authorization
 
-- Middleware guards `/admin` and `/account`, **plus** in-action checks (defence in depth).
+- Admin/account layouts and pages guard `/admin` and `/account` (redirect on failure), **plus**
+  in-action checks (defence in depth); there is no Next middleware layer.
 - Object-level checks: a customer can only read/modify their own orders/addresses (no IDOR).
 - Server Actions are public endpoints — treat them as untrusted input.
 - Admin order transitions are server-checked by role, validated by the status machine, audited in
@@ -104,6 +113,11 @@ change**, not a phase.
 - Secrets in Vercel env vars (and `.env.local` locally); **never** in repo.
 - `.env.example` documents names only.
 - Rotate keys on staff change; separate keys per environment.
+- **Preview isolation (`D-177`):** Neon branch-per-preview via the Neon-Managed Vercel integration;
+  preview builds and runtime fail closed unless the integration injected `DATABASE_URL` +
+  `DATABASE_URL_UNPOOLED`. No manual production DB URLs in the Preview scope. Use a Preview-only
+  `AUTH_SECRET`; preview branches clone production data (PII), so restrict preview access (Vercel
+  deployment protection) and never use live provider keys there.
 - Validate env at boot with Zod (`config/env.ts`) — fail fast if missing.
 
 ## Browser push notifications (`D-143b`, v1.1)

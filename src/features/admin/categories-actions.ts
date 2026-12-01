@@ -3,9 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { auth } from "@/lib/auth";
-
-import { isAdminRole } from "./auth";
+import { getAdminActor } from "./auth";
 import { categoryInputSchema } from "./categories-schema";
 import { archiveCategory, restoreCategory, saveCategory } from "./categories-service";
 import type { AdminCategoryFormPayload } from "./category-types";
@@ -25,8 +23,7 @@ export type SaveCategoryActionResult =
 export type CategoryActionResult = { ok: true } | { ok: false; error: string };
 
 async function isAuthorized(): Promise<boolean> {
-  const session = await auth();
-  return Boolean(session?.user && isAdminRole(session.user.role));
+  return Boolean(await getAdminActor());
 }
 
 function revalidateCategories(categoryId?: string) {

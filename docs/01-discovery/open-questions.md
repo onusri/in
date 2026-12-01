@@ -33,16 +33,22 @@ resulting decision in `docs/07-decisions/decision-log.md`.
 | Q-022 | Account identity linking: a customer using both email and phone can create two separate accounts; define verification and merge policy | Client / Dev | Account consolidation, support | OPEN |
 | Q-023 | Monitoring: approve external uptime vendor, choose free email-only vs paid phone/SMS/on-call tier, confirm alert recipients/on-call owner and client-owned accounts | Client / bridge | Production monitoring, launch readiness | ANSWERED (Sentry-only free, `D-160`; account/alias `C-26`) |
 | Q-024 | Prisma 6 CLI dev-dependency advisories (`deepmerge-ts` stack exhaustion GHSA-ggr8-5vv4-36mx, `effect` ReDoS GHSA-7589-6fvf-x4pw; 4 high via `@prisma/config`): approve a Prisma 7 upgrade session (breaking major) or document an accepted dev-only risk with compensating controls. Dev/build-time only — not in the production runtime bundle. | Dev / bridge | Dependency upgrade decision (`D-014` no-security-debt) | ANSWERED (`D-166`: Prisma 7 + `effect` override; `npm audit` 0) |
-| Q-025 | Staff account management — build admin UI to create/deactivate `AdminUser` (owner + staff roles)? Currently only seed creates admins; owner can't onboard support staff without developer help | Client / bridge | Support staffing (`C-24`), handover, launch | OPEN |
+| Q-025 | Staff account management — build admin UI to create/deactivate `AdminUser` (owner + staff roles)? Currently only seed creates admins; owner can't onboard support staff without developer help | Client / bridge | Support staffing (`C-24`), handover, launch | ANSWERED (`D-176`) — owner-only `/admin/staff`, OTP-first, no passwords |
 | Q-026 | Order/invoice numbering — customer-facing order reference format + **GST invoice number series** (sequential? state-wise? fiscal-year reset? prefix like ONUSRI/26-27/0001) from client's CA; schema columns exist with no generation code | Client / CA + Dev | Razorpay checkout build, invoicing, admin search | OPEN |
 | Q-027 | DPDP data-rights mechanism — account deletion request flow, purge of `deletedAt` rows + cart/challenge/bucket cleanup, ticket + newsletter retention periods; pairs with `Q-018` retention answer | Client / legal + Dev | Privacy policy accuracy, launch compliance | OPEN |
-| Q-028 | Preview DB isolation — every preview deploy runs `prisma migrate deploy` against the **production Neon branch** (`deployment.md` promised ephemeral branches). Choose: branch-per-preview setup, split build commands (migrate only on production), or accept additive-first | Dev / bridge | Safe routine deploys, `D-165` pipeline | OPEN |
+| Q-028 | Preview DB isolation — every preview deploy runs `prisma migrate deploy` against the **production Neon branch** (`deployment.md` promised ephemeral branches). Choose: branch-per-preview setup, split build commands (migrate only on production), or accept additive-first | Dev / bridge | Safe routine deploys, `D-165` pipeline | ANSWERED (`D-177`) — Neon-Managed integration branch-per-preview chosen; install pending (`C-28`), previews fail closed until connected |
 | Q-029 | Slug-rename URL policy — admin slug edits silently 404 old URLs; choose: runtime redirect/alias table, auto-redirect on rename, or keep manual + rename-freeze rule (ISR + sitemap raise SEO stakes) | Bridge / Dev | SEO durability, owner self-service | OPEN |
 | Q-030 | Launch scale plan — Neon plan tier (PITR window, autoscaling, connection limits), pg pool sizing per serverless instance vs pooler cap, and a load test for NFR-SCALE-01 (10× festive spike) before the bridal season | Client (billing) / Dev | Festive traffic launch gate, `R-020` | OPEN |
 
 ---
 
 ## Notes
+
+- **Resolved — 2026-11-30** (`08-meetings/2026-11-30-staff-accounts.md`):
+  - `Q-025` → owner-only staff management built (`D-176`): create/deactivate/role change, OTP-first
+    (no password UI), immediate access revocation; client still nominates staff for training (`C-24`).
+  - `Q-028` → Neon-Managed Vercel integration branch-per-preview chosen (`D-177`); fail-closed guard
+    shipped, manual install pending (`C-28`).
 
 > The resolutions below are historical; the **Corrections — 2026-11-23** block at the end supersedes
 > the shipping and COD items.

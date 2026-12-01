@@ -25,16 +25,27 @@ export async function getSettingAuditLog(limit = 100): Promise<SettingAuditRow[]
   const actorIds = [
     ...new Set(rows.map((row) => row.actorId).filter((id): id is string => Boolean(id))),
   ];
-  const actors =
+  const [admins, customers] =
     actorIds.length > 0
-      ? await getDb().customer.findMany({
-          where: { id: { in: actorIds } },
-          select: { id: true, name: true, email: true, phone: true },
-        })
-      : [];
-  const actorNames = new Map(
-    actors.map((actor) => [actor.id, actor.name ?? actor.email ?? actor.phone ?? "Admin"]),
-  );
+      ? await Promise.all([
+          getDb().adminUser.findMany({
+            where: { id: { in: actorIds } },
+            select: { id: true, name: true, email: true },
+          }),
+          getDb().customer.findMany({
+            where: { id: { in: actorIds } },
+            select: { id: true, name: true, email: true, phone: true },
+          }),
+        ])
+      : [[], []];
+
+  const actorNames = new Map<string, string>();
+  for (const actor of customers) {
+    actorNames.set(actor.id, actor.name ?? actor.email ?? actor.phone ?? "Admin");
+  }
+  for (const actor of admins) {
+    actorNames.set(actor.id, actor.name ?? actor.email);
+  }
 
   return rows.map((row) => {
     const definition = settingDefinitions[row.entityKey as SettingKey];

@@ -5,23 +5,26 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 
-const navigation = [
+const navigation: { label: string; href: string; ownerOnly?: boolean }[] = [
   { label: "Dashboard", href: "/admin" },
   { label: "Products", href: "/admin/products" },
   { label: "Collections", href: "/admin/collections" },
   { label: "Categories", href: "/admin/categories" },
   { label: "Size guides", href: "/admin/size-guides" },
   { label: "Orders", href: "/admin/orders" },
+  { label: "Support", href: "/admin/support" },
   { label: "Newsletter", href: "/admin/newsletter" },
+  { label: "Staff", href: "/admin/staff", ownerOnly: true },
   { label: "Settings", href: "/admin/settings" },
 ];
 
-export function AdminNav() {
+export function AdminNav({ role }: { role?: string | null }) {
   const pathname = usePathname();
+  const visibleItems = navigation.filter((item) => !item.ownerOnly || role === "OWNER");
 
   return (
     <nav className="flex gap-2 lg:flex-col" aria-label="Admin">
-      {navigation.map((item) => {
+      {visibleItems.map((item) => {
         const active =
           item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
 
